@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import hero1 from "@/assets/hero-1.jpg";
+import hero1 from "@/assets/hero-1.png";
 import product1 from "@/assets/product-concealed.jpg";
 import product2 from "@/assets/product-hardware.jpg";
 
