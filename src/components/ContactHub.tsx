@@ -3,10 +3,54 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Upload, X, Check, Building2, HardHat, PackageOpen, FolderKanban } from "lucide-react";
 
 const TABS = [
-  { id: "showroom", label: "Showroom Visit", icon: Building2, hint: "Book a curated walk-through of our Dubai atelier." },
-  { id: "consult", label: "Site Consultation", icon: HardHat, hint: "We meet you on-site to survey openings and detail requirements." },
-  { id: "samples", label: "Sample Requests", icon: PackageOpen, hint: "Physical finish, hardware and glass samples couriered to you." },
-  { id: "projects", label: "Projects Inquiry", icon: FolderKanban, hint: "Share drawings — we return a specification package." },
+  {
+    id: "showroom",
+    label: "Showroom Visit",
+    icon: Building2,
+    hint: "Book a curated walk-through of our Dubai atelier.",
+    matter: [
+      { label: "Reply time", val: "< 24h" },
+      { label: "Coverage", val: "UAE · GCC · EU" },
+      { label: "Atelier", val: "Al Quoz, Dubai" },
+      { label: "Address", val: "Ibn Battuta Gate Offices" },
+    ],
+  },
+  {
+    id: "consult",
+    label: "Site Consultation",
+    icon: HardHat,
+    hint: "We meet you on-site to survey openings and detail requirements.",
+    matter: [
+      { label: "Reply time", val: "< 12h" },
+      { label: "Service", val: "On-Site Measurement" },
+      { label: "Engineers", val: "Hardware Specialists" },
+      { label: "Coverage", val: "UAE Nationwide" },
+    ],
+  },
+  {
+    id: "samples",
+    label: "Sample Requests",
+    icon: PackageOpen,
+    hint: "Physical finish, hardware and glass samples couriered to you.",
+    matter: [
+      { label: "Dispatch", val: "48 - 72 Hours" },
+      { label: "Included", val: "Finishes, Glass & Hardware" },
+      { label: "Shipment", val: "Global Courier" },
+      { label: "Atelier", val: "Al Quoz, Dubai" },
+    ],
+  },
+  {
+    id: "projects",
+    label: "Projects Inquiry",
+    icon: FolderKanban,
+    hint: "Share drawings — we return a specification package.",
+    matter: [
+      { label: "Response", val: "Key Account Exec" },
+      { label: "Support", val: "CAD / DWG Schedules" },
+      { label: "Coverage", val: "Global Projects" },
+      { label: "Office", val: "Dubai & Milano" },
+    ],
+  },
 ] as const;
 
 export function ContactHub() {
@@ -39,13 +83,13 @@ export function ContactHub() {
               Begin an<br /><span className="italic">inquiry.</span>
             </h2>
           </div>
-          <p className="text-sm text-bone/60 md:text-base md:pb-4">
+          <p className="text-sm text-bone/60 md:text-base md:pb-4 font-light leading-relaxed">
             Attach floor plans, elevations or a moodboard — our product leaders
             reply within one working day with a tailored proposal and next steps.
           </p>
         </div>
 
-        <div className="glass-strong overflow-hidden rounded-sm">
+        <div className="glass-strong overflow-hidden rounded-[32px] border border-bone/15">
           {/* Tabs */}
           <div className="grid grid-cols-2 border-b border-bone/10 md:grid-cols-4">
             {TABS.map((t) => {
@@ -59,14 +103,14 @@ export function ContactHub() {
                     isActive ? "bg-bone/[0.04]" : "hover:bg-bone/[0.02]"
                   }`}
                 >
-                  <Icon className={`h-5 w-5 ${isActive ? "text-brass" : "text-bone/50"}`} />
+                  <Icon className={`h-5 w-5 ${isActive ? "text-bone" : "text-bone/50"}`} />
                   <span className={`text-eyebrow ${isActive ? "text-bone" : "text-bone/60"}`}>
                     {t.label}
                   </span>
                   {isActive && (
                     <motion.span
                       layoutId="tab-bar"
-                      className="absolute inset-x-0 bottom-0 h-px bg-brass"
+                      className="absolute inset-x-0 bottom-0 h-px bg-bone"
                     />
                   )}
                 </button>
@@ -75,8 +119,8 @@ export function ContactHub() {
           </div>
 
           <form onSubmit={submit} className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            {/* Left copy panel */}
-            <div className="border-b border-bone/10 p-6 md:p-10 lg:border-b-0 lg:border-r">
+            {/* Left dynamic matter panel (PDF Page 4 request) */}
+            <div className="border-b border-bone/10 p-6 md:p-10 lg:border-b-0 lg:border-r border-bone/10 flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={tab}
@@ -88,20 +132,18 @@ export function ContactHub() {
                   <h3 className="text-display text-3xl md:text-4xl">
                     {active.label}
                   </h3>
-                  <p className="mt-3 text-sm text-bone/60">{active.hint}</p>
+                  <p className="mt-3 text-sm text-bone/60 font-light">{active.hint}</p>
+
+                  <div className="mt-10 space-y-4 text-eyebrow text-bone/60">
+                    {active.matter.map((m) => (
+                      <div key={m.label} className="flex justify-between border-t border-bone/10 pt-4">
+                        <span>{m.label}</span>
+                        <span className="text-bone font-medium">{m.val}</span>
+                      </div>
+                    ))}
+                  </div>
                 </motion.div>
               </AnimatePresence>
-              <div className="mt-10 space-y-4 text-eyebrow text-bone/60">
-                <div className="flex justify-between border-t border-bone/10 pt-4">
-                  <span>Reply time</span><span className="text-bone">&lt; 24h</span>
-                </div>
-                <div className="flex justify-between border-t border-bone/10 pt-4">
-                  <span>Coverage</span><span className="text-bone">UAE · GCC · EU</span>
-                </div>
-                <div className="flex justify-between border-t border-bone/10 pt-4">
-                  <span>Atelier</span><span className="text-bone">Al Quoz, Dubai</span>
-                </div>
-              </div>
             </div>
 
             {/* Form */}
@@ -129,8 +171,8 @@ export function ContactHub() {
                 onDragLeave={() => setDragOver(false)}
                 onDrop={onDrop}
                 onClick={() => inputRef.current?.click()}
-                className={`mt-6 cursor-pointer rounded-sm border border-dashed p-6 text-center transition-colors ${
-                  dragOver ? "border-brass bg-bone/[0.03]" : "border-bone/20 hover:border-bone/40"
+                className={`mt-6 cursor-pointer rounded-2xl border border-dashed p-6 text-center transition-colors ${
+                  dragOver ? "border-bone bg-bone/[0.03]" : "border-bone/20 hover:border-bone/40"
                 }`}
               >
                 <input
@@ -141,7 +183,7 @@ export function ContactHub() {
                   onChange={(e) => setFiles((f) => [...f, ...Array.from(e.target.files ?? [])].slice(0, 6))}
                 />
                 <Upload className="mx-auto h-5 w-5 text-bone/60" />
-                <p className="mt-3 text-sm text-bone/70">
+                <p className="mt-3 text-sm text-bone/70 font-light">
                   Drop drawings, PDFs or images — up to 6 files
                 </p>
                 <p className="mt-1 text-eyebrow text-bone/40">or click to browse</p>
@@ -150,7 +192,7 @@ export function ContactHub() {
               {files.length > 0 && (
                 <ul className="mt-4 space-y-2">
                   {files.map((f, i) => (
-                    <li key={i} className="flex items-center justify-between rounded-sm border border-bone/10 bg-bone/[0.02] px-3 py-2 text-xs">
+                    <li key={i} className="flex items-center justify-between rounded-xl border border-bone/10 bg-bone/[0.02] px-3 py-2 text-xs">
                       <span className="truncate pr-2 text-bone/80">{f.name}</span>
                       <button
                         type="button"
@@ -192,7 +234,7 @@ export function ContactHub() {
 function Field({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) {
   return (
     <label className="block">
-      <span className="text-eyebrow text-bone/60">{label}{required && <span className="text-brass"> *</span>}</span>
+      <span className="text-eyebrow text-bone/60">{label}{required && <span className="text-bone"> *</span>}</span>
       <input
         name={name}
         type={type}

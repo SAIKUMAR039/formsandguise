@@ -5,7 +5,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { getStoredProducts } from "@/lib/data-store";
-import { ArrowUpRight, Search, Layers } from "lucide-react";
+import { ArrowUpRight, Search, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 
 export const Route = createFileRoute("/products/")({
   head: () => ({
@@ -61,49 +62,53 @@ function ProductsIndex() {
             </div>
           </div>
 
-          {/* Grid of categories */}
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filtered.map((cat) => (
+          {/* 3-Column Arched Card Grid Layout (PDF Page 8 & 9 Request) */}
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filtered.map((cat, idx) => (
               <Link
                 key={cat.id}
                 to={`/products/$slug` as any}
                 params={{ slug: cat.slug }}
-                className="group glass border border-bone/10 rounded-[32px] p-6 hover:border-bone/30 transition-all duration-500 flex flex-col justify-between"
+                className="block group"
               >
-                <div>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[20px]">
+                <motion.article className="relative">
+                  <div className="arch relative aspect-[3/4] w-full bg-graphite rounded-[36px] overflow-hidden border border-bone/10 transition-all duration-700 group-hover:border-bone/40 group-hover:shadow-[0_20px_50px_rgba(255,255,255,0.08)]">
                     <img
                       src={cat.coverImage}
                       alt={cat.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                      className="absolute inset-0 h-[115%] w-full scale-105 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
                     />
-                    <div className="absolute top-4 left-4 glass px-3 py-1 rounded-full text-eyebrow text-[10px] text-bone">
-                      {cat.categoryNumber}
-                    </div>
-                  </div>
 
-                  <div className="mt-6">
-                    <div className="flex items-center justify-between">
-                      <h2 className="text-display text-2xl font-light text-bone group-hover:text-bone">
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-tr from-obsidian via-obsidian/30 to-transparent opacity-90 transition-opacity group-hover:opacity-75" />
+
+                    {/* Top pill indicator */}
+                    <div className="absolute inset-x-0 top-0 flex justify-between p-6 z-10">
+                      <span className="text-eyebrow text-bone/80 px-3 py-1 rounded-full glass border border-bone/10 text-xs">
+                        0{idx + 1}
+                      </span>
+                      <span className="text-eyebrow text-bone/60 flex items-center gap-1 text-[10px]">
+                        <Sparkles className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" /> Collection
+                      </span>
+                    </div>
+
+                    {/* Bottom title info */}
+                    <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 z-10">
+                      <h3 className="text-display text-3xl md:text-4xl text-bone group-hover:translate-x-1 transition-transform duration-500">
                         {cat.title}
-                      </h2>
-                      <div className="h-9 w-9 rounded-full border border-bone/20 flex items-center justify-center text-bone transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        <ArrowUpRight className="h-4 w-4" />
+                      </h3>
+                      <div className="mt-3 flex items-end justify-between border-t border-bone/15 pt-3">
+                        <p className="text-xs text-bone/60 font-light line-clamp-1">
+                          {cat.subCategories.map((s) => s.name).slice(0, 3).join(" · ")}
+                        </p>
+                        <div className="h-9 w-9 rounded-full glass border border-bone/20 flex items-center justify-center text-bone transition-all duration-300 group-hover:bg-bone group-hover:text-obsidian group-hover:scale-110 shrink-0">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </div>
                       </div>
                     </div>
-                    <p className="mt-3 text-sm text-bone/60 line-clamp-2 leading-relaxed">
-                      {cat.description}
-                    </p>
                   </div>
-                </div>
-
-                <div className="mt-8 pt-4 border-t border-bone/10 flex items-center justify-between text-eyebrow text-bone/40 text-[11px]">
-                  <span className="flex items-center gap-1.5">
-                    <Layers className="h-3.5 w-3.5" />
-                    {cat.subCategories.length} Sub-systems
-                  </span>
-                  <span>Explore Collection →</span>
-                </div>
+                </motion.article>
               </Link>
             ))}
           </div>

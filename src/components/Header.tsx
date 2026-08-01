@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Globe, ChevronDown } from "lucide-react";
 import logoAsset from "@/assets/forms-guise-white.svg";
+import { LANGUAGES, useLanguage, LanguageCode } from "@/lib/i18n";
 
 const logoSrc =
   typeof logoAsset === "string"
@@ -9,16 +10,18 @@ const logoSrc =
     : (logoAsset as any)?.src || (logoAsset as any)?.url || logoAsset;
 
 const NAV = [
-  { label: "Systems", to: "/products" },
-  { label: "Finishes", to: "/finishes" },
-  { label: "Projects", to: "/projects" },
-  { label: "Journal", to: "/journal" },
-  { label: "Contact", to: "/contact" },
+  { labelKey: "systems", to: "/products" },
+  { labelKey: "finishes", to: "/finishes" },
+  { labelKey: "projects", to: "/projects" },
+  { labelKey: "journal", to: "/journal" },
+  { labelKey: "contact", to: "/contact" },
 ];
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [langMenu, setLangMenu] = useState(false);
+  const { lang, changeLanguage, t } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -30,6 +33,8 @@ export function Header() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
+
+  const activeLangObj = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
 
   return (
     <>
@@ -49,7 +54,7 @@ export function Header() {
             <img
               src={logoSrc}
               alt="Forms & Guise"
-              className="h-4 w-auto md:h-5 object-contain"
+              className="h-6 w-auto md:h-7 lg:h-8 object-contain transition-all"
             />
           </Link>
 
@@ -61,25 +66,61 @@ export function Header() {
                 className="text-eyebrow text-bone/70 transition-colors hover:text-bone text-[11px] tracking-[0.2em]"
                 activeProps={{ className: "text-bone font-medium" }}
               >
-                {n.label}
+                {t(n.labelKey)}
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            {/* Language Switcher Dropdown (Client Page 1 PDF Request) */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setLangMenu(!langMenu)}
+                className="glass flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-medium tracking-wider text-bone/80 hover:text-bone border border-bone/15 transition-all"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                <span>{activeLangObj.short}</span>
+                <ChevronDown className={`h-3 w-3 transition-transform ${langMenu ? "rotate-180" : ""}`} />
+              </button>
+
+              {langMenu && (
+                <div className="absolute right-0 mt-2 w-36 rounded-2xl glass border border-bone/20 p-1.5 shadow-2xl z-50">
+                  {LANGUAGES.map((l) => (
+                    <button
+                      key={l.code}
+                      onClick={() => {
+                        changeLanguage(l.code);
+                        setLangMenu(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] tracking-wider transition-colors ${
+                        lang === l.code
+                          ? "bg-bone text-obsidian font-medium"
+                          : "text-bone/70 hover:text-bone hover:bg-bone/10"
+                      }`}
+                    >
+                      <span>{l.label}</span>
+                      <span className="text-[10px] opacity-60">{l.short}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <Link
               to="/contact"
               className="group hidden items-center gap-2 rounded-full border border-bone/20 bg-bone px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] text-obsidian uppercase transition-all hover:bg-bone/90 md:inline-flex"
             >
-              Let's Talk
+              {t("letsTalk")}
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
+
             <button
               aria-label="Menu"
               onClick={() => setOpen(true)}
               className="glass inline-flex h-11 w-11 items-center justify-center rounded-full md:hidden"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5 text-bone" />
             </button>
           </div>
         </div>
@@ -106,7 +147,7 @@ export function Header() {
                 <img
                   src={logoSrc}
                   alt="Forms & Guise"
-                  className="h-4 w-auto object-contain"
+                  className="h-6 w-auto object-contain"
                 />
               </Link>
               <button
@@ -125,7 +166,7 @@ export function Header() {
                   onClick={() => setOpen(false)}
                   className="group flex items-baseline justify-between border-b border-bone/10 py-4"
                 >
-                  <span className="text-display text-3xl italic">{n.label}</span>
+                  <span className="text-display text-3xl italic">{t(n.labelKey)}</span>
                   <span className="text-eyebrow text-ash">
                     0{i + 1}
                   </span>
@@ -133,14 +174,32 @@ export function Header() {
               ))}
             </nav>
           </div>
-          <Link
-            to="/contact"
-            onClick={() => setOpen(false)}
-            className="group inline-flex items-center justify-between rounded-full bg-bone px-6 py-4 text-eyebrow text-obsidian"
-          >
-            Begin an inquiry
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+
+          <div className="space-y-4">
+            {/* Mobile language picker */}
+            <div className="flex gap-2 justify-center">
+              {LANGUAGES.map((l) => (
+                <button
+                  key={l.code}
+                  onClick={() => changeLanguage(l.code)}
+                  className={`px-3 py-1.5 rounded-full text-xs transition-colors ${
+                    lang === l.code ? "bg-bone text-obsidian font-medium" : "text-bone/60 hover:text-bone"
+                  }`}
+                >
+                  {l.short}
+                </button>
+              ))}
+            </div>
+
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="group inline-flex w-full items-center justify-between rounded-full bg-bone px-6 py-4 text-eyebrow text-obsidian"
+            >
+              {t("beginInquiry")}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
         </div>
       </div>
     </>

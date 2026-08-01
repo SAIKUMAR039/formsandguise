@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import { ArrowDown } from "lucide-react";
 import hero1 from "@/assets/hero-1.png";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
@@ -80,7 +79,7 @@ export function Hero() {
       {/* Content */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 flex h-full flex-col justify-end px-6 pb-24 md:px-10 md:pb-28 lg:px-16 lg:pb-32"
+        className="relative z-10 flex h-full flex-col justify-end px-6 pb-16 md:px-10 md:pb-24 lg:px-16 lg:pb-28"
       >
         <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-8">
           <AnimatePresence mode="wait">
@@ -103,23 +102,16 @@ export function Hero() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Slide indicators */}
-          <div className="mt-4 flex flex-wrap items-end justify-between gap-6 border-t border-bone/15 pt-6">
-            <div className="flex gap-8">
+          {/* Slide indicators - Loading bars only (No numericals as requested in PDF Page 1) */}
+          <div className="mt-4 flex items-center justify-between border-t border-bone/15 pt-6">
+            <div className="flex gap-4">
               {SLIDES.map((s, idx) => (
                 <button
                   key={idx}
                   onClick={() => setI(idx)}
                   className="group flex flex-col items-start gap-2 text-left"
                 >
-                  <span
-                    className={`text-eyebrow transition-colors ${
-                      idx === i ? "text-bone" : "text-bone/40 group-hover:text-bone/70"
-                    }`}
-                  >
-                    0{idx + 1}
-                  </span>
-                  <span className="relative block h-px w-14 overflow-hidden bg-bone/20 md:w-20">
+                  <span className="relative block h-[2px] w-20 overflow-hidden bg-bone/20 md:w-32 rounded-full">
                     {idx === i && (
                       <motion.span
                         key={`bar-${i}`}
@@ -134,19 +126,9 @@ export function Hero() {
                 </button>
               ))}
             </div>
-            <div className="hidden items-center gap-3 text-eyebrow text-bone/50 md:flex">
-              <ArrowDown className="h-3.5 w-3.5" />
-              Scroll to explore
-            </div>
           </div>
         </div>
       </motion.div>
-
-      {/* Corner meta */}
-      <div className="pointer-events-none absolute bottom-6 right-6 hidden text-right md:block">
-        <div className="text-eyebrow text-bone/40">Est. Since MMXVI</div>
-        <div className="text-eyebrow text-bone/40">Dubai · Milano</div>
-      </div>
     </section>
   );
 }

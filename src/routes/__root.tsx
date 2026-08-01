@@ -10,7 +10,10 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import faviconSvg from "../assets/favicon.png";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+
 
 function NotFoundComponent() {
   return (
@@ -80,6 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#09090B" },
     ],
     links: [
+      { rel: "icon", type: "image/svg+xml", href: faviconSvg },
+      { rel: "shortcut icon", href: faviconSvg },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -114,7 +119,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
   );

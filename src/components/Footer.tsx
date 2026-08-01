@@ -44,7 +44,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 border-t border-bone/10 pt-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <Link to="/">
-              <img src={logoSrc} alt="Forms & Guise" className="h-5 w-auto object-contain" />
+              <img src={logoSrc} alt="Forms & Guise" className="h-6 w-auto object-contain" />
             </Link>
             <p className="mt-6 max-w-xs text-sm text-bone/60 leading-relaxed font-light">
               Architectural hardware and quiet threshold systems.
@@ -67,10 +67,9 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 hidden md:block">
-          <div className="text-display text-[clamp(4rem,16vw,15rem)] leading-none tracking-tight text-bone/90">
-            FORMS <span className="italic text-bone/60">&amp;</span> GUISE
-          </div>
+        {/* Large Logo Banner (PDF Page 5 Request) */}
+        <div className="mt-16 hidden md:block border-t border-bone/10 pt-10">
+          <img src={logoSrc} alt="FORMS & GUISE" className="w-full h-auto max-h-36 object-contain opacity-90" />
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-bone/10 pt-6 text-eyebrow text-bone/40 text-[11px]">
