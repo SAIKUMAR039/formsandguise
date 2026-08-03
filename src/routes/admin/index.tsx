@@ -13,6 +13,7 @@ import {
   getStoredInquiries,
   saveInquiries,
   ProductCategory,
+  ProductSubCategory,
   ProjectItem,
   BlogPost,
   Inquiry,
@@ -32,7 +33,8 @@ import {
   Save,
   Upload,
   Image as ImageIcon,
-  Link as LinkIcon,
+  FolderPlus,
+  Check,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
@@ -76,6 +78,19 @@ function AdminDashboard() {
     seoMatter: "",
     coverImage: IMAGE_PRESETS[0].url,
   });
+
+  // Sub-Product Management Modal
+  const [selectedCategoryForSub, setSelectedCategoryForSub] = useState<ProductCategory | null>(null);
+  const [showAddSubProduct, setShowAddSubProduct] = useState(false);
+  const [newSubProduct, setNewSubProduct] = useState({
+    name: "",
+    code: "FG-CD-1.5",
+    description: "",
+    featuresText: "Flush with drywall & masonry, Invisible 3D hinges",
+    image: IMAGE_PRESETS[0].url,
+  });
+
+  const [editSubProduct, setEditSubProduct] = useState<{ categoryId: string; sub: ProductSubCategory } | null>(null);
 
   const [editProject, setEditProject] = useState<ProjectItem | null>(null);
   const [showAddProject, setShowAddProject] = useState(false);
@@ -162,6 +177,80 @@ function AdminDashboard() {
 
   const handleDeleteProduct = (id: string) => {
     const updated = products.filter((p) => p.id !== id);
+    setProductsState(updated);
+    saveProducts(updated);
+  };
+
+  // Sub-Product CRUD Operations
+  const handleAddSubProduct = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCategoryForSub || !newSubProduct.name) return;
+
+    const features = newSubProduct.featuresText.split(",").map((f) => f.trim()).filter(Boolean);
+    const newSub: ProductSubCategory = {
+      id: `${selectedCategoryForSub.subCategories.length + 1}.${Date.now().toString().slice(-2)}`,
+      name: newSubProduct.name,
+      code: newSubProduct.code,
+      description: newSubProduct.description,
+      features: features.length > 0 ? features : ["Precision Italian Hardware"],
+      image: newSubProduct.image,
+      gallery: [newSubProduct.image],
+    };
+
+    const updated = products.map((cat) => {
+      if (cat.id === selectedCategoryForSub.id) {
+        return {
+          ...cat,
+          subCategories: [...cat.subCategories, newSub],
+        };
+      }
+      return cat;
+    });
+
+    setProductsState(updated);
+    saveProducts(updated);
+    setShowAddSubProduct(false);
+    setNewSubProduct({
+      name: "",
+      code: "FG-SYS-1.5",
+      description: "",
+      featuresText: "Flush mounting, Invisible 3D hinges",
+      image: IMAGE_PRESETS[0].url,
+    });
+  };
+
+  const handleSaveSubProduct = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editSubProduct) return;
+
+    const updated = products.map((cat) => {
+      if (cat.id === editSubProduct.categoryId) {
+        return {
+          ...cat,
+          subCategories: cat.subCategories.map((sub) =>
+            sub.id === editSubProduct.sub.id ? editSubProduct.sub : sub
+          ),
+        };
+      }
+      return cat;
+    });
+
+    setProductsState(updated);
+    saveProducts(updated);
+    setEditSubProduct(null);
+  };
+
+  const handleDeleteSubProduct = (categoryId: string, subId: string) => {
+    const updated = products.map((cat) => {
+      if (cat.id === categoryId) {
+        return {
+          ...cat,
+          subCategories: cat.subCategories.filter((sub) => sub.id !== subId),
+        };
+      }
+      return cat;
+    });
+
     setProductsState(updated);
     saveProducts(updated);
   };
@@ -335,7 +424,7 @@ function AdminDashboard() {
           <div className="mt-12 flex gap-2 border-b border-bone/10 pb-4 overflow-x-auto">
             {[
               { id: "inquiries", label: "Inquiries & Submissions", icon: MessageSquare },
-              { id: "products", label: "Products Catalog CRUD", icon: Layers },
+              { id: "products", label: "Products & Systems Manager", icon: Layers },
               { id: "projects", label: "Projects CRUD", icon: Briefcase },
               { id: "blogs", label: "Journal CRUD", icon: FileText },
             ].map((t) => {
@@ -403,11 +492,11 @@ function AdminDashboard() {
             </div>
           )}
 
-          {/* TAB 2: PRODUCTS CRUD */}
+          {/* TAB 2: PRODUCTS & SUB-SYSTEMS CRUD */}
           {tab === "products" && (
-            <div className="mt-8 space-y-6">
+            <div className="mt-8 space-y-8">
               <div className="flex items-center justify-between">
-                <div className="text-eyebrow text-bone/50">PRODUCT CATEGORIES</div>
+                <div className="text-eyebrow text-bone/50">PRODUCT CATEGORIES & SUB-SYSTEMS</div>
                 <button
                   onClick={() => setShowAddProduct(true)}
                   className="rounded-full bg-bone px-4 py-2 text-eyebrow text-obsidian flex items-center gap-1.5"
@@ -426,14 +515,14 @@ function AdminDashboard() {
                     placeholder="Title (e.g. Concealed Doors)"
                     value={newCategory.title}
                     onChange={(e) => setNewCategory({ ...newCategory, title: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
                   <input
                     type="text"
                     placeholder="Tagline..."
                     value={newCategory.tagline}
                     onChange={(e) => setNewCategory({ ...newCategory, tagline: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
 
                   {/* Image Picker */}
@@ -456,26 +545,13 @@ function AdminDashboard() {
                         />
                       </label>
                     </div>
-                    {/* Presets */}
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {IMAGE_PRESETS.map((p) => (
-                        <button
-                          key={p.label}
-                          type="button"
-                          onClick={() => setNewCategory({ ...newCategory, coverImage: p.url })}
-                          className="text-[10px] text-bone/60 bg-bone/5 border border-bone/10 rounded-full px-2.5 py-1 hover:border-bone/30"
-                        >
-                          Preset: {p.label}
-                        </button>
-                      ))}
-                    </div>
                   </div>
 
                   <textarea
                     placeholder="Description..."
                     value={newCategory.description}
                     onChange={(e) => setNewCategory({ ...newCategory, description: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
                   <div className="flex gap-3">
                     <button type="submit" className="px-5 py-2 rounded-full bg-bone text-obsidian text-eyebrow">
@@ -492,31 +568,149 @@ function AdminDashboard() {
                 </form>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {products.map((cat) => (
-                  <div key={cat.id} className="glass rounded-2xl p-6 border border-bone/15 space-y-3">
-                    <div className="aspect-video rounded-xl overflow-hidden border border-bone/10">
-                      <img src={cat.coverImage} alt={cat.title} className="w-full h-full object-cover" />
+              {/* Add Sub-Product Modal */}
+              {selectedCategoryForSub && showAddSubProduct && (
+                <form onSubmit={handleAddSubProduct} className="glass p-6 rounded-2xl border border-bone/20 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-display text-xl">Add Sub-Product to {selectedCategoryForSub.title}</h3>
+                    <button type="button" onClick={() => setShowAddSubProduct(false)}>
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Sub-product Name (e.g. Concealed Wooden Doors)"
+                      value={newSubProduct.name}
+                      onChange={(e) => setNewSubProduct({ ...newSubProduct, name: e.target.value })}
+                      className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Product Code (e.g. FG-CD-1.1)"
+                      value={newSubProduct.code}
+                      onChange={(e) => setNewSubProduct({ ...newSubProduct, code: e.target.value })}
+                      className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
+                    />
+                  </div>
+
+                  <textarea
+                    rows={3}
+                    placeholder="Description & specs..."
+                    value={newSubProduct.description}
+                    onChange={(e) => setNewSubProduct({ ...newSubProduct, description: e.target.value })}
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
+                  />
+
+                  <input
+                    type="text"
+                    placeholder="Feature Bullet Points (comma separated e.g. Flush frame, 3D hinges, Sound rated)"
+                    value={newSubProduct.featuresText}
+                    onChange={(e) => setNewSubProduct({ ...newSubProduct, featuresText: e.target.value })}
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
+                  />
+
+                  {/* Sub Image Upload */}
+                  <div className="space-y-2">
+                    <label className="text-eyebrow text-bone/50 text-[10px] block">SUB-PRODUCT IMAGE</label>
+                    <div className="flex items-center gap-3">
+                      <div className="h-16 w-20 rounded-xl overflow-hidden glass border border-bone/15 shrink-0">
+                        <img src={newSubProduct.image} alt="Preview" className="w-full h-full object-cover" />
+                      </div>
+                      <label className="flex-1 border border-dashed border-bone/25 rounded-xl p-3 bg-bone/5 hover:bg-bone/10 cursor-pointer flex items-center justify-center gap-2 text-xs text-bone/70">
+                        <Upload className="h-4 w-4" /> Upload Sub-Product Image File
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => {
+                            const f = e.target.files?.[0];
+                            if (f) handleLocalImageUpload(f, (url) => setNewSubProduct({ ...newSubProduct, image: url }));
+                          }}
+                        />
+                      </label>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-eyebrow text-bone/40">{cat.categoryNumber}</span>
-                      <div className="flex items-center gap-2">
+                  </div>
+
+                  <div className="flex gap-3 pt-2">
+                    <button type="submit" className="px-6 py-2.5 rounded-full bg-bone text-obsidian text-eyebrow font-medium">
+                      Add Sub-Product System
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowAddSubProduct(false)}
+                      className="px-5 py-2.5 rounded-full border border-bone/20 text-eyebrow"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* Categories & Sub-Products Cards */}
+              <div className="space-y-8">
+                {products.map((cat) => (
+                  <div key={cat.id} className="glass rounded-3xl p-6 md:p-8 border border-bone/15 space-y-6">
+                    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-bone/10 pb-4">
+                      <div>
+                        <span className="text-eyebrow text-bone/40">{cat.categoryNumber}</span>
+                        <h3 className="text-display text-3xl mt-1 text-bone">{cat.title}</h3>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => {
+                            setSelectedCategoryForSub(cat);
+                            setShowAddSubProduct(true);
+                          }}
+                          className="rounded-full border border-bone/25 px-4 py-2 text-eyebrow text-bone hover:bg-bone/10 flex items-center gap-1.5 text-xs"
+                        >
+                          <FolderPlus className="h-3.5 w-3.5" /> Add Sub-System
+                        </button>
                         <button
                           onClick={() => setEditProduct(cat)}
-                          className="p-1.5 rounded-full border border-bone/20 hover:bg-bone/10"
+                          className="p-2 rounded-full border border-bone/20 hover:bg-bone/10 text-bone"
                         >
-                          <Edit2 className="h-3.5 w-3.5" />
+                          <Edit2 className="h-4 w-4" />
                         </button>
                         <button
                           onClick={() => handleDeleteProduct(cat.id)}
-                          className="p-1.5 rounded-full border border-bone/20 text-red-400 hover:bg-red-500/20"
+                          className="p-2 rounded-full border border-bone/20 text-red-400 hover:bg-red-500/20"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
                     </div>
-                    <h3 className="text-display text-2xl">{cat.title}</h3>
-                    <p className="text-sm text-bone/70 line-clamp-2">{cat.description}</p>
+
+                    {/* Sub-Products List */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {cat.subCategories.map((sub) => (
+                        <div key={sub.id} className="glass-strong rounded-2xl p-4 border border-bone/10 flex gap-4 items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <img src={sub.image} alt={sub.name} className="h-12 w-14 rounded-lg object-cover shrink-0 border border-bone/15" />
+                            <div>
+                              <div className="text-eyebrow text-[10px] text-bone/50">{sub.code}</div>
+                              <h4 className="text-sm text-bone font-medium line-clamp-1">{sub.name}</h4>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              onClick={() => setEditSubProduct({ categoryId: cat.id, sub: { ...sub } })}
+                              className="p-1.5 text-bone/60 hover:text-bone"
+                            >
+                              <Edit2 className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              onClick={() => handleDeleteSubProduct(cat.id, sub.id)}
+                              className="p-1.5 text-red-400 hover:text-red-300"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -545,14 +739,14 @@ function AdminDashboard() {
                     placeholder="Project Title"
                     value={newProject.title}
                     onChange={(e) => setNewProject({ ...newProject, title: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
                   <input
                     type="text"
                     placeholder="Location (e.g. Palm Jumeirah, Dubai)"
                     value={newProject.location}
                     onChange={(e) => setNewProject({ ...newProject, location: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
 
                   {/* Image Picker */}
@@ -581,7 +775,7 @@ function AdminDashboard() {
                     placeholder="Description..."
                     value={newProject.description}
                     onChange={(e) => setNewProject({ ...newProject, description: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
                   <div className="flex gap-3">
                     <button type="submit" className="px-5 py-2 rounded-full bg-bone text-obsidian text-eyebrow">
@@ -644,7 +838,7 @@ function AdminDashboard() {
                     placeholder="Article Title..."
                     value={newBlog.title}
                     onChange={(e) => setNewBlog({ ...newBlog, title: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
 
                   {/* Image Picker */}
@@ -674,14 +868,14 @@ function AdminDashboard() {
                     placeholder="Short Summary..."
                     value={newBlog.summary}
                     onChange={(e) => setNewBlog({ ...newBlog, summary: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
                   <textarea
                     rows={5}
                     placeholder="Full Article Content..."
                     value={newBlog.content}
                     onChange={(e) => setNewBlog({ ...newBlog, content: e.target.value })}
-                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                    className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
                   />
                   <div className="flex gap-3">
                     <button type="submit" className="px-5 py-2 rounded-full bg-bone text-obsidian text-eyebrow">
@@ -733,7 +927,7 @@ function AdminDashboard() {
                 type="text"
                 value={editProduct.title}
                 onChange={(e) => setEditProduct({ ...editProduct, title: e.target.value })}
-                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
               />
 
               {/* Image Uploader & Preview */}
@@ -762,10 +956,65 @@ function AdminDashboard() {
                 rows={3}
                 value={editProduct.description}
                 onChange={(e) => setEditProduct({ ...editProduct, description: e.target.value })}
-                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
               />
               <button type="submit" className="w-full py-3 rounded-full bg-bone text-obsidian text-eyebrow flex items-center justify-center gap-2">
                 <Save className="h-4 w-4" /> Save Changes
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* Edit Sub-Product Modal */}
+        {editSubProduct && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/80 backdrop-blur-xl">
+            <form onSubmit={handleSaveSubProduct} className="glass max-w-xl w-full p-8 rounded-3xl border border-bone/20 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-display text-2xl">Edit Sub-Product System</h3>
+                <button type="button" onClick={() => setEditSubProduct(null)}><X className="h-5 w-5" /></button>
+              </div>
+              <input
+                type="text"
+                value={editSubProduct.sub.name}
+                onChange={(e) => setEditSubProduct({ ...editSubProduct, sub: { ...editSubProduct.sub, name: e.target.value } })}
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
+              />
+              <input
+                type="text"
+                value={editSubProduct.sub.code}
+                onChange={(e) => setEditSubProduct({ ...editSubProduct, sub: { ...editSubProduct.sub, code: e.target.value } })}
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
+              />
+
+              <div className="space-y-2">
+                <label className="text-eyebrow text-bone/50 text-[10px] block">UPDATE SUB-PRODUCT IMAGE</label>
+                <div className="flex items-center gap-3">
+                  <div className="h-16 w-20 rounded-xl overflow-hidden glass border border-bone/15 shrink-0">
+                    <img src={editSubProduct.sub.image} alt="Preview" className="w-full h-full object-cover" />
+                  </div>
+                  <label className="flex-1 border border-dashed border-bone/25 rounded-xl p-3 bg-bone/5 hover:bg-bone/10 cursor-pointer flex items-center justify-center gap-2 text-xs text-bone/70">
+                    <Upload className="h-4 w-4" /> Upload New Sub Image File
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleLocalImageUpload(f, (url) => setEditSubProduct({ ...editSubProduct, sub: { ...editSubProduct.sub, image: url, gallery: [url] } }));
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+
+              <textarea
+                rows={3}
+                value={editSubProduct.sub.description}
+                onChange={(e) => setEditSubProduct({ ...editSubProduct, sub: { ...editSubProduct.sub, description: e.target.value } })}
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
+              />
+              <button type="submit" className="w-full py-3 rounded-full bg-bone text-obsidian text-eyebrow flex items-center justify-center gap-2">
+                <Save className="h-4 w-4" /> Save Sub-Product Changes
               </button>
             </form>
           </div>
@@ -783,7 +1032,7 @@ function AdminDashboard() {
                 type="text"
                 value={editProject.title}
                 onChange={(e) => setEditProject({ ...editProject, title: e.target.value })}
-                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
               />
 
               <div className="space-y-2">
@@ -811,7 +1060,7 @@ function AdminDashboard() {
                 rows={3}
                 value={editProject.description}
                 onChange={(e) => setEditProject({ ...editProject, description: e.target.value })}
-                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
               />
               <button type="submit" className="w-full py-3 rounded-full bg-bone text-obsidian text-eyebrow flex items-center justify-center gap-2">
                 <Save className="h-4 w-4" /> Save Changes
@@ -832,7 +1081,7 @@ function AdminDashboard() {
                 type="text"
                 value={editBlog.title}
                 onChange={(e) => setEditBlog({ ...editBlog, title: e.target.value })}
-                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
               />
 
               <div className="space-y-2">
@@ -860,7 +1109,7 @@ function AdminDashboard() {
                 rows={4}
                 value={editBlog.summary}
                 onChange={(e) => setEditBlog({ ...editBlog, summary: e.target.value })}
-                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm"
+                className="w-full bg-bone/5 border border-bone/15 rounded-xl px-4 py-2.5 text-sm text-bone"
               />
               <button type="submit" className="w-full py-3 rounded-full bg-bone text-obsidian text-eyebrow flex items-center justify-center gap-2">
                 <Save className="h-4 w-4" /> Save Changes

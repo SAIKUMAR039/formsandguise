@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LenisProvider } from "@/components/LenisProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { getStoredProducts } from "@/lib/data-store";
-import { ArrowLeft, Check, ArrowUpRight, ShieldCheck, Layers } from "lucide-react";
+import { ArrowLeft, Check, ArrowUpRight, ShieldCheck, Layers, Sliders, FileCode2 } from "lucide-react";
 
 export const Route = createFileRoute("/products/$slug/$subId")({
   head: ({ params }) => {
@@ -21,11 +22,22 @@ export const Route = createFileRoute("/products/$slug/$subId")({
   component: SubSystemDetail,
 });
 
+const HARDWARE_FINISHES = [
+  { name: "PVD Satin Brass", color: "#D4AF37" },
+  { name: "Matt Obsidian Black", color: "#1A1A1D" },
+  { name: "Brushed Stainless Steel", color: "#A8A8A8" },
+  { name: "Antique Bronze PVD", color: "#614E3C" },
+  { name: "Satin Chrome", color: "#E0E0E0" },
+];
+
 function SubSystemDetail() {
   const { slug, subId } = Route.useParams();
   const products = getStoredProducts();
   const cat = products.find((p) => p.slug === slug);
   const sub = cat?.subCategories.find((s) => s.id === subId);
+  const [selectedFinish, setSelectedFinish] = useState(HARDWARE_FINISHES[0].name);
+
+  const isHardware = slug === "door-hardware" || slug === "glass-hardware";
 
   if (!cat || !sub) {
     return (
@@ -59,6 +71,11 @@ function SubSystemDetail() {
               <span className="text-eyebrow text-bone/40">{cat.categoryNumber}</span>
               <span className="text-eyebrow text-bone/30">·</span>
               <span className="text-eyebrow text-bone/60">{sub.code}</span>
+              {isHardware && (
+                <span className="glass px-3 py-1 rounded-full text-eyebrow text-[10px] text-bone/80 border border-bone/20">
+                  HARDWARE MATRIX
+                </span>
+              )}
             </div>
 
             <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mt-4 font-light tracking-tight">
@@ -76,22 +93,64 @@ function SubSystemDetail() {
                 Inquire For Project
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
+              {isHardware && (
+                <Link
+                  to="/contact"
+                  className="rounded-full border border-bone/25 px-6 py-4 text-eyebrow text-bone hover:bg-bone/10 transition-colors flex items-center gap-2"
+                >
+                  <FileCode2 className="h-4 w-4" /> Request CAD / DWG Drawings
+                </Link>
+              )}
             </div>
           </div>
 
           {/* Details & Specs Section */}
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Main Cover Image */}
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 space-y-6">
               <div className="aspect-[4/3] rounded-[36px] overflow-hidden glass border border-bone/15">
                 <img src={sub.image} alt={sub.name} className="w-full h-full object-cover" />
               </div>
+
+              {/* Specialized Hardware Finishes Selector (Door & Glass Hardware Exclusive) */}
+              {isHardware && (
+                <div className="glass rounded-[32px] p-6 border border-bone/15 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-eyebrow text-bone/50 text-xs flex items-center gap-2">
+                      <Sliders className="h-3.5 w-3.5" /> AVAILABLE PVD & ANODIZED FINISHES
+                    </span>
+                    <span className="text-xs text-bone font-medium">{selectedFinish}</span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    {HARDWARE_FINISHES.map((fin) => (
+                      <button
+                        key={fin.name}
+                        onClick={() => setSelectedFinish(fin.name)}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-light transition-all border ${
+                          selectedFinish === fin.name
+                            ? "bg-bone text-obsidian border-bone font-medium"
+                            : "glass border-bone/20 text-bone/70 hover:border-bone/50"
+                        }`}
+                      >
+                        <span
+                          className="h-3 w-3 rounded-full border border-bone/30 shrink-0"
+                          style={{ backgroundColor: fin.color }}
+                        />
+                        <span>{fin.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Right Features & Specs */}
             <div className="lg:col-span-5 space-y-8">
               <div className="glass rounded-[32px] p-8 border border-bone/15 space-y-6">
-                <h2 className="text-display text-3xl font-light">System Specifications</h2>
+                <h2 className="text-display text-3xl font-light">
+                  {isHardware ? "Hardware Technical Specs" : "System Specifications"}
+                </h2>
                 <div className="space-y-4">
                   {sub.features.map((feat) => (
                     <div key={feat} className="flex items-center gap-3.5 text-sm text-bone/90 font-light">
