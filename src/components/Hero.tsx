@@ -1,30 +1,87 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import hero1 from "@/assets/hero-1.png";
-import hero2 from "@/assets/hero-2.jpg";
-import hero3 from "@/assets/hero-3.jpg";
+
+import hero1 from "@/assets/images/HERO SLIDER/1.png";
+import hero2 from "@/assets/images/HERO SLIDER/2.png";
+import hero3 from "@/assets/images/HERO SLIDER/3.png";
+import hero4 from "@/assets/images/HERO SLIDER/4.png";
+import hero5 from "@/assets/images/HERO SLIDER/5.png";
+import hero6 from "@/assets/images/HERO SLIDER/6.png";
+import hero7 from "@/assets/images/HERO SLIDER/7.png";
+import hero8 from "@/assets/images/HERO SLIDER/8.png";
+import hero9 from "@/assets/images/HERO SLIDER/9.png";
+import hero10 from "@/assets/images/HERO SLIDER/10.png";
 
 const SLIDES = [
   {
     src: hero1,
-    eyebrow: "Chapter 01 — Concealed",
+    eyebrow: "Chapter 01 — Concealed Doors",
     line1: "Thresholds",
     line2: "that disappear.",
-    caption: "Concealed pivot doors, hand-fitted in wenge and aluminium core.",
+    caption: "Concealed pivot and flush doors, hand-fitted in wenge and aluminium core.",
   },
   {
     src: hero2,
-    eyebrow: "Chapter 02 — Sliding",
+    eyebrow: "Chapter 02 — Sliding Systems",
     line1: "Rooms in",
     line2: "quiet motion.",
     caption: "Pocket, telescopic and synchro systems for continuous space.",
   },
   {
     src: hero3,
-    eyebrow: "Chapter 03 — Glass",
+    eyebrow: "Chapter 03 — Shower Partitions",
     line1: "Light held",
     line2: "in stillness.",
     caption: "Frameless shower partitions and pivoting glass envelopes.",
+  },
+  {
+    src: hero4,
+    eyebrow: "Chapter 04 — Glass Doors",
+    line1: "Transparency",
+    line2: "& structure.",
+    caption: "Minimal swing, tilt-and-slide and frameless glass thresholds.",
+  },
+  {
+    src: hero5,
+    eyebrow: "Chapter 05 — Modular Systems",
+    line1: "Spatial division",
+    line2: "& rhythm.",
+    caption: "Pikappa fluted panelling and Etsecutive room dividers.",
+  },
+  {
+    src: hero6,
+    eyebrow: "Chapter 06 — Armadio Wardrobes",
+    line1: "Elegance in",
+    line2: "concealment.",
+    caption: "Tinted glass wardrobes with aluminum LED profile integration.",
+  },
+  {
+    src: hero7,
+    eyebrow: "Chapter 07 — Door Hardware",
+    line1: "Tactile",
+    line2: "precision.",
+    caption: "Italian lever handles, magnetic latches and 3D concealed hinges.",
+  },
+  {
+    src: hero8,
+    eyebrow: "Chapter 08 — Glass Hardware",
+    line1: "Refined",
+    line2: "glass fittings.",
+    caption: "Heavy-duty glass-to-glass hinges and floor spring pivots.",
+  },
+  {
+    src: hero9,
+    eyebrow: "Chapter 09 — Special Applications",
+    line1: "Bespoke",
+    line2: "architectural solutions.",
+    caption: "Spacewall integrated systems and Zeromur sub-frame technology.",
+  },
+  {
+    src: hero10,
+    eyebrow: "Chapter 10 — Finishes",
+    line1: "PVD & Metallic",
+    line2: "craftsmanship.",
+    caption: "Satin Brass, Matt Obsidian Black, Antique Bronze and Smoked Steel.",
   },
 ];
 
@@ -57,12 +114,12 @@ export function Hero() {
         >
           <motion.img
             src={slide.src}
-            alt=""
+            alt={slide.eyebrow}
             style={{ y }}
-            className="h-[115%] w-full object-cover"
+            className="h-[115%] w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-obsidian/20 to-obsidian" />
-          <div className="absolute inset-0 bg-gradient-to-r from-obsidian/70 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-obsidian/20 to-obsidian" />
+          <div className="absolute inset-0 bg-gradient-to-r from-obsidian/75 via-transparent to-transparent" />
         </motion.div>
       </AnimatePresence>
 
@@ -96,22 +153,22 @@ export function Hero() {
                 <span className="block">{slide.line1}</span>
                 <span className="block italic text-bone/90">{slide.line2}</span>
               </h1>
-              <p className="mt-6 max-w-md text-sm text-bone/60 md:text-base">
+              <p className="mt-6 max-w-md text-sm text-bone/60 md:text-base font-light leading-relaxed">
                 {slide.caption}
               </p>
             </motion.div>
           </AnimatePresence>
 
-          {/* Slide indicators - Loading bars only (No numericals as requested in PDF Page 1) */}
-          <div className="mt-4 flex items-center justify-between border-t border-bone/15 pt-6">
-            <div className="flex gap-4">
+          {/* Slide indicators - Loading bars only (No numericals) */}
+          <div className="mt-4 flex items-center justify-between border-t border-bone/15 pt-6 overflow-x-auto no-scrollbar">
+            <div className="flex gap-3">
               {SLIDES.map((s, idx) => (
                 <button
                   key={idx}
                   onClick={() => setI(idx)}
-                  className="group flex flex-col items-start gap-2 text-left"
+                  className="group flex flex-col items-start gap-2 text-left shrink-0"
                 >
-                  <span className="relative block h-[2px] w-20 overflow-hidden bg-bone/20 md:w-32 rounded-full">
+                  <span className="relative block h-[2px] w-12 overflow-hidden bg-bone/20 md:w-20 rounded-full">
                     {idx === i && (
                       <motion.span
                         key={`bar-${i}`}

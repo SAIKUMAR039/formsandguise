@@ -4,24 +4,28 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { ScrollWordHighlight } from "@/components/ScrollWordHighlight";
 
-import concealed from "@/assets/product-concealed.jpg";
-import sliding from "@/assets/product-sliding.jpg";
-import shower from "@/assets/product-shower.jpg";
-import glass from "@/assets/product-glass.jpg";
-import modular from "@/assets/product-modular.jpg";
-import hardware from "@/assets/product-hardware.jpg";
-import shadows from "@/assets/product-shadows.jpg";
+import concealedImg from "@/assets/images/CATALOGUE ARCHED CARDS/1.CONCEALED DOORS.png";
+import slidingImg from "@/assets/images/CATALOGUE ARCHED CARDS/2.SLIDING SYSTEMS.png";
+import showerImg from "@/assets/images/CATALOGUE ARCHED CARDS/3.SHOWER PARTITIONS.png";
+import glassImg from "@/assets/images/CATALOGUE ARCHED CARDS/4.GLASS DOORS.png";
+import modularImg from "@/assets/images/CATALOGUE ARCHED CARDS/5.MODULAR SYSTEM.png";
+import armadioImg from "@/assets/images/CATALOGUE ARCHED CARDS/6.ARMADIO.png";
+import doorHardwareImg from "@/assets/images/CATALOGUE ARCHED CARDS/7.DOOR HARDWARE.png";
+import glassHardwareImg from "@/assets/images/CATALOGUE ARCHED CARDS/8.GLASS HARDWARE.png";
+import specialImg from "@/assets/images/CATALOGUE ARCHED CARDS/9.SPECIAL APPLICATION.png";
+import finishesImg from "@/assets/images/CATALOGUE ARCHED CARDS/10.FINISHES.png";
 
 export const ARCHED_ITEMS = [
-  { n: "01", title: "Concealed Doors", subtitle: "Wooden · Pivot · Acoustic", src: concealed, to: "/products/concealed-doors" },
-  { n: "02", title: "Sliding Systems", subtitle: "Pocket · Synchro · Telescopic", src: sliding, to: "/products/sliding-systems" },
-  { n: "03", title: "Shower Partitions", subtitle: "Vanity · DIV5000 · Pivot", src: shower, to: "/products/shower-partitions" },
-  { n: "04", title: "Glass Doors", subtitle: "Swing · Pivot · Tilt+Slide", src: glass, to: "/products/glass-doors" },
-  { n: "05", title: "Modular & Armadio", subtitle: "Pikappa · Etsecutive · Only", src: modular, to: "/products/modular-systems" },
-  { n: "06", title: "Door Hardware", subtitle: "Comit · M&T · Didheya", src: hardware, to: "/products/door-hardware" },
-  { n: "07", title: "Glass Hardware", subtitle: "Hinges · Handles · Locks", src: shadows, to: "/products/glass-hardware" },
-  { n: "08", title: "Finishes", subtitle: "Bronze · Steel · Oak", src: concealed, to: "/finishes" },
-  { n: "09", title: "Special Applications", subtitle: "Spacewall · Zeromur", src: sliding, to: "/products/special-applications" },
+  { n: "01", title: "Concealed Doors", subtitle: "Wooden · Pivot · Acoustic", src: concealedImg, to: "/products/concealed-doors" },
+  { n: "02", title: "Sliding Systems", subtitle: "Pocket · Synchro · Telescopic", src: slidingImg, to: "/products/sliding-systems" },
+  { n: "03", title: "Shower Partitions", subtitle: "Vanity · DIV5000 · Pivot", src: showerImg, to: "/products/shower-partitions" },
+  { n: "04", title: "Glass Doors", subtitle: "Swing · Pivot · Tilt+Slide", src: glassImg, to: "/products/glass-doors" },
+  { n: "05", title: "Modular Systems", subtitle: "Pikappa · Etsecutive · Only", src: modularImg, to: "/products/modular-systems" },
+  { n: "06", title: "Armadio Wardrobes", subtitle: "Tinted Glass · LED Profiles", src: armadioImg, to: "/products/armadio" },
+  { n: "07", title: "Door Hardware", subtitle: "Comit · M&T · Didheya", src: doorHardwareImg, to: "/products/door-hardware" },
+  { n: "08", title: "Glass Hardware", subtitle: "Hinges · Handles · Locks", src: glassHardwareImg, to: "/products/glass-hardware" },
+  { n: "09", title: "Special Applications", subtitle: "Spacewall · Zeromur", src: specialImg, to: "/products/special-applications" },
+  { n: "10", title: "Finishes", subtitle: "Satin Brass · Obsidian · Steel", src: finishesImg, to: "/finishes" },
 ];
 
 function ArchCard({ item, index }: { item: (typeof ARCHED_ITEMS)[number]; index: number }) {
@@ -88,7 +92,7 @@ export function ArchedGrid() {
         <div className="mb-16 grid grid-cols-1 items-end gap-8 md:mb-24 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-16">
           <div>
             <span className="text-eyebrow text-bone/50">§ II — Catalogue</span>
-            {/* Scroll Word Highlight Effect (Harley Davidson Style requested in PDF Page 3) */}
+            {/* Scroll Word Highlight Effect */}
             <ScrollWordHighlight
               text="Nine chapters of architectural silence."
               className="text-display mt-6 text-5xl md:text-7xl lg:text-8xl leading-tight"
