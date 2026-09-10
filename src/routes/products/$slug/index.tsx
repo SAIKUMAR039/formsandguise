@@ -5,10 +5,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { getStoredProducts, ProductSubCategory } from "@/lib/data-store";
-import { ArrowLeft, Check, ArrowUpRight, Info, Sparkles, ChevronRight } from "lucide-react";
+import { ArrowLeft, Check, ArrowUpRight, Info, ChevronRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-export const Route = createFileRoute("/products/$slug")({
+export const Route = createFileRoute("/products/$slug/")({
   head: ({ params }) => {
     const products = getStoredProducts();
     const product = products.find((p) => p.slug === params.slug);
@@ -32,16 +32,24 @@ function SubSystemInteractiveCard({
   slug: string;
 }) {
   const isEven = idx % 2 === 0;
-  const subPageUrl = `/products/$slug/$subId`;
-  const cardRef = useRef<HTMLDivElement>(null);
+  const subPageUrl = `/products/${slug}/${sub.id}`;
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Mouse-tracking micro interaction glare
+  // ADL Design inspired smooth scroll parallax & depth scale loop
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+
+  const cardScale = useTransform(scrollYProgress, [0, 0.4, 0.8, 1], [0.94, 1, 1, 0.96]);
+  const imageY = useTransform(scrollYProgress, [0, 1], [-25, 25]);
+
+  // Mouse-tracking glare
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
-  const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
     setMousePos({ x, y });
@@ -49,34 +57,28 @@ function SubSystemInteractiveCard({
 
   return (
     <motion.div
-      id={`sub-${sub.id}`}
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      ref={containerRef}
+      style={{ scale: cardScale }}
       className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
         isEven ? "" : "lg:grid-flow-dense"
       }`}
     >
-      {/* Interactive Image Container with Mouse Beam Glare (ADL Design inspired) */}
+      {/* Interactive Image Container */}
       <Link
         to={subPageUrl as any}
-        params={{ slug, subId: sub.id }}
-        className={`relative aspect-[4/3] rounded-[36px] overflow-hidden glass border border-bone/15 group cursor-pointer ${
+        className={`relative aspect-[4/3] rounded-[36px] overflow-hidden glass border border-bone/15 group cursor-pointer block ${
           isEven ? "" : "lg:col-start-2"
         }`}
       >
         <div
-          ref={cardRef}
           onMouseMove={handleMouseMove}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
           className="relative w-full h-full"
         >
-          <img
+          <motion.img
+            style={{ y: imageY }}
             src={sub.image}
             alt={sub.name}
-            className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-108"
+            className="w-full h-[115%] object-cover transition-transform duration-1000 ease-out group-hover:scale-108"
           />
 
           {/* Micro-interaction gradient sweep layer */}
@@ -87,13 +89,7 @@ function SubSystemInteractiveCard({
             }}
           />
 
-          {/* Code badge */}
-          <div className="absolute top-5 left-5 glass px-4 py-1.5 rounded-full text-eyebrow text-xs text-bone border border-bone/20 flex items-center gap-1.5">
-            <Sparkles className="h-3 w-3 text-bone/70" />
-            <span>{sub.code}</span>
-          </div>
-
-          {/* Interactive Floating Hover CTA */}
+          {/* Floating Hover CTA */}
           <div className="absolute bottom-5 right-5 glass px-4 py-2 rounded-full text-eyebrow text-xs text-bone border border-bone/20 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
             <span>Explore Sub-System</span>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -103,20 +99,17 @@ function SubSystemInteractiveCard({
 
       {/* Content side */}
       <div className={isEven ? "" : "lg:col-start-1"}>
-        <div className="text-eyebrow text-bone/40 flex items-center gap-2">
-          <span>SYSTEM {sub.id}</span>
-          <span className="h-1 w-1 rounded-full bg-bone/40" />
-          <span className="text-bone/60">{sub.code}</span>
+        <div className="inline-block px-3 py-1 rounded-full glass border border-bone/15 text-eyebrow text-xs text-bone/60 mb-3">
+          {sub.code || `SUB-SYSTEM ${sub.id}`}
         </div>
-
-        <h2 className="text-display text-4xl md:text-5xl font-light mt-3 text-bone">
+        <h2 className="text-display text-4xl md:text-5xl font-light text-bone">
           {sub.name}
         </h2>
         <p className="mt-4 text-base text-bone/70 leading-relaxed font-light">
           {sub.description}
         </p>
 
-        {/* Features list with staggered checkmark micro-animations */}
+        {/* Features list */}
         <div className="mt-8 space-y-3">
           {sub.features.map((feat, fIdx) => (
             <motion.div
@@ -138,7 +131,6 @@ function SubSystemInteractiveCard({
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
             to={subPageUrl as any}
-            params={{ slug, subId: sub.id }}
             className="group relative inline-flex items-center gap-2 rounded-full border border-bone/30 bg-bone/10 px-7 py-3.5 text-eyebrow text-bone transition-all duration-300 hover:bg-bone hover:text-obsidian hover:shadow-[0_10px_30px_rgba(255,255,255,0.15)]"
           >
             <span>Discover More</span>
@@ -161,7 +153,6 @@ function ProductDetail() {
   const { slug } = Route.useParams();
   const products = getStoredProducts();
   const product = products.find((p) => p.slug === slug);
-  const [activeSubId, setActiveSubId] = useState<string>("");
 
   if (!product) {
     return (
@@ -173,14 +164,6 @@ function ProductDetail() {
       </div>
     );
   }
-
-  const scrollToSub = (id: string) => {
-    setActiveSubId(id);
-    const el = document.getElementById(`sub-${id}`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
 
   return (
     <LenisProvider>
@@ -198,7 +181,6 @@ function ProductDetail() {
 
           {/* Hero Section */}
           <div className="mt-8 border-b border-bone/10 pb-16">
-            <div className="text-eyebrow text-bone/50">{product.categoryNumber}</div>
             <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mt-4 font-light tracking-tight">
               {product.title}
             </h1>
@@ -206,10 +188,10 @@ function ProductDetail() {
               "{product.tagline}"
             </p>
 
-            {/* SEO & AEO Matter Block */}
+            {/* SEO & Architectural Spec Matter Block */}
             <div className="mt-10 glass rounded-3xl p-6 md:p-8 max-w-4xl border border-bone/15">
               <div className="flex items-center gap-2 text-eyebrow text-bone/60 mb-3">
-                <Info className="h-4 w-4" /> Architectural Specification Notes (SEO / GEO Matter)
+                <Info className="h-4 w-4" /> Architectural Specification Notes
               </div>
               <p className="text-sm md:text-base text-bone/80 leading-relaxed font-light">
                 {product.seoMatter}
@@ -217,33 +199,8 @@ function ProductDetail() {
             </div>
           </div>
 
-          {/* ADL Design Sticky Interactive Quick-Nav Bar */}
-          <div className="sticky top-20 z-40 my-8 py-3 bg-obsidian/80 backdrop-blur-xl border-y border-bone/10 -mx-4 px-4 md:-mx-8 md:px-8 lg:-mx-12 lg:px-12">
-            <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
-              <span className="text-eyebrow text-bone/40 text-[11px] shrink-0">SUB-SYSTEMS INDEX:</span>
-              <div className="flex items-center gap-2">
-                {product.subCategories.map((sub) => {
-                  const isActive = activeSubId === sub.id;
-                  return (
-                    <button
-                      key={sub.id}
-                      onClick={() => scrollToSub(sub.id)}
-                      className={`px-4 py-1.5 rounded-full text-eyebrow text-xs transition-all shrink-0 border ${
-                        isActive
-                          ? "bg-bone text-obsidian border-bone font-medium"
-                          : "glass border-bone/15 text-bone/70 hover:text-bone hover:border-bone/40"
-                      }`}
-                    >
-                      {sub.code} · {sub.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Sub-categories List with ADL Micro-Interactions */}
-          <div className="mt-12 space-y-32">
+          {/* Sub-categories List with ADL Design Looping Depth Scroll */}
+          <div className="mt-16 space-y-32">
             {product.subCategories.map((sub, idx) => (
               <SubSystemInteractiveCard
                 key={sub.id}

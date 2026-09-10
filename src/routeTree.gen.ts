@@ -17,7 +17,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as JournalIndexRouteImport } from './routes/journal/index'
 import { Route as JournalSlugRouteImport } from './routes/journal/$slug'
 import { Route as ProductsIndexRouteImport } from './routes/products/index'
-import { Route as ProductsSlugRouteImport } from './routes/products/$slug'
+import { Route as ProductsSlugIndexRouteImport } from './routes/products/$slug/index'
 import { Route as ProductsSlugSubIdRouteImport } from './routes/products/$slug/$subId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -60,15 +60,15 @@ const ProductsIndexRoute = ProductsIndexRouteImport.update({
   path: '/products/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProductsSlugRoute = ProductsSlugRouteImport.update({
-  id: '/products/$slug',
-  path: '/products/$slug',
+const ProductsSlugIndexRoute = ProductsSlugIndexRouteImport.update({
+  id: '/products/$slug/',
+  path: '/products/$slug/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsSlugSubIdRoute = ProductsSlugSubIdRouteImport.update({
-  id: '/$subId',
-  path: '/$subId',
-  getParentRoute: () => ProductsSlugRoute,
+  id: '/products/$slug/$subId',
+  path: '/products/$slug/$subId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -77,11 +77,11 @@ export interface FileRoutesByFullPath {
   '/finishes': typeof FinishesRoute
   '/projects': typeof ProjectsRoute
   '/journal/$slug': typeof JournalSlugRoute
-  '/products/$slug': typeof ProductsSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/products/$slug/$subId': typeof ProductsSlugSubIdRoute
+  '/products/$slug/': typeof ProductsSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -89,11 +89,11 @@ export interface FileRoutesByTo {
   '/finishes': typeof FinishesRoute
   '/projects': typeof ProjectsRoute
   '/journal/$slug': typeof JournalSlugRoute
-  '/products/$slug': typeof ProductsSlugRouteWithChildren
   '/admin': typeof AdminIndexRoute
   '/journal': typeof JournalIndexRoute
   '/products': typeof ProductsIndexRoute
   '/products/$slug/$subId': typeof ProductsSlugSubIdRoute
+  '/products/$slug': typeof ProductsSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -102,11 +102,11 @@ export interface FileRoutesById {
   '/finishes': typeof FinishesRoute
   '/projects': typeof ProjectsRoute
   '/journal/$slug': typeof JournalSlugRoute
-  '/products/$slug': typeof ProductsSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/journal/': typeof JournalIndexRoute
   '/products/': typeof ProductsIndexRoute
   '/products/$slug/$subId': typeof ProductsSlugSubIdRoute
+  '/products/$slug/': typeof ProductsSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -116,11 +116,11 @@ export interface FileRouteTypes {
     | '/finishes'
     | '/projects'
     | '/journal/$slug'
-    | '/products/$slug'
     | '/admin/'
     | '/journal/'
     | '/products/'
     | '/products/$slug/$subId'
+    | '/products/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,11 +128,11 @@ export interface FileRouteTypes {
     | '/finishes'
     | '/projects'
     | '/journal/$slug'
-    | '/products/$slug'
     | '/admin'
     | '/journal'
     | '/products'
     | '/products/$slug/$subId'
+    | '/products/$slug'
   id:
     | '__root__'
     | '/'
@@ -140,11 +140,11 @@ export interface FileRouteTypes {
     | '/finishes'
     | '/projects'
     | '/journal/$slug'
-    | '/products/$slug'
     | '/admin/'
     | '/journal/'
     | '/products/'
     | '/products/$slug/$subId'
+    | '/products/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -153,10 +153,11 @@ export interface RootRouteChildren {
   FinishesRoute: typeof FinishesRoute
   ProjectsRoute: typeof ProjectsRoute
   JournalSlugRoute: typeof JournalSlugRoute
-  ProductsSlugRoute: typeof ProductsSlugRouteWithChildren
   AdminIndexRoute: typeof AdminIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  ProductsSlugSubIdRoute: typeof ProductsSlugSubIdRoute
+  ProductsSlugIndexRoute: typeof ProductsSlugIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -217,34 +218,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/products/$slug': {
-      id: '/products/$slug'
+    '/products/$slug/': {
+      id: '/products/$slug/'
       path: '/products/$slug'
-      fullPath: '/products/$slug'
-      preLoaderRoute: typeof ProductsSlugRouteImport
+      fullPath: '/products/$slug/'
+      preLoaderRoute: typeof ProductsSlugIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products/$slug/$subId': {
       id: '/products/$slug/$subId'
-      path: '/$subId'
+      path: '/products/$slug/$subId'
       fullPath: '/products/$slug/$subId'
       preLoaderRoute: typeof ProductsSlugSubIdRouteImport
-      parentRoute: typeof ProductsSlugRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface ProductsSlugRouteChildren {
-  ProductsSlugSubIdRoute: typeof ProductsSlugSubIdRoute
-}
-
-const ProductsSlugRouteChildren: ProductsSlugRouteChildren = {
-  ProductsSlugSubIdRoute: ProductsSlugSubIdRoute,
-}
-
-const ProductsSlugRouteWithChildren = ProductsSlugRoute._addFileChildren(
-  ProductsSlugRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -252,10 +241,11 @@ const rootRouteChildren: RootRouteChildren = {
   FinishesRoute: FinishesRoute,
   ProjectsRoute: ProjectsRoute,
   JournalSlugRoute: JournalSlugRoute,
-  ProductsSlugRoute: ProductsSlugRouteWithChildren,
   AdminIndexRoute: AdminIndexRoute,
   JournalIndexRoute: JournalIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  ProductsSlugSubIdRoute: ProductsSlugSubIdRoute,
+  ProductsSlugIndexRoute: ProductsSlugIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

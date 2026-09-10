@@ -1,11 +1,12 @@
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Upload, X, Check, Building2, HardHat, PackageOpen, FolderKanban } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 const TABS = [
   {
     id: "showroom",
-    label: "Showroom Visit",
+    labelKey: "showroomVisit",
     icon: Building2,
     hint: "Book a curated walk-through of our Dubai atelier.",
     matter: [
@@ -17,7 +18,7 @@ const TABS = [
   },
   {
     id: "consult",
-    label: "Site Consultation",
+    labelKey: "siteConsultation",
     icon: HardHat,
     hint: "We meet you on-site to survey openings and detail requirements.",
     matter: [
@@ -29,7 +30,7 @@ const TABS = [
   },
   {
     id: "samples",
-    label: "Sample Requests",
+    labelKey: "sampleRequests",
     icon: PackageOpen,
     hint: "Physical finish, hardware and glass samples couriered to you.",
     matter: [
@@ -41,7 +42,7 @@ const TABS = [
   },
   {
     id: "projects",
-    label: "Projects Inquiry",
+    labelKey: "projectsInquiry",
     icon: FolderKanban,
     hint: "Share drawings — we return a specification package.",
     matter: [
@@ -54,6 +55,7 @@ const TABS = [
 ] as const;
 
 export function ContactHub() {
+  const { t } = useLanguage();
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("showroom");
   const [files, setFiles] = useState<File[]>([]);
   const [dragOver, setDragOver] = useState(false);
@@ -74,38 +76,37 @@ export function ContactHub() {
   };
 
   return (
-    <section id="contact" className="relative bg-obsidian px-4 py-24 md:px-8 md:py-36 lg:px-12">
+    <section id="contact" className="relative bg-obsidian px-4 py-10 md:px-8 md:py-16 lg:px-12">
       <div className="mx-auto max-w-[1600px]">
-        <div className="mb-14 grid grid-cols-1 items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {/* Reduced vertical padding by 50%+ and updated paragraph copy per PDF Page 3 */}
+        <div className="mb-10 grid grid-cols-1 items-end gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <span className="text-eyebrow text-bone/50">§ V — Contact</span>
-            <h2 className="text-display mt-6 text-5xl md:text-7xl lg:text-8xl">
-              Begin an<br /><span className="italic">inquiry.</span>
+            <h2 className="text-display text-5xl md:text-7xl lg:text-8xl">
+              {t("beginInquiry")}
             </h2>
           </div>
-          <p className="text-sm text-bone/60 md:text-base md:pb-4 font-light leading-relaxed">
-            Attach floor plans, elevations or a moodboard — our product leaders
-            reply within one working day with a tailored proposal and next steps.
+          <p className="text-sm text-bone/70 md:text-base md:pb-2 font-light leading-relaxed">
+            {t("contactSubtitle")}
           </p>
         </div>
 
         <div className="glass-strong overflow-hidden rounded-[32px] border border-bone/15">
           {/* Tabs */}
           <div className="grid grid-cols-2 border-b border-bone/10 md:grid-cols-4">
-            {TABS.map((t) => {
-              const Icon = t.icon;
-              const isActive = t.id === tab;
+            {TABS.map((tabItem) => {
+              const Icon = tabItem.icon;
+              const isActive = tabItem.id === tab;
               return (
                 <button
-                  key={t.id}
-                  onClick={() => setTab(t.id)}
+                  key={tabItem.id}
+                  onClick={() => setTab(tabItem.id)}
                   className={`relative flex flex-col items-start gap-3 border-r border-bone/10 p-5 text-left transition-colors last:border-r-0 md:p-7 ${
                     isActive ? "bg-bone/[0.04]" : "hover:bg-bone/[0.02]"
                   }`}
                 >
                   <Icon className={`h-5 w-5 ${isActive ? "text-bone" : "text-bone/50"}`} />
                   <span className={`text-eyebrow ${isActive ? "text-bone" : "text-bone/60"}`}>
-                    {t.label}
+                    {t(tabItem.labelKey)}
                   </span>
                   {isActive && (
                     <motion.span
@@ -119,7 +120,7 @@ export function ContactHub() {
           </div>
 
           <form onSubmit={submit} className="grid grid-cols-1 gap-0 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-            {/* Left dynamic matter panel (PDF Page 4 request) */}
+            {/* Left dynamic matter panel */}
             <div className="border-b border-bone/10 p-6 md:p-10 lg:border-b-0 lg:border-r border-bone/10 flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div

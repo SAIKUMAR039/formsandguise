@@ -1,17 +1,43 @@
-import concealedCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/1.CONCEALED DOORS.png";
-import slidingCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/2.SLIDING SYSTEMS.png";
-import showerCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/3.SHOWER PARTITIONS.png";
-import glassCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/4.GLASS DOORS.png";
-import modularCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/5.MODULAR SYSTEM.png";
-import armadioCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/6.ARMADIO.png";
-import doorHardwareCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/7.DOOR HARDWARE.png";
-import glassHardwareCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/8.GLASS HARDWARE.png";
-import specialCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/9.SPECIAL APPLICATION.png";
-import finishesCatImg from "@/assets/images/CATALOGUE ARCHED CARDS/10.FINISHES.png";
+import concealedCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/1.CONCEALED DOORS.png";
+import slidingCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/2. SLIDING SYSTEMS.png";
+import showerCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/3. SHOWER PARTITIONS.png";
+import glassCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/4. GLASS DOORS.png";
+import modularCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/5. Modular systems.png";
+import armadioCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/6.Armadio.png";
+import doorHardwareCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/7. Door Hardware.png";
+import glassHardwareCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/8.Glass Hardware.png";
+import specialCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/9. SPECIAL aPPLICATIONS.png";
+import finishesCatImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/8.Glass Hardware.png";
 
-import sub11Img from "@/assets/images/Subproduct details/1.0CONCEALED DOORS/1.1 CONCEALED WOODEN DOORS.png";
-import sub12Img from "@/assets/images/Subproduct details/1.0CONCEALED DOORS/1.2 CONCEALED PIVOT DOORS.png";
-import sub13Img from "@/assets/images/Subproduct details/1.0CONCEALED DOORS/1.3CONCEALED ACOUSTIC DOORS.png";
+import sub11Img from "@/assets/images/img/Subproduct details/1.0CONCEALED DOORS/1.1 CONCEALED WOODEN DOORS.png";
+import sub12Img from "@/assets/images/img/Subproduct details/1.0CONCEALED DOORS/1.2 CONCEALED PIVOT DOORS.png";
+import sub13Img from "@/assets/images/img/Subproduct details/1.0CONCEALED DOORS/1.3CONCEALED ACOUSTIC DOORS.png";
+
+import sub21Img from "@/assets/images/img/Subproduct details/2.0SLIDING SYSTEMS/2.1.png";
+import sub22Img from "@/assets/images/img/Subproduct details/2.0SLIDING SYSTEMS/2.2.png";
+import sub23Img from "@/assets/images/img/Subproduct details/2.0SLIDING SYSTEMS/2.3.png";
+import sub24Img from "@/assets/images/img/Subproduct details/2.0SLIDING SYSTEMS/2.4.png";
+import sub25Img from "@/assets/images/img/Subproduct details/2.0SLIDING SYSTEMS/2.5.png";
+
+import sub31Img from "@/assets/images/img/Subproduct details/3.0SHOWER PARTITIONS/3.1.png";
+import sub32Img from "@/assets/images/img/Subproduct details/3.0SHOWER PARTITIONS/3.2.png";
+import sub33Img from "@/assets/images/img/Subproduct details/3.0SHOWER PARTITIONS/3.3.png";
+import sub34Img from "@/assets/images/img/Subproduct details/3.0SHOWER PARTITIONS/3.4.png";
+
+import sub41Img from "@/assets/images/img/Subproduct details/4.0GLASS DOORS/4.1.png";
+import sub42Img from "@/assets/images/img/Subproduct details/4.0GLASS DOORS/4.2.png";
+import sub43Img from "@/assets/images/img/Subproduct details/4.0GLASS DOORS/4.3.png";
+
+import sub51Img from "@/assets/images/img/Subproduct details/5.0MODULAR SYSTEM/5.1.png";
+import sub52Img from "@/assets/images/img/Subproduct details/5.0MODULAR SYSTEM/5.2.png";
+
+import sub71Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.1.png";
+import sub72Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.2.png";
+import sub73Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.3.png";
+import sub74Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.4.png";
+import sub75Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.5.png";
+import sub76Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.6.png";
+import sub77Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.7.png";
 
 export interface ProductSubCategory {
   id: string;
@@ -81,18 +107,18 @@ export interface Inquiry {
   status: "new" | "reviewed" | "completed";
 }
 
-// Initial seed data based on SITE CONTENTS.pdf and real client assets
+// Initial seed data based on docs/comments 1.pdf updates
 export const INITIAL_PRODUCTS: ProductCategory[] = [
   {
     id: "cat-1",
     slug: "concealed-doors",
     title: "Concealed Doors",
     categoryNumber: "PAGE 1.0",
-    tagline: "Filomuro Architecture & Seamless Flush Boundaries",
+    tagline: "Seamless continuation of the wall that preserves the flow of a room’s design",
     description:
       "Concealed doors offer designers the ability to integrate door leaves into surrounding wall treatments without visible frames, architraves, or protruding hinges.",
     seoMatter:
-      "Concealed doors (Filomuro systems) designed in Dubai & Milano for luxury residential villas, executive suites, and acoustic spaces. Engineered hidden frame profiles for seamless flush mounting into drywall or masonry.",
+      "In Dubai, we provide Concealed Doors which eliminates the visual noise of traditional frames and allow the architecture to speak itself. Concealed doors, Flushed Doors Or Hidden Doors, named as pleased will blend with wall whether it is texture paint, Micro Cement; wallpaper or any design; creating a continuous canvas of your interiors which is pure innovation and luxury.",
     coverImage: concealedCatImg,
     subCategories: [
       {
@@ -100,8 +126,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         name: "Concealed Wooden Doors",
         code: "FG-CD-1.1",
         description:
-          "Flush wooden door systems with invisible aluminium sub-frames. Paintable, veneered, or clad in stone and fabric.",
-        features: ["Flush with drywall & masonry", "Invisible 3D adjustable hinges", "Magnetic silent lock latch", "Up to 3000mm ceiling height"],
+          "Invisible Extruded Aluminium frames with wooden doors. Paintable, Veneered or cladded with Ceramics, or Fabrics, including leather",
+        features: ["Flush with drywall & masonry", "Invisible 3D adjustable hinges", "Magnetic silent lock latch", "Up to 3400mm Ceiling height"],
         image: sub11Img,
         gallery: [sub11Img, sub12Img],
       },
@@ -110,8 +136,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         name: "Concealed Pivot Doors",
         code: "FG-CD-1.2",
         description:
-          "Grand entrance concealed pivot systems operating on hidden floor pivots with soft-close motion dampening.",
-        features: ["Floor-integrated pivot hinge", "360° hold-open indexing", "Heavy load capacity up to 350kg", "Zero top lintel visual trace"],
+          "We provide Concealed Doors with pivot systems in Dubai, UAE which allow transition of space operating on hidden floor and ceiling pivots.",
+        features: ["Pull or Push Opening", "Heavy load capacity", "Floor-integrated pivot hinge", "Zero top lintel visual trace"],
         image: sub12Img,
         gallery: [sub12Img, sub11Img],
       },
@@ -120,8 +146,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         name: "Concealed Acoustic Doors",
         code: "FG-CD-1.3",
         description:
-          "High-performance acoustic concealed doors rated up to Rw 44dB with drop-down automatic perimeter seals.",
-        features: ["Acoustic rating up to 44dB", "Automatic drop-down bottom seal", "Intumescent fire seals", "Heavy core sound insulation"],
+          "Certified Acoustic concealed doors",
+        features: ["Soundproof Perimeter Seals", "Acoustic rating up to 44dB", "Automatic drop-down bottom seal", "Intumescent fire seals"],
         image: sub13Img,
         gallery: [sub13Img, sub11Img],
       },
@@ -130,8 +156,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         name: "Hidden Doors with Aluminium Core",
         code: "FG-CD-1.4",
         description:
-          "Extruded structural aluminium core doors ensuring warp resistance even in high humidity climates.",
-        features: ["Warp-free aluminium skeleton", "Supports oversized panels", "Integrated thermal breaks", "Custom veneer overlay"],
+          "Extruded Aluminium Structural Door Core with open faces front and back to clad in",
+        features: ["Extruded Aluminium door leaf casing", "Integrated System for onsite custom overlays", "Infinite customization", "Warp-free aluminium skeleton"],
         image: concealedCatImg,
         gallery: [concealedCatImg],
       },
@@ -146,7 +172,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
     description:
       "Precision-engineered sliding door tracks and pocket systems that glides smoothly into wall cavities or surface tracks.",
     seoMatter:
-      "Modern sliding door hardware, pocket door systems, telescopic sliding mechanisms and synchro glass sliders for luxury residential and commercial developments.",
+      "Pocket doors, Sliding Glass doors, or Glass partitions in Dubai, UAE. We at Forms and Guise are here to maximize the space and allow a smooth transition from one space to another, optimizing Spaces with tailormade solutions. We believe in boundaries that define a space without ever confining to it.",
     coverImage: slidingCatImg,
     subCategories: [
       {
@@ -155,44 +181,44 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-SS-2.1",
         description: "Pocket sliding cassette frames disappearing cleanly into wall cavities with fluid soft-close action.",
         features: ["Fully integrated wall cavity cassette", "Dual soft-close mechanism", "Removable track for maintenance", "Minimal push-latch retrieval"],
-        image: slidingCatImg,
-        gallery: [slidingCatImg],
+        image: sub21Img,
+        gallery: [sub21Img, slidingCatImg],
       },
       {
         id: "2.2",
         name: "Space Savers",
         code: "FG-SS-2.2",
-        description: "Bi-folding sliding door hardware allowing tight doorway clearances without sacrificing opening width.",
-        features: ["50% footprint reduction", "Smooth ceiling tracks", "Magnetic alignment catches"],
-        image: slidingCatImg,
-        gallery: [slidingCatImg],
+        description: "Designed not only to respond to the demand for space optimization but proposing itself As a real piece of furniture. Your perfect solution for space saving for city life in Dubai",
+        features: ["14 Ranges of Modules", "Suitable for new construction or renovations", "Space optimizations", "Customization of finishes"],
+        image: sub22Img,
+        gallery: [sub22Img, slidingCatImg],
       },
       {
         id: "2.3",
         name: "Synchro Systems",
         code: "FG-SS-2.3",
-        description: "Synchronized dual-sliding door hardware where moving one door automatically glides the opposing panel.",
-        features: ["Synchronized bi-parting action", "Cable-driven pulley mechanism", "Soft-stop braking"],
-        image: slidingCatImg,
-        gallery: [slidingCatImg],
+        description: "An innovative system with slim profiles allowing movement of panels in both directions, creating and closing spaces uniquely.",
+        features: ["Upto Six Sliding Panels in both directions", "Sleek Design", "Space optimizations", "Maximum flexibility & Functionality"],
+        image: sub23Img,
+        gallery: [sub23Img, slidingCatImg],
       },
       {
         id: "2.4",
         name: "Telescopic",
         code: "FG-SS-2.4",
-        description: "Multi-leaf telescopic sliding tracks stacking multiple panels neatly behind a single fixed glass/wall section.",
+        description: "Synchronized dual-sliding door hardware where moving one door automatically glides the opposing panel.",
         features: ["Multi-panel sliding stack", "Belting drive linkage", "Compact profile footprint"],
-        image: slidingCatImg,
-        gallery: [slidingCatImg],
+        image: sub24Img,
+        gallery: [sub24Img, slidingCatImg],
       },
       {
         id: "2.5",
-        name: "Fix + Slide",
+        name: "Sliding + Partitions",
         code: "FG-SS-2.5",
-        description: "Combined fixed panel side-lites with integrated sliding doors for room division.",
-        features: ["Clean glass-to-glass profiles", "Frameless visual threshold", "Concealed floor guides"],
-        image: slidingCatImg,
-        gallery: [slidingCatImg],
+        description: "Slim profiles System for partitions is popular in Dubai, UAE, allowing movement of panels in both directions if required while fixed glass partitions divides the space and yet welcomes you",
+        features: ["Partition with Sliding System", "Sleek Design", "Space optimizations", "Maximum flexibility & Functionality"],
+        image: sub25Img,
+        gallery: [sub25Img, slidingCatImg],
       },
     ],
   },
@@ -214,8 +240,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-SP-3.1",
         description: "Seamless glass partitions integrating vanity units with water-tight minimalist profiles.",
         features: ["Ultra-clear low iron glass", "Anti-limescale glass coating", "Flush interior hinges"],
-        image: showerCatImg,
-        gallery: [showerCatImg],
+        image: sub31Img,
+        gallery: [sub31Img, showerCatImg],
       },
       {
         id: "3.2",
@@ -223,8 +249,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-SP-3.2",
         description: "Premium architectural black-framed partition grid system with hidden magnetic catch.",
         features: ["Slimline aluminium frame", "Custom grid layouts", "Acoustic rubber seals"],
-        image: showerCatImg,
-        gallery: [showerCatImg],
+        image: sub32Img,
+        gallery: [sub32Img, showerCatImg],
       },
       {
         id: "3.3",
@@ -232,8 +258,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-SP-3.3",
         description: "Frameless glass pivot shower doors rotating on vertical stainless steel axis pins.",
         features: ["Self-closing pin mechanism", "90° indexing", "Zero wall profile requirement"],
-        image: showerCatImg,
-        gallery: [showerCatImg],
+        image: sub33Img,
+        gallery: [sub33Img, showerCatImg],
       },
       {
         id: "3.4",
@@ -241,8 +267,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-SP-3.4",
         description: "Heavy duty brass glass-to-glass and glass-to-wall hinges in custom PVD finishes.",
         features: ["180° swing radius", "Adjustable zero-point return", "Rust-free brass forge"],
-        image: showerCatImg,
-        gallery: [showerCatImg],
+        image: sub34Img,
+        gallery: [sub34Img, showerCatImg],
       },
     ],
   },
@@ -262,8 +288,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-GD-4.1",
         description: "Frameless glass swing doors with hydraulic patch fittings.",
         features: ["Soft hydraulic closing", "No floor recess required", "Tempered safety glass"],
-        image: glassCatImg,
-        gallery: [glassCatImg],
+        image: sub41Img,
+        gallery: [sub41Img, glassCatImg],
       },
       {
         id: "4.2",
@@ -271,8 +297,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-GD-4.2",
         description: "Floor-to-ceiling glass pivot panels with integrated pull handles.",
         features: ["Max height 3200mm", "Concealed hydraulic floor spring", "Minimalist patch fittings"],
-        image: glassCatImg,
-        gallery: [glassCatImg],
+        image: sub42Img,
+        gallery: [sub42Img, glassCatImg],
       },
       {
         id: "4.3",
@@ -280,8 +306,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-GD-4.3",
         description: "Multifunctional tilt & slide hardware for acoustic separation and ventilation.",
         features: ["Dual motion tilt & slide", "Perimeter multi-point locking", "Thermal break profiles"],
-        image: glassCatImg,
-        gallery: [glassCatImg],
+        image: sub43Img,
+        gallery: [sub43Img, glassCatImg],
       },
     ],
   },
@@ -301,8 +327,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-MS-5.1",
         description: "Italian modular wall cladding matrix with integrated concealed doors and shelving.",
         features: ["Integrated LED raceways", "Snap-on stone/wood panels", "Flush door alignment"],
-        image: modularCatImg,
-        gallery: [modularCatImg],
+        image: sub51Img,
+        gallery: [sub51Img, modularCatImg],
       },
       {
         id: "5.2",
@@ -310,8 +336,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-MS-5.2",
         description: "Executive office glass partitioning modular framework with integrated blinds.",
         features: ["Double glass acoustic core", "Concealed wiring channels", "Modular door frames"],
-        image: modularCatImg,
-        gallery: [modularCatImg],
+        image: sub52Img,
+        gallery: [sub52Img, modularCatImg],
       },
     ],
   },
@@ -370,8 +396,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-DH-7.1",
         description: "Contemporary designer lever handles on minimal rosettes and backplates.",
         features: ["Solid forged brass & bronze", "PVD anti-bacterial coating", "Minimal 3mm thin rosette"],
-        image: doorHardwareCatImg,
-        gallery: [doorHardwareCatImg],
+        image: sub71Img,
+        gallery: [sub71Img, doorHardwareCatImg],
       },
       {
         id: "7.2",
@@ -379,8 +405,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-DH-7.2",
         description: "Classic Venetian handcrafted brass handles for classical estates and villas.",
         features: ["Hand-burnished antique finish", "Intricate baroque detailing"],
-        image: doorHardwareCatImg,
-        gallery: [doorHardwareCatImg],
+        image: sub72Img,
+        gallery: [sub72Img, doorHardwareCatImg],
       },
       {
         id: "7.3",
@@ -388,8 +414,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-DH-7.3",
         description: "Architectural entrance pull handles up to 2.4 meters long.",
         features: ["Architectural grade 316 stainless steel", "Leather wrapped or knurled metal"],
-        image: doorHardwareCatImg,
-        gallery: [doorHardwareCatImg],
+        image: sub73Img,
+        gallery: [sub73Img, doorHardwareCatImg],
       },
       {
         id: "7.4",
@@ -397,8 +423,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-DH-7.4",
         description: "Recessed flush pull cups and edge pulls for sliding pocket doors.",
         features: ["Flush surface mounting", "Integrated thumbturn privacy lock"],
-        image: doorHardwareCatImg,
-        gallery: [doorHardwareCatImg],
+        image: sub74Img,
+        gallery: [sub74Img, doorHardwareCatImg],
       },
       {
         id: "7.5",
@@ -406,8 +432,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-DH-7.5",
         description: "Flush handles sitting entirely flat against the door plane when not in use.",
         features: ["Zero-projection fold-out lever", "Magnetic spring push-return"],
-        image: doorHardwareCatImg,
-        gallery: [doorHardwareCatImg],
+        image: sub75Img,
+        gallery: [sub75Img, doorHardwareCatImg],
       },
       {
         id: "7.6",
@@ -415,8 +441,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-DH-7.6",
         description: "3D-adjustable concealed hinges supporting up to 200kg door weight.",
         features: ["3D independent axis adjustment", "180° opening angle", "Fire rated up to 120 mins"],
-        image: doorHardwareCatImg,
-        gallery: [doorHardwareCatImg],
+        image: sub76Img,
+        gallery: [sub76Img, doorHardwareCatImg],
       },
       {
         id: "7.7",
@@ -424,8 +450,8 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         code: "FG-DH-7.7",
         description: "Silent magnetic latch locks and anti-snap high security Euro profile cylinders.",
         features: ["Magnetic latch retracts silently", "Master key system compatibility"],
-        image: doorHardwareCatImg,
-        gallery: [doorHardwareCatImg],
+        image: sub77Img,
+        gallery: [sub77Img, doorHardwareCatImg],
       },
     ],
   },
@@ -646,12 +672,12 @@ export const INITIAL_INQUIRIES: Inquiry[] = [
 
 // Helper store functions with localStorage fallback
 const STORAGE_KEYS = {
-  PRODUCTS: "fg_products_v2",
-  PROJECTS: "fg_projects_v2",
-  FINISHES: "fg_finishes_v2",
-  BLOGS: "fg_blogs_v2",
-  INQUIRIES: "fg_inquiries_v2",
-  SUBSCRIBERS: "fg_subscribers_v2",
+  PRODUCTS: "fg_products_v3",
+  PROJECTS: "fg_projects_v3",
+  FINISHES: "fg_finishes_v3",
+  BLOGS: "fg_blogs_v3",
+  INQUIRIES: "fg_inquiries_v3",
+  SUBSCRIBERS: "fg_subscribers_v3",
 };
 
 export function getStoredProducts(): ProductCategory[] {

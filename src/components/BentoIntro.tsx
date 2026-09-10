@@ -8,12 +8,9 @@ const easing = [0.22, 1, 0.36, 1] as const;
 
 export function BentoIntro() {
   return (
-    <section id="collections" className="relative bg-obsidian px-4 py-24 md:px-8 md:py-32 lg:px-12">
+    <section id="collections" className="relative bg-obsidian px-4 py-20 md:px-8 md:py-28 lg:px-12">
       <div className="mx-auto max-w-[1600px]">
-        <div className="mb-12 flex items-end justify-between">
-          <span className="text-eyebrow text-bone/50" data-edit-id="bento-eyebrow">
-            § II — Composition
-          </span>
+        <div className="mb-8 flex items-end justify-between">
           <span className="hidden text-eyebrow text-bone/40 md:inline">Featured · 2026</span>
         </div>
 
@@ -118,11 +115,12 @@ export function BentoIntro() {
           </motion.a>
         </div>
 
+        {/* Brand quote updated per PDF Page 7 */}
         <p
-          className="text-display mx-auto mt-10 max-w-3xl text-center text-lg italic text-bone/70 md:text-2xl"
+          className="text-display mx-auto mt-12 max-w-4xl text-center text-lg italic text-bone/80 md:text-2xl font-light"
           data-edit-id="bento-caption"
         >
-          A composition of thresholds — <strong className="not-italic font-medium text-bone">weight, silence and shadow</strong> — resolved into a single language of detail.
+          <strong className="not-italic font-medium text-bone">Our Philosophy:</strong> Uncompromising Craftsmanship; Tactile Experience ; Architectural Innovation &amp; <span className="italic">“La Bellezza Funzionale”</span>
         </p>
       </div>
     </section>

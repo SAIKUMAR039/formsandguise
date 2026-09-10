@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import logoAsset from "@/assets/forms-guise-white.svg";
+import { useLanguage } from "@/lib/i18n";
 
 const logoSrc =
   typeof logoAsset === "string"
@@ -38,16 +39,19 @@ const COLS = [
 ];
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
-    <footer className="bg-obsidian px-4 pt-20 pb-10 md:px-8 lg:px-12">
+    <footer className="bg-obsidian px-4 pt-16 pb-10 md:px-8 lg:px-12">
       <div className="mx-auto max-w-[1600px]">
         <div className="grid grid-cols-1 gap-10 border-t border-bone/10 pt-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <Link to="/">
               <img src={logoSrc} alt="Forms & Guise" className="h-6 w-auto object-contain" />
             </Link>
-            <p className="mt-6 max-w-xs text-sm text-bone/60 leading-relaxed font-light">
-              Architectural hardware and quiet threshold systems.
+            <p className="mt-6 max-w-xs text-sm text-bone/70 leading-relaxed font-light">
+              {t("italianSystems")}
+              <br />
               Ibn Battuta Gate Offices, Dubai — Milano.
             </p>
           </div>
@@ -67,7 +71,7 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Large Logo Banner (PDF Page 5 Request) */}
+        {/* Large Logo Banner */}
         <div className="mt-16 hidden md:block border-t border-bone/10 pt-10">
           <img src={logoSrc} alt="FORMS & GUISE" className="w-full h-auto max-h-36 object-contain opacity-90" />
         </div>

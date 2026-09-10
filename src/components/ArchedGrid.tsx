@@ -2,33 +2,32 @@ import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { ScrollWordHighlight } from "@/components/ScrollWordHighlight";
+import { useLanguage } from "@/lib/i18n";
 
-import concealedImg from "@/assets/images/CATALOGUE ARCHED CARDS/1.CONCEALED DOORS.png";
-import slidingImg from "@/assets/images/CATALOGUE ARCHED CARDS/2.SLIDING SYSTEMS.png";
-import showerImg from "@/assets/images/CATALOGUE ARCHED CARDS/3.SHOWER PARTITIONS.png";
-import glassImg from "@/assets/images/CATALOGUE ARCHED CARDS/4.GLASS DOORS.png";
-import modularImg from "@/assets/images/CATALOGUE ARCHED CARDS/5.MODULAR SYSTEM.png";
-import armadioImg from "@/assets/images/CATALOGUE ARCHED CARDS/6.ARMADIO.png";
-import doorHardwareImg from "@/assets/images/CATALOGUE ARCHED CARDS/7.DOOR HARDWARE.png";
-import glassHardwareImg from "@/assets/images/CATALOGUE ARCHED CARDS/8.GLASS HARDWARE.png";
-import specialImg from "@/assets/images/CATALOGUE ARCHED CARDS/9.SPECIAL APPLICATION.png";
-import finishesImg from "@/assets/images/CATALOGUE ARCHED CARDS/10.FINISHES.png";
+import concealedImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/1.CONCEALED DOORS.png";
+import slidingImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/2. SLIDING SYSTEMS.png";
+import showerImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/3. SHOWER PARTITIONS.png";
+import glassImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/4. GLASS DOORS.png";
+import modularImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/5. Modular systems.png";
+import armadioImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/6.Armadio.png";
+import doorHardwareImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/7. Door Hardware.png";
+import glassHardwareImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/8.Glass Hardware.png";
+import specialImg from "@/assets/images/img/CATALOGUE ARCHED CARDS/9. SPECIAL aPPLICATIONS.png";
 
 export const ARCHED_ITEMS = [
-  { n: "01", title: "Concealed Doors", subtitle: "Wooden · Pivot · Acoustic", src: concealedImg, to: "/products/concealed-doors" },
-  { n: "02", title: "Sliding Systems", subtitle: "Pocket · Synchro · Telescopic", src: slidingImg, to: "/products/sliding-systems" },
-  { n: "03", title: "Shower Partitions", subtitle: "Vanity · DIV5000 · Pivot", src: showerImg, to: "/products/shower-partitions" },
-  { n: "04", title: "Glass Doors", subtitle: "Swing · Pivot · Tilt+Slide", src: glassImg, to: "/products/glass-doors" },
-  { n: "05", title: "Modular Systems", subtitle: "Pikappa · Etsecutive · Only", src: modularImg, to: "/products/modular-systems" },
-  { n: "06", title: "Armadio Wardrobes", subtitle: "Tinted Glass · LED Profiles", src: armadioImg, to: "/products/armadio" },
-  { n: "07", title: "Door Hardware", subtitle: "Comit · M&T · Didheya", src: doorHardwareImg, to: "/products/door-hardware" },
-  { n: "08", title: "Glass Hardware", subtitle: "Hinges · Handles · Locks", src: glassHardwareImg, to: "/products/glass-hardware" },
-  { n: "09", title: "Special Applications", subtitle: "Spacewall · Zeromur", src: specialImg, to: "/products/special-applications" },
-  { n: "10", title: "Finishes", subtitle: "Satin Brass · Obsidian · Steel", src: finishesImg, to: "/finishes" },
+  { id: "1", n: "01", titleKey: "cat1_title", subKey: "cat1_sub", src: concealedImg, to: "/products/concealed-doors" },
+  { id: "2", n: "02", titleKey: "cat2_title", subKey: "cat2_sub", src: slidingImg, to: "/products/sliding-systems" },
+  { id: "3", n: "03", titleKey: "cat3_title", subKey: "cat3_sub", src: showerImg, to: "/products/shower-partitions" },
+  { id: "4", n: "04", titleKey: "cat4_title", subKey: "cat4_sub", src: glassImg, to: "/products/glass-doors" },
+  { id: "5", n: "05", titleKey: "cat5_title", subKey: "cat5_sub", src: modularImg, to: "/products/modular-systems" },
+  { id: "6", n: "06", titleKey: "cat6_title", subKey: "cat6_sub", src: armadioImg, to: "/products/armadio" },
+  { id: "7", n: "07", titleKey: "cat7_title", subKey: "cat7_sub", src: doorHardwareImg, to: "/products/door-hardware" },
+  { id: "8", n: "08", titleKey: "cat8_title", subKey: "cat8_sub", src: glassHardwareImg, to: "/products/glass-hardware" },
+  { id: "9", n: "09", titleKey: "cat9_title", subKey: "cat9_sub", src: specialImg, to: "/products/special-applications" },
 ];
 
-function ArchCard({ item, index }: { item: (typeof ARCHED_ITEMS)[number]; index: number }) {
+function ArchCard({ item }: { item: (typeof ARCHED_ITEMS)[number] }) {
+  const { t } = useLanguage();
   const ref = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -37,6 +36,9 @@ function ArchCard({ item, index }: { item: (typeof ARCHED_ITEMS)[number]; index:
 
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.94, 1, 0.96]);
   const y = useTransform(scrollYProgress, [0, 1], [30, -30]);
+
+  const title = t(item.titleKey);
+  const subtitle = t(item.subKey);
 
   return (
     <Link to={item.to as any} className="block group">
@@ -49,7 +51,7 @@ function ArchCard({ item, index }: { item: (typeof ARCHED_ITEMS)[number]; index:
           <motion.img
             style={{ y }}
             src={item.src}
-            alt={item.title}
+            alt={title}
             loading="lazy"
             className="absolute inset-0 h-[115%] w-full scale-105 object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
           />
@@ -70,10 +72,10 @@ function ArchCard({ item, index }: { item: (typeof ARCHED_ITEMS)[number]; index:
           {/* Interactive content bottom */}
           <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 z-10">
             <h3 className="text-display text-3xl md:text-4xl text-bone group-hover:translate-x-1 transition-transform duration-500">
-              {item.title}
+              {title}
             </h3>
             <div className="mt-3 flex items-end justify-between border-t border-bone/15 pt-3">
-              <p className="text-xs text-bone/60 font-light">{item.subtitle}</p>
+              <p className="text-xs text-bone/60 font-light">{subtitle}</p>
               <div className="h-9 w-9 rounded-full glass border border-bone/20 flex items-center justify-center text-bone transition-all duration-300 group-hover:bg-bone group-hover:text-obsidian group-hover:scale-110">
                 <ArrowUpRight className="h-4 w-4" />
               </div>
@@ -86,28 +88,33 @@ function ArchCard({ item, index }: { item: (typeof ARCHED_ITEMS)[number]; index:
 }
 
 export function ArchedGrid() {
+  const { t } = useLanguage();
+
   return (
-    <section id="collections" className="relative bg-obsidian px-4 py-24 md:px-8 md:py-36 lg:px-12">
+    <section id="collections" className="relative bg-obsidian px-4 py-20 md:px-8 md:py-32 lg:px-12">
       <div className="mx-auto max-w-[1600px]">
-        <div className="mb-16 grid grid-cols-1 items-end gap-8 md:mb-24 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-16">
+        <div className="mb-16 grid grid-cols-1 items-start gap-8 md:mb-24 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-16">
           <div>
-            <span className="text-eyebrow text-bone/50">§ II — Catalogue</span>
-            {/* Scroll Word Highlight Effect */}
-            <ScrollWordHighlight
-              text="Nine chapters of architectural silence."
-              className="text-display mt-6 text-5xl md:text-7xl lg:text-8xl leading-tight"
-            />
+            <h2 className="text-display text-3xl md:text-5xl lg:text-6xl leading-tight">
+              {t("formsTruth")}
+            </h2>
+            <h2 className="text-display mt-4 text-3xl md:text-5xl lg:text-6xl leading-tight">
+              {t("guiseTruth")}
+            </h2>
           </div>
-          <p className="text-sm text-bone/60 md:text-base md:pb-4 font-light leading-relaxed">
-            Every collection begins with a threshold and ends in a detail — hardware
-            drawn from Comit, M&amp;T, Didheya and AGB, integrated by hand into
-            interiors built to be lived in slowly.
-          </p>
+          <div className="space-y-4">
+            <p className="text-base md:text-xl text-bone/90 font-light leading-relaxed">
+              {t("craftedIntro")}
+            </p>
+            <p className="text-base md:text-xl text-bone font-medium leading-relaxed italic">
+              {t("welcomeStandard")}
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {ARCHED_ITEMS.map((item, i) => (
-            <ArchCard key={item.n} item={item} index={i} />
+          {ARCHED_ITEMS.map((item) => (
+            <ArchCard key={item.n} item={item} />
           ))}
         </div>
       </div>
