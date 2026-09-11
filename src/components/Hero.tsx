@@ -13,60 +13,15 @@ import hero8 from "@/assets/images/img/HERO SLIDER/8.png";
 import hero9 from "@/assets/images/img/HERO SLIDER/9.png";
 
 const SLIDES = [
-  {
-    src: hero1,
-    line1: "Concealed Wooden Doors",
-    line2: "are modern Identity.",
-    caption: "Flush wooden doors with hidden frames creating a seamless wall transition.",
-  },
-  {
-    src: hero2,
-    line1: "Rooms in",
-    line2: "quiet Motion",
-    caption: "Pocket, synchro and telescopic sliding systems for fluid spatial flow.",
-  },
-  {
-    src: hero3,
-    line1: "Tactile Function",
-    line2: "Made In Italy",
-    caption: "Architectural glass shower enclosures and precision hardware.",
-  },
-  {
-    src: hero4,
-    line1: "Perfect Spatial Division",
-    line2: "& Rhythm of Light",
-    caption: "Minimal sliding systems creating fluid harmony and spatial division between rooms.",
-  },
-  {
-    src: hero5,
-    line1: "Italian Craftsmanship",
-    line2: "for U.A.E",
-    caption: "Pikappa fluted panelling and Etsecutive executive space dividers.",
-  },
-  {
-    src: hero6,
-    line1: "Light held in",
-    line2: "Stillness",
-    caption: "Tinted glass wardrobes with aluminum LED profile integration.",
-  },
-  {
-    src: hero7,
-    line1: "Bespoke",
-    line2: "Solutions",
-    caption: "Italian lever handles, magnetic latches and 3D concealed hinges.",
-  },
-  {
-    src: hero8,
-    line1: "Ultra Slim",
-    line2: "Shower Partitions",
-    caption: "Heavy-duty glass-to-glass hinges and floor spring pivots.",
-  },
-  {
-    src: hero9,
-    line1: "Your Wardrobe",
-    line2: "redefined",
-    caption: "Spacewall integrated systems and Zeromur sub-frame technology.",
-  },
+  { src: hero1, caption: "Concealed Wooden Doors are modern Identity." },
+  { src: hero2, caption: "Rooms in quiet Motion" },
+  { src: hero3, caption: "Tactile Function Made In Italy" },
+  { src: hero4, caption: "Perfect Spatial division & rhythm of light with our minimal Sliding systems" },
+  { src: hero5, caption: "Italian Craftsmanship for U.A.E" },
+  { src: hero6, caption: "Light held in Stillness" },
+  { src: hero7, caption: "Bespoke Solutions" },
+  { src: hero8, caption: "Ultra Slim Shower Partitions" },
+  { src: hero9, caption: "Your Wardrobe redefined" },
 ];
 
 const DURATION = 6000;
@@ -86,33 +41,33 @@ export function Hero() {
   const { t } = useLanguage();
 
   const slideKey = i + 1;
-  const line1 = t(`hero${slideKey}_l1`) || slide.line1;
-  const line2 = t(`hero${slideKey}_l2`) || slide.line2;
   const caption = t(`hero${slideKey}_cap`) || slide.caption;
 
   return (
     <section id="top" className="relative h-[100svh] w-full overflow-hidden bg-obsidian">
-      {/* Layered slides */}
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={i}
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
-        >
-          {/* Mobile adapted orientation (object-top prevents bottom image trimming) */}
-          <motion.img
-            src={slide.src}
-            alt=""
-            style={{ y }}
-            className="h-[115%] w-full object-cover object-top md:object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-obsidian/20 to-obsidian" />
-          <div className="absolute inset-0 bg-gradient-to-r from-obsidian/75 via-transparent to-transparent" />
-        </motion.div>
-      </AnimatePresence>
+      {/* Full-bleed layered slides with minimal top rounded corners */}
+      <div className="absolute inset-0  overflow-hidden">
+        <AnimatePresence mode="sync">
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0"
+          >
+            {/* Mobile adapted orientation (object-top prevents bottom image trimming) */}
+            <motion.img
+              src={slide.src}
+              alt=""
+              style={{ y }}
+              className="h-[115%] w-full object-cover object-top md:object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-obsidian/20 to-obsidian" />
+            <div className="absolute inset-0 bg-gradient-to-r from-obsidian/75 via-transparent to-transparent" />
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
       {/* Grain overlay */}
       <div
@@ -133,18 +88,13 @@ export function Hero() {
           <AnimatePresence mode="wait">
             <motion.div
               key={`text-${i}`}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
+              exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-6xl"
+              className="max-w-4xl"
             >
-              {/* Responsive title clamp preventing text overflow across all viewports */}
-              <h1 className="text-display mt-4 text-[clamp(2.5rem,7vw,8rem)] leading-[0.95] tracking-tight max-w-full">
-                <span className="block">{line1}</span>
-                <span className="block italic text-bone/90">{line2}</span>
-              </h1>
-              <p className="mt-6 max-w-md text-sm text-bone/60 md:text-base font-light leading-relaxed">
+              <p className="text-xl md:text-3xl lg:text-4xl text-bone/90 font-light leading-snug tracking-tight">
                 {caption}
               </p>
             </motion.div>

@@ -3,7 +3,7 @@ import { LenisProvider } from "@/components/LenisProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
-import { getStoredFinishes } from "@/lib/data-store";
+import { useLanguage } from "@/lib/i18n";
 import { Sparkles, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/finishes")({
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/finishes")({
 });
 
 function FinishesPage() {
+  const { t } = useLanguage();
   const finishes = getStoredFinishes();
 
   return (
@@ -30,12 +31,12 @@ function FinishesPage() {
 
         <main className="pt-32 pb-24 px-4 md:px-8 lg:px-12 max-w-[1600px] mx-auto">
           <div className="border-b border-bone/10 pb-12">
-            <div className="text-eyebrow text-bone/50">PAGE 10.0 — FINISHES MATRIX</div>
+            <div className="text-eyebrow text-bone/50">{t("finishes").toUpperCase()}</div>
             <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mt-4 font-light tracking-tight">
-              Architectural <span className="italic text-bone/60">Finishes</span>
+              {t("finishesTitle")}
             </h1>
             <p className="mt-6 max-w-2xl text-base md:text-lg text-bone/70 font-light leading-relaxed">
-              Curated PVD electroplated and anodized metal treatments offering 10x abrasion resistance and zero fingerprint smudging.
+              {t("finishesDesc")}
             </p>
           </div>
 

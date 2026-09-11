@@ -7,39 +7,39 @@ const logoSrc =
     ? logoAsset
     : (logoAsset as any)?.src || (logoAsset as any)?.url || logoAsset;
 
-const COLS = [
-  {
-    title: "Collections",
-    links: [
-      { label: "Concealed Doors", to: "/products/concealed-doors" },
-      { label: "Sliding Systems", to: "/products/sliding-systems" },
-      { label: "Shower Partitions", to: "/products/shower-partitions" },
-      { label: "Glass Doors", to: "/products/glass-doors" },
-      { label: "Modular Systems", to: "/products/modular-systems" },
-      { label: "Armadio Wardrobes", to: "/products/armadio" },
-    ],
-  },
-  {
-    title: "Hardware",
-    links: [
-      { label: "Door Hardware", to: "/products/door-hardware" },
-      { label: "Glass Hardware", to: "/products/glass-hardware" },
-      { label: "Special Applications", to: "/products/special-applications" },
-      { label: "Architectural Finishes", to: "/finishes" },
-    ],
-  },
-  {
-    title: "Studio",
-    links: [
-      { label: "Projects Portfolio", to: "/projects" },
-      { label: "Design Journal", to: "/journal" },
-      { label: "Showroom & Contact", to: "/contact" },
-    ],
-  },
-];
-
 export function Footer() {
   const { t } = useLanguage();
+
+  const cols = [
+    {
+      title: t("collections"),
+      links: [
+        { label: t("cat1_title"), to: "/products/concealed-doors" },
+        { label: t("cat2_title"), to: "/products/sliding-systems" },
+        { label: t("cat3_title"), to: "/products/shower-partitions" },
+        { label: t("cat4_title"), to: "/products/glass-doors" },
+        { label: t("cat5_title"), to: "/products/modular-systems" },
+        { label: t("cat6_title"), to: "/products/armadio" },
+      ],
+    },
+    {
+      title: t("hardware"),
+      links: [
+        { label: t("cat7_title"), to: "/products/door-hardware" },
+        { label: t("cat8_title"), to: "/products/glass-hardware" },
+        { label: t("cat9_title"), to: "/products/special-applications" },
+        { label: t("finishes"), to: "/finishes" },
+      ],
+    },
+    {
+      title: t("studio"),
+      links: [
+        { label: t("projects"), to: "/projects" },
+        { label: t("journal"), to: "/journal" },
+        { label: t("contact"), to: "/contact" },
+      ],
+    },
+  ];
 
   return (
     <footer className="bg-obsidian px-4 pt-16 pb-10 md:px-8 lg:px-12">
@@ -55,7 +55,7 @@ export function Footer() {
               Ibn Battuta Gate Offices, Dubai — Milano.
             </p>
           </div>
-          {COLS.map((c) => (
+          {cols.map((c) => (
             <div key={c.title}>
               <div className="text-eyebrow text-bone/50">{c.title}</div>
               <ul className="mt-5 space-y-3 text-sm text-bone/80">

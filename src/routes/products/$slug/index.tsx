@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { getStoredProducts, ProductSubCategory } from "@/lib/data-store";
+import { useLanguage } from "@/lib/i18n";
 import { ArrowLeft, Check, ArrowUpRight, Info, ChevronRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
@@ -31,6 +32,7 @@ function SubSystemInteractiveCard({
   idx: number;
   slug: string;
 }) {
+  const { t } = useLanguage();
   const isEven = idx % 2 === 0;
   const subPageUrl = `/products/${slug}/${sub.id}`;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -66,7 +68,7 @@ function SubSystemInteractiveCard({
       {/* Interactive Image Container */}
       <Link
         to={subPageUrl as any}
-        className={`relative aspect-[4/3] rounded-[36px] overflow-hidden glass border border-bone/15 group cursor-pointer block ${
+        className={`relative aspect-[4/3] rounded-t-[140px] sm:rounded-t-[180px] rounded-b-[32px] overflow-hidden glass border border-bone/15 group cursor-pointer block ${
           isEven ? "" : "lg:col-start-2"
         }`}
       >
@@ -91,7 +93,7 @@ function SubSystemInteractiveCard({
 
           {/* Floating Hover CTA */}
           <div className="absolute bottom-5 right-5 glass px-4 py-2 rounded-full text-eyebrow text-xs text-bone border border-bone/20 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-            <span>Explore Sub-System</span>
+            <span>{t("exploreSubSystem")}</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </div>
         </div>
@@ -133,7 +135,7 @@ function SubSystemInteractiveCard({
             to={subPageUrl as any}
             className="group relative inline-flex items-center gap-2 rounded-full border border-bone/30 bg-bone/10 px-7 py-3.5 text-eyebrow text-bone transition-all duration-300 hover:bg-bone hover:text-obsidian hover:shadow-[0_10px_30px_rgba(255,255,255,0.15)]"
           >
-            <span>Discover More</span>
+            <span>{t("discoverMore")}</span>
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
 
@@ -141,7 +143,7 @@ function SubSystemInteractiveCard({
             to="/contact"
             className="inline-flex items-center gap-2 text-eyebrow text-bone/60 hover:text-bone transition-colors"
           >
-            Request Sample Spec →
+            {t("requestSample")}
           </Link>
         </div>
       </div>
@@ -150,6 +152,7 @@ function SubSystemInteractiveCard({
 }
 
 function ProductDetail() {
+  const { t } = useLanguage();
   const { slug } = Route.useParams();
   const products = getStoredProducts();
   const product = products.find((p) => p.slug === slug);
@@ -159,7 +162,7 @@ function ProductDetail() {
       <div className="min-h-screen bg-obsidian text-bone flex flex-col items-center justify-center p-6">
         <h1 className="text-display text-4xl">Product Category Not Found</h1>
         <Link to="/products" className="mt-6 text-eyebrow text-bone/60 underline">
-          Back to Catalogue
+          {t("backToCatalogue")}
         </Link>
       </div>
     );
@@ -176,7 +179,7 @@ function ProductDetail() {
             to="/products"
             className="inline-flex items-center gap-2 text-eyebrow text-bone/50 hover:text-bone transition-colors"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Catalogue
+            <ArrowLeft className="h-4 w-4" /> {t("backToCatalogue")}
           </Link>
 
           {/* Hero Section */}

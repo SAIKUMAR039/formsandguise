@@ -27,41 +27,15 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     letsTalk: "Let's Talk",
 
     // Hero Section
-    hero1_l1: "Concealed Wooden Doors",
-    hero1_l2: "are modern Identity.",
-    hero1_cap: "Flush wooden doors with hidden frames creating a seamless wall transition.",
-
-    hero2_l1: "Rooms in",
-    hero2_l2: "quiet Motion",
-    hero2_cap: "Pocket, synchro and telescopic sliding systems for fluid spatial flow.",
-
-    hero3_l1: "Tactile Function",
-    hero3_l2: "Made In Italy",
-    hero3_cap: "Architectural glass shower enclosures and precision hardware.",
-
-    hero4_l1: "Perfect Spatial Division",
-    hero4_l2: "& Rhythm of Light",
-    hero4_cap: "Minimal sliding systems creating fluid harmony and spatial division between rooms.",
-
-    hero5_l1: "Italian Craftsmanship",
-    hero5_l2: "for U.A.E",
-    hero5_cap: "Pikappa fluted panelling and Etsecutive executive space dividers.",
-
-    hero6_l1: "Light held in",
-    hero6_l2: "Stillness",
-    hero6_cap: "Tinted glass wardrobes with aluminum LED profile integration.",
-
-    hero7_l1: "Bespoke",
-    hero7_l2: "Solutions",
-    hero7_cap: "Italian lever handles, magnetic latches and 3D concealed hinges.",
-
-    hero8_l1: "Ultra Slim",
-    hero8_l2: "Shower Partitions",
-    hero8_cap: "Minimal glass shower enclosures with water-tight concealed channels.",
-
-    hero9_l1: "Your Wardrobe",
-    hero9_l2: "redefined",
-    hero9_cap: "Coplanar flush wardrobe hardware and integrated luxury dressing accessories.",
+    hero1_cap: "Concealed Wooden Doors are modern Identity.",
+    hero2_cap: "Rooms in quiet Motion",
+    hero3_cap: "Tactile Function Made In Italy",
+    hero4_cap: "Perfect Spatial division & rhythm of light with our minimal Sliding systems",
+    hero5_cap: "Italian Craftsmanship for U.A.E",
+    hero6_cap: "Light held in Stillness",
+    hero7_cap: "Bespoke Solutions",
+    hero8_cap: "Ultra Slim Shower Partitions",
+    hero9_cap: "Your Wardrobe redefined",
 
     // Arched Grid & Statement
     formsTruth: "FORMS gives you the truth of the OBJECT",
@@ -132,6 +106,22 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     backToCategory: "Back to Category",
     allRightsReserved: "Forms & Guise. All rights reserved.",
     italianSystems: "100% Italian Architectural & Modular Systems.",
+    searchPlaceholder: "Search concealed doors, sliding systems, hinges...",
+    exploreSubSystem: "Explore Sub-System",
+    architecturalNotes: "Architectural Specification Notes",
+    characteristics: "Key System Characteristics",
+    qualityGuarantee: "GUARANTEED QUALITY & TESTING",
+    applicationGallery: "ARCHITECTURAL APPLICATION GALLERY",
+    finishesTitle: "Architectural Finishes & PVD Metallurgy",
+    finishesDesc: "Curated PVD vacuum deposition coatings, electro-anodized aluminium, and rare hand-finished patinas engineered for extreme durability.",
+    projectsTitle: "Architectural Portfolio",
+    projectsDesc: "Curated private residences, luxury hospitality suites, and commercial towers across Dubai, Abu Dhabi, and the GCC.",
+    journalTitle: "Design Journal & Monograph",
+    journalDesc: "Insights into minimalist architecture, Italian ironmongery engineering, and spatial acoustics.",
+    contactTitle: "Atelier & Consultation",
+    collections: "Collections",
+    hardware: "Hardware",
+    studio: "Studio",
   },
 
   it: {
@@ -144,41 +134,15 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     letsTalk: "Parliamo",
 
     // Hero Section
-    hero1_l1: "Porte in Legno a Scomparsa",
-    hero1_l2: "sono l'Identità moderna.",
-    hero1_cap: "Porte in legno a filo muro con telai invisibili per una transizione continua.",
-
-    hero2_l1: "Stanze in",
-    hero2_l2: "silenzioso Movimento",
-    hero2_cap: "Sistemi scorrevoli a scomparsa, sincro e telescopici per una fluidità spaziale.",
-
-    hero3_l1: "Funzione Tattile",
-    hero3_l2: "Made In Italy",
-    hero3_cap: "Box doccia in vetro architettonico e ferramenta di alta precisione.",
-
-    hero4_l1: "Perfetta Divisione Spaziale",
-    hero4_l2: "& Ritmo della Luce",
-    hero4_cap: "Sistemi scorrevoli minimali per un'armonia fluida e divisione degli ambienti.",
-
-    hero5_l1: "Artigianato Italiano",
-    hero5_l2: "per gli U.A.E",
-    hero5_cap: "Pannelli cannettati Pikappa e divisori esecutivi Etsecutive.",
-
-    hero6_l1: "Luce custode nel",
-    hero6_l2: "Silenzio",
-    hero6_cap: "Armadi in vetro fumé con profili LED integrati in alluminio.",
-
-    hero7_l1: "Soluzioni",
-    hero7_l2: "Su Misura",
-    hero7_cap: "Maniglie italiane, serrature magnetiche e cerniere invisibili 3D.",
-
-    hero8_l1: "Partizioni Doccia",
-    hero8_l2: "Ultra Sottili",
-    hero8_cap: "Box doccia in vetro minimale con canaline ermetiche a scomparsa.",
-
-    hero9_l1: "Il Tuo Guardaroba",
-    hero9_l2: "ridefinito",
-    hero9_cap: "Meccanismi complanari per armadi e accessori sartoriali di lusso.",
+    hero1_cap: "Porte in Legno a Scomparsa sono l'Identità moderna.",
+    hero2_cap: "Stanze in silenzioso Movimento",
+    hero3_cap: "Funzione Tattile Made In Italy",
+    hero4_cap: "Perfetta Divisione Spaziale & Ritmo della Luce con i nostri sistemi scorrevoli minimali",
+    hero5_cap: "Artigianato Italiano per gli U.A.E",
+    hero6_cap: "Luce custode nel Silenzio",
+    hero7_cap: "Soluzioni Su Misura",
+    hero8_cap: "Partizioni Doccia Ultra Sottili",
+    hero9_cap: "Il Tuo Guardaroba ridefinito",
 
     // Arched Grid & Statement
     formsTruth: "FORMS vi offre la verità dell'OGGETTO",
@@ -249,6 +213,22 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     backToCategory: "Torna alla Categoria",
     allRightsReserved: "Forms & Guise. Tutti i diritti riservati.",
     italianSystems: "Sistemi Modulari e Architettonici 100% Italiani.",
+    searchPlaceholder: "Cerca porte a scomparsa, sistemi scorrevoli, cerniere...",
+    exploreSubSystem: "Esplora Sub-Sistema",
+    architecturalNotes: "Note di Specifica Architettonica",
+    characteristics: "Caratteristiche Principali del Sistema",
+    qualityGuarantee: "QUALITÀ E TEST GARANTITI",
+    applicationGallery: "GALLERIA APPLICAZIONI ARCHITETTONICHE",
+    finishesTitle: "Finiture Architettoniche & Metallurgia PVD",
+    finishesDesc: "Rivestimenti PVD sottovuoto, alluminio elettro-anodizzato e patine artigianali ad alta resistenza.",
+    projectsTitle: "Portfolio Architettonico",
+    projectsDesc: "Residenze private di lusso, suite alberghiere e torri commerciali a Dubai, Abu Dhabi e nel GCC.",
+    journalTitle: "Giornale di Design e Monografie",
+    journalDesc: "Approfondimenti su architettura minimale, ingegneria della ferramenta italiana e acustica spaziale.",
+    contactTitle: "Atelier & Consulenza",
+    collections: "Collezioni",
+    hardware: "Ferramenta",
+    studio: "Studio",
   },
 
   ar: {
@@ -261,41 +241,15 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     letsTalk: "تحدث معنا",
 
     // Hero Section
-    hero1_l1: "الأبواب الخشبية المخفية",
-    hero1_l2: "هي الهوية الحديثة.",
-    hero1_cap: "أبواب خشبية مخفية مع إطارات غير مرئية لإنشاء انتقال سلس للجدار.",
-
-    hero2_l1: "غرف في",
-    hero2_l2: "حركة هادئة",
-    hero2_cap: "أنظمة سحب مخفية ومتزامنة وتلسكوبية لانسيابية مكانية كاملة.",
-
-    hero3_l1: "الوظيفة الملموسة",
-    hero3_l2: "صنع في إيطاليا",
-    hero3_cap: "كابينات دش زجاجية معمارية وإكسسوارات فائقة الدقة.",
-
-    hero4_l1: "تقسيم مكاني مثالي",
-    hero4_l2: "وإيقاع الضوء",
-    hero4_cap: "أنظمة سحب حد أدنى لتوفير تناغم سلس وتوزيع ذكي بين الغرف.",
-
-    hero5_l1: "الحرفية الإيطالية",
-    hero5_l2: "لدولة الإمارات العربية المتحدة",
-    hero5_cap: "تكسيات بيكابا المضلعة وفواصل الكاتيب التنفيذية.",
-
-    hero6_l1: "الضوء المحفوظ في",
-    hero6_l2: "الهدوء",
-    hero6_cap: "خزائن زجاجية ملونة مع إضاءة LED مدمجة في ألومنيوم أنيق.",
-
-    hero7_l1: "حلول",
-    hero7_l2: "حسب الطلب",
-    hero7_cap: "مقابض إيطالية وفاصل مغناطيسي ومفصلات مخفية ثلاثية الأبعاد.",
-
-    hero8_l1: "فواصل الدش",
-    hero8_l2: "فائقة النحافة",
-    hero8_cap: "كابينات زجاجية معمارية مع مجاري مخفية عازلة للماء.",
-
-    hero9_l1: "خزانتك",
-    hero9_l2: "بمفهوم جديد",
-    hero9_cap: "آليات سحب متوازية وإكسسوارات خزائن ملابس فاخرة.",
+    hero1_cap: "الأبواب الخشبية المخفية هي الهوية الحديثة.",
+    hero2_cap: "غرف في حركة هادئة",
+    hero3_cap: "الوظيفة الملموسة صنع في إيطاليا",
+    hero4_cap: "تقسيم مكاني مثالي وإيقاع الضوء مع أنظمة السحب الحد الأدنى",
+    hero5_cap: "الحرفية الإيطالية لدولة الإمارات العربية المتحدة",
+    hero6_cap: "الضوء المحفوظ في الهدوء",
+    hero7_cap: "حلول حسب الطلب",
+    hero8_cap: "فواصل الدش فائقة النحافة",
+    hero9_cap: "خزانتك بمفهوم جديد",
 
     // Arched Grid & Statement
     formsTruth: "FORMS تمنحك حقيقة العنصر المعماري",
@@ -366,6 +320,22 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     backToCategory: "العودة إلى الفئة",
     allRightsReserved: "Forms & Guise. جميع الحقوق محفوظة.",
     italianSystems: "أنظمة معمارية ونمطية إيطالية 100%.",
+    searchPlaceholder: "ابحث في الأبواب المخفية، أنظمة السحب، المفصلات...",
+    exploreSubSystem: "استكشف النظام الفرعي",
+    architecturalNotes: "ملاحظات المواصفات المعمارية",
+    characteristics: "المميزات الرئيسية للنظام",
+    qualityGuarantee: "جودة واختبارات مضمونة",
+    applicationGallery: "معرض التطبيقات المعمارية",
+    finishesTitle: "اللمسات المعمارية وتقنية PVD",
+    finishesDesc: "طلاءات PVD عالية المقاومة، ألومنيوم مؤكسد، وتشطيبات يدوية فاخرة.",
+    projectsTitle: "المشاريع المعمارية",
+    projectsDesc: "مشاريع سكنية فاخرة، أجنحة فندقية، وأبراج تجارية في دبي، أبوظبي ودول الخليج.",
+    journalTitle: "المجلة المعمارية",
+    journalDesc: "رؤى مقالية في العمارة البسيطة والهندسة الإيطالية والصلابة الصوتية.",
+    contactTitle: "المعرض والاستشارات",
+    collections: "المجموعات",
+    hardware: "الإكسسوارات",
+    studio: "الاستوديو",
   },
 
   ru: {
@@ -378,41 +348,15 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     letsTalk: "Связаться",
 
     // Hero Section
-    hero1_l1: "Скрытые Деревянные Двери",
-    hero1_l2: "современная Идентичность.",
-    hero1_cap: "Двери вровень со стеной со скрытыми коробами для бесшовного перехода.",
-
-    hero2_l1: "Комнаты в",
-    hero2_l2: "тихом Движении",
-    hero2_cap: "Пенальные, синхронные и телескопические раздвижные системы.",
-
-    hero3_l1: "Тактильная Функция",
-    hero3_l2: "Сделано в Италии",
-    hero3_cap: "Архитектурные стеклянные душевые ограждения и высокоточная фурнитура.",
-
-    hero4_l1: "Идеальное Деление Пространства",
-    hero4_l2: "& Ритм Света",
-    hero4_cap: "Минималистичные раздвижные системы для гармоничной зонировки помещений.",
-
-    hero5_l1: "Итальянское Мастерство",
-    hero5_l2: "для О.А.Э",
-    hero5_cap: "Рифленые панели Pikappa и премиальные перегородки Etsecutive.",
-
-    hero6_l1: "Свет в",
-    hero6_l2: "Тишине",
-    hero6_cap: "Гардеробные из тонированного стекла с встроенным светодиодным профилем.",
-
-    hero7_l1: "Индивидуальные",
-    hero7_l2: "Решения",
-    hero7_cap: "Итальянские ручки, магнитные замки и скрытые 3D-петли.",
-
-    hero8_l1: "Ультратонкие",
-    hero8_l2: "Душевые Перегородки",
-    hero8_cap: "Минималистичные стеклянные перегородки со скрытым водонепроницаемым профилем.",
-
-    hero9_l1: "Ваш Гардероб",
-    hero9_l2: "в новом формате",
-    hero9_cap: "Компланарные механизмы для шкафов и аксессуары премиум-класса.",
+    hero1_cap: "Скрытые Деревянные Двери — современная Идентичность.",
+    hero2_cap: "Комнаты в тихом Движении",
+    hero3_cap: "Тактильная Функция Сделано в Италии",
+    hero4_cap: "Идеальное Деление Пространства и Ритм Света с нашими минималистичными раздвижными системами",
+    hero5_cap: "Итальянское Мастерство для О.А.Э",
+    hero6_cap: "Свет в Тишине",
+    hero7_cap: "Индивидуальные Решения",
+    hero8_cap: "Ультратонкие Душевые Перегородки",
+    hero9_cap: "Ваш Гардероб в новом формате",
 
     // Arched Grid & Statement
     formsTruth: "FORMS раскрывает вам правду ОБЪЕКТА",
@@ -483,6 +427,22 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     backToCategory: "Назад в Категорию",
     allRightsReserved: "Forms & Guise. Все права защищены.",
     italianSystems: "100% Итальянские Архитектурные и Модульные Системы.",
+    searchPlaceholder: "Поиск скрытых дверей, раздвижных систем, петель...",
+    exploreSubSystem: "Обзор подсистемы",
+    architecturalNotes: "Архитектурные спецификации",
+    characteristics: "Ключевые характеристики системы",
+    qualityGuarantee: "ГАРАНТИЯ КАЧЕСТВА И ИСПЫТАНИЯ",
+    applicationGallery: "ГАЛЕРЕЯ АРХИТЕКТУРНЫХ РЕШЕНИЙ",
+    finishesTitle: "Архитектурные Отделки и Металлургия PVD",
+    finishesDesc: "PVD напыления в вакууме, анодированный алюминий и ремесленные патины высокого качества.",
+    projectsTitle: "Архитектурное Портфолио",
+    projectsDesc: "Частные резиденции, отели и коммерческие башни в Дубае, Абу-Даби и странах Персидского залива.",
+    journalTitle: "Журнал Дизайна и Монографии",
+    journalDesc: "Статьи о минималистичной архитектуре, итальянской фурнитуре и акустике.",
+    contactTitle: "Ателье и Консультации",
+    collections: "Коллекции",
+    hardware: "Фурнитура",
+    studio: "Студия",
   },
 };
 

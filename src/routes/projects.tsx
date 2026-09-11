@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { getStoredProjects, ProjectItem } from "@/lib/data-store";
+import { useLanguage } from "@/lib/i18n";
 import { ArrowUpRight, MapPin, Calendar, X } from "lucide-react";
 
 export const Route = createFileRoute("/projects")({
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/projects")({
 });
 
 function ProjectsPage() {
+  const { t } = useLanguage();
   const projects = getStoredProjects();
   const [selectedProj, setSelectedProj] = useState<ProjectItem | null>(null);
 
@@ -32,12 +34,12 @@ function ProjectsPage() {
 
         <main className="pt-32 pb-24 px-4 md:px-8 lg:px-12 max-w-[1600px] mx-auto">
           <div className="border-b border-bone/10 pb-12">
-            <div className="text-eyebrow text-bone/50">PAGE 11.0 — PORTFOLIO</div>
+            <div className="text-eyebrow text-bone/50">{t("projects").toUpperCase()}</div>
             <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mt-4 font-light tracking-tight">
-              Architectural <span className="italic text-bone/60">Projects</span>
+              {t("projectsTitle")}
             </h1>
             <p className="mt-6 max-w-2xl text-base md:text-lg text-bone/70 font-light leading-relaxed">
-              Curated luxury private villas, penthouses, and executive developments across Dubai, Abu Dhabi, and international locations.
+              {t("projectsDesc")}
             </p>
           </div>
 

@@ -208,7 +208,7 @@ function SubSystemDetail() {
           <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Cover Image & Swatches */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="relative aspect-[4/3] rounded-[36px] overflow-hidden glass border border-bone/15 group">
+              <div className="relative aspect-[4/3] rounded-t-[140px] sm:rounded-t-[180px] rounded-b-[32px] overflow-hidden glass border border-bone/15 group">
                 <img
                   src={sub.image}
                   alt={sub.name}

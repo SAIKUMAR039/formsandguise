@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { addInquiry } from "@/lib/data-store";
+import { useLanguage } from "@/lib/i18n";
 import { MapPin, Phone, Mail, Upload, CheckCircle2, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/contact")({
 type InquiryType = "showroom" | "consultation" | "samples" | "project";
 
 function ContactPage() {
+  const { t } = useLanguage();
   const [tab, setTab] = useState<InquiryType>("showroom");
   const [submitted, setSubmitted] = useState(false);
   const [fileName, setFileName] = useState("");
@@ -60,12 +62,12 @@ function ContactPage() {
 
         <main className="pt-32 pb-24 px-4 md:px-8 lg:px-12 max-w-[1600px] mx-auto">
           <div className="border-b border-bone/10 pb-12">
-            <div className="text-eyebrow text-bone/50">PAGE 13.0 — CONTACT & SHOWROOM</div>
+            <div className="text-eyebrow text-bone/50">{t("contact").toUpperCase()}</div>
             <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mt-4 font-light tracking-tight">
-              Begin an <span className="italic text-bone/60">Inquiry</span>
+              {t("beginInquiry")}
             </h1>
             <p className="mt-6 max-w-2xl text-base md:text-lg text-bone/70 font-light leading-relaxed">
-              Visit our showroom at Ibn Battuta Gate, request technical architectural samples, or schedule an on-site hardware consultation.
+              {t("contactSubtitle")}
             </p>
           </div>
 

@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { getStoredBlogs } from "@/lib/data-store";
+import { useLanguage } from "@/lib/i18n";
 import { ArrowUpRight, Search, Clock, Calendar } from "lucide-react";
 
 export const Route = createFileRoute("/journal/")({
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/journal/")({
 });
 
 function JournalIndex() {
+  const { t } = useLanguage();
   const blogs = getStoredBlogs();
   const [query, setQuery] = useState("");
 
@@ -39,12 +41,12 @@ function JournalIndex() {
 
         <main className="pt-32 pb-24 px-4 md:px-8 lg:px-12 max-w-[1600px] mx-auto">
           <div className="border-b border-bone/10 pb-12">
-            <div className="text-eyebrow text-bone/50">PAGE 12.0 — EDITORIAL JOURNAL</div>
+            <div className="text-eyebrow text-bone/50">{t("journal").toUpperCase()}</div>
             <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mt-4 font-light tracking-tight">
-              Design <span className="italic text-bone/60">Journal</span>
+              {t("journalTitle")}
             </h1>
             <p className="mt-6 max-w-2xl text-base md:text-lg text-bone/70 font-light leading-relaxed">
-              Perspectives on minimal threshold design, hardware ergonomics, acoustic engineering, and material innovation.
+              {t("journalDesc")}
             </p>
 
             <div className="mt-10 relative max-w-md">

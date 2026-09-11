@@ -4,7 +4,7 @@ import { LenisProvider } from "@/components/LenisProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
-import { getStoredProducts } from "@/lib/data-store";
+import { useLanguage } from "@/lib/i18n";
 import { ArrowUpRight, Search, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/products/")({
 });
 
 function ProductsIndex() {
+  const { t } = useLanguage();
   const categories = getStoredProducts();
   const [search, setSearch] = useState("");
 
@@ -41,12 +42,12 @@ function ProductsIndex() {
         <main className="pt-32 pb-24 px-4 md:px-8 lg:px-12 max-w-[1600px] mx-auto">
           {/* Header section */}
           <div className="border-b border-bone/10 pb-12">
-            <div className="text-eyebrow text-bone/50">ARCHITECTURAL CATALOGUE</div>
+            <div className="text-eyebrow text-bone/50">{t("catalogue").toUpperCase()}</div>
             <h1 className="text-display text-5xl md:text-7xl lg:text-8xl mt-4 font-light tracking-tight">
-              Systems <span className="italic text-bone/60">&amp;</span> Collections
+              {t("systems")} <span className="italic text-bone/60">&amp;</span> {t("collections")}
             </h1>
             <p className="mt-6 max-w-2xl text-base md:text-lg text-bone/70 font-light leading-relaxed">
-              Precision Italian ironmongery, concealed flush doors, modular partitioning matrices, and custom glass hardware hand-fitted in Dubai and Milano.
+              {t("craftedIntro")}
             </p>
 
             {/* Search Bar */}
@@ -56,7 +57,7 @@ function ProductsIndex() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search concealed doors, sliding systems, hinges..."
+                placeholder={t("searchPlaceholder")}
                 className="w-full bg-bone/5 border border-bone/15 rounded-full py-3.5 pl-11 pr-5 text-sm text-bone placeholder:text-bone/40 focus:outline-none focus:border-bone/40 transition-colors"
               />
             </div>
@@ -72,7 +73,7 @@ function ProductsIndex() {
                 className="block group"
               >
                 <motion.article className="relative">
-                  <div className="arch relative aspect-[3/4] w-full bg-graphite rounded-[36px] overflow-hidden border border-bone/10 transition-all duration-700 group-hover:border-bone/40 group-hover:shadow-[0_20px_50px_rgba(255,255,255,0.08)]">
+                  <div className="relative aspect-[3/4] w-full bg-graphite rounded-t-[180px] sm:rounded-t-[240px] rounded-b-[36px] overflow-hidden border border-bone/15 transition-all duration-700 group-hover:border-bone/50 group-hover:shadow-[0_20px_50px_rgba(255,255,255,0.08)]">
                     <img
                       src={cat.coverImage}
                       alt={cat.title}
