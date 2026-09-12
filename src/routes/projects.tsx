@@ -23,8 +23,8 @@ export const Route = createFileRoute("/projects")({
 });
 
 function ProjectsPage() {
-  const { t } = useLanguage();
-  const projects = getStoredProjects();
+  const { lang, t } = useLanguage();
+  const projects = getStoredProjects(lang);
   const [selectedProj, setSelectedProj] = useState<ProjectItem | null>(null);
 
   return (

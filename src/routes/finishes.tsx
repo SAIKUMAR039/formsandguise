@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { useLanguage } from "@/lib/i18n";
+import { getStoredFinishes } from "@/lib/data-store";
 import { Sparkles, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/finishes")({
@@ -21,8 +22,8 @@ export const Route = createFileRoute("/finishes")({
 });
 
 function FinishesPage() {
-  const { t } = useLanguage();
-  const finishes = getStoredFinishes();
+  const { lang, t } = useLanguage();
+  const finishes = getStoredFinishes(lang);
 
   return (
     <LenisProvider>

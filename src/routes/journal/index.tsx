@@ -23,8 +23,8 @@ export const Route = createFileRoute("/journal/")({
 });
 
 function JournalIndex() {
-  const { t } = useLanguage();
-  const blogs = getStoredBlogs();
+  const { lang, t } = useLanguage();
+  const blogs = getStoredBlogs(lang);
   const [query, setQuery] = useState("");
 
   const filtered = blogs.filter(

@@ -76,8 +76,8 @@ function getSubTechnicalSpecs(slug: string, subId: string) {
 
 function SubSystemDetail() {
   const { slug, subId } = Route.useParams();
-  const { t } = useLanguage();
-  const products = getStoredProducts();
+  const { lang, t } = useLanguage();
+  const products = getStoredProducts(lang);
   const cat = products.find((p) => p.slug === slug);
   const sub = cat?.subCategories.find((s) => s.id === subId);
   const [selectedFinish, setSelectedFinish] = useState(HARDWARE_FINISHES[0]);

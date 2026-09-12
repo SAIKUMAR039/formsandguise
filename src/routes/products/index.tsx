@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { useLanguage } from "@/lib/i18n";
+import { getStoredProducts } from "@/lib/data-store";
 import { ArrowUpRight, Search, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -23,8 +24,8 @@ export const Route = createFileRoute("/products/")({
 });
 
 function ProductsIndex() {
-  const { t } = useLanguage();
-  const categories = getStoredProducts();
+  const { lang, t } = useLanguage();
+  const categories = getStoredProducts(lang);
   const [search, setSearch] = useState("");
 
   const filtered = categories.filter(

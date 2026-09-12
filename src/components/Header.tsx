@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight, Globe, ChevronDown } from "lucide-react";
 import logoAsset from "@/assets/forms-guise-white.svg";
 import { LANGUAGES, useLanguage, LanguageCode } from "@/lib/i18n";
@@ -22,6 +22,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [langMenu, setLangMenu] = useState(false);
   const { lang, changeLanguage, t } = useLanguage();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -35,6 +36,19 @@ export function Header() {
   }, [open]);
 
   const activeLangObj = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
+
+  const handleLanguageChange = (code: LanguageCode) => {
+    changeLanguage(code);
+    setLangMenu(false);
+    if (typeof window !== "undefined") {
+      const path = window.location.pathname;
+      if (code === "ar" && path === "/") {
+        navigate({ to: "/ar" });
+      } else if (code === "en" && path === "/ar") {
+        navigate({ to: "/" });
+      }
+    }
+  };
 
   return (
     <>
@@ -89,10 +103,7 @@ export function Header() {
                   {LANGUAGES.map((l) => (
                     <button
                       key={l.code}
-                      onClick={() => {
-                        changeLanguage(l.code);
-                        setLangMenu(false);
-                      }}
+                      onClick={() => handleLanguageChange(l.code)}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] tracking-wider transition-colors ${
                         lang === l.code
                           ? "bg-bone text-obsidian font-medium"
@@ -181,7 +192,10 @@ export function Header() {
               {LANGUAGES.map((l) => (
                 <button
                   key={l.code}
-                  onClick={() => changeLanguage(l.code)}
+                  onClick={() => {
+                    handleLanguageChange(l.code);
+                    setOpen(false);
+                  }}
                   className={`px-3 py-1.5 rounded-full text-xs transition-colors ${
                     lang === l.code ? "bg-bone text-obsidian font-medium" : "text-bone/60 hover:text-bone"
                   }`}

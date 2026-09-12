@@ -670,7 +670,564 @@ export const INITIAL_INQUIRIES: Inquiry[] = [
   },
 ];
 
-// Helper store functions with localStorage fallback
+export const ARABIC_PRODUCTS: ProductCategory[] = [
+  {
+    id: "cat-1",
+    slug: "concealed-doors",
+    title: "الأبواب المخفية",
+    categoryNumber: "صفحة 1.0",
+    tagline: "استمرارية سلسة للجدار تحافظ على تدفق تصميم الغرف",
+    description:
+      "تتيح الأبواب المخفية للمصممين دمج ضلف الأبواب في الجدران المحيطة دون إطارات ظاهرة أو حواف بارزة أو مفصلات ممتدة.",
+    seoMatter:
+      "في دبي، نقدم أبوابًا مخفية تزيل الضوضاء البصرية للإطارات التقليدية وتسمح للهندسة المعمارية بالتعبير عن نفسها. الأبواب المخفية أو الأبواب المغسولة تتناغم تمامًا مع الجدران سواء كانت طلاء نسيجي أو ميكروسيمينت أو ورق جدران، مما يخلق لوحة متصلة من الابتكار والفخامة.",
+    coverImage: concealedCatImg,
+    subCategories: [
+      {
+        id: "1.1",
+        name: "الأبواب الخشبية المخفية",
+        code: "FG-CD-1.1",
+        description:
+          "إطارات ألومنيوم مخفية غير مرئية مع أبواب خشبية. قابلة للطلي أو الكسوة بالسيراميك أو الأقمشة بما في ذلك الجلد.",
+        features: [
+          "محاذاة تامة مع جدران الجبس والمباني",
+          "مفصلات مخفية ثلاثية الأبعاد قابلة للتعديل",
+          "قفل مغناطيسي صامت هادئ",
+          "ارتفاع يصل إلى 3400 مم حتى السقف",
+        ],
+        image: sub11Img,
+        gallery: [sub11Img, sub12Img],
+      },
+      {
+        id: "1.2",
+        name: "أبواب المحور المخفية (بيفوت)",
+        code: "FG-CD-1.2",
+        description:
+          "نقدم أبوابًا مخفية بنظام المحور في دبي والإمارات تتيح انتقالاً سلسًا للمساحة بتشغيل على محاور أرضية وسقفية مخفية.",
+        features: [
+          "فتح بالسحب أو الدفع",
+          "سعة تحمل أحمال ثقيلة",
+          "مفصلة محور مدمجة بالأرضية",
+          "بدون أي أثر بصري للعتب العلوي",
+        ],
+        image: sub12Img,
+        gallery: [sub12Img, sub11Img],
+      },
+      {
+        id: "1.3",
+        name: "الأبواب المخفية العازلة للصوت",
+        code: "FG-CD-1.3",
+        description: "أبواب مخفية معتمدة ومخصصة للعزل الصوتي المتقدم.",
+        features: [
+          "جوانات مانعة لتسرب الصوت المحيطي",
+          "معدل عزل صوتي يصل إلى 44 ديسيبل",
+          "حاشية سفلية أوتوماتيكية تنزل عند الإغلاق",
+          "عوازل انتفاخية مقاومة للحريق",
+        ],
+        image: sub13Img,
+        gallery: [sub13Img, sub11Img],
+      },
+      {
+        id: "1.4",
+        name: "أبواب مخفية بهيكل ألومنيوم",
+        code: "FG-CD-1.4",
+        description: "هيكل باب ألومنيوم سحب ممتد مع أوجه مفتوحة للكسوة المخصصة بالكامل.",
+        features: [
+          "هيكل ضلفة الباب من الألومنيوم السحب",
+          "نظام مدمج للكسوات المخصصة بالموقع",
+          "إمكانيات تخصيص غير محدودة",
+          "هيكل ألومنيوم مفرغ مقاوم للالتواء",
+        ],
+        image: concealedCatImg,
+        gallery: [concealedCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-2",
+    slug: "sliding-systems",
+    title: "أنظمة السحب",
+    categoryNumber: "صفحة 2.0",
+    tagline: "حركة خطية فائقة الهدوء وتحسين للمساحات المعمارية",
+    description:
+      "مسارات أبواب سحب وأنظمة جيوب جدارية هندسية تنزلق بسلاسة داخل تجاويف الجدران أو المسارات الظاهرة.",
+    seoMatter:
+      "أبواب الجيب الجدارية، الأبواب الزجاجية الساحبة، والقواطع الزجاجية في دبي والإمارات. نحن في Forms & Guise هنا لاستغلال المساحات بأعلى كفاءة وتوفير انتقال سلس بين الغرف.",
+    coverImage: slidingCatImg,
+    subCategories: [
+      {
+        id: "2.1",
+        name: "الأبواب الجدارية (البوكيت)",
+        code: "FG-SS-2.1",
+        description: "إطارات سحب جدارية تختفي بإنهاء تام داخل تجاويف الجدران بحركة سلسة.",
+        features: [
+          "كاسيت جداري مدمج بالكامل",
+          "نظام إغلاق هادئ مزدوج Soft-Close",
+          "مسار قابل للصيانة والفك بسهولة",
+          "مقبض سحب غاطس مخفي",
+        ],
+        image: sub21Img,
+        gallery: [sub21Img, slidingCatImg],
+      },
+      {
+        id: "2.2",
+        name: "أنظمة توفير المساحة",
+        code: "FG-SS-2.2",
+        description: "مصممة لتلبية الطلب على استغلال المساحات وتطويرها كقطعة أثاث معمارية فاخرة.",
+        features: [
+          "14 تشكيلة من الموديولات",
+          "مناسبة للمباني الجديدة والتجديدات",
+          "تحسين ممتاز للمساحة",
+          "تخصيص كامل للمسات الأخيرة",
+        ],
+        image: sub22Img,
+        gallery: [sub22Img, slidingCatImg],
+      },
+      {
+        id: "2.3",
+        name: "الأنظمة المتزامنة (سينكرو)",
+        code: "FG-SS-2.3",
+        description: "نظام مبتكر ببروفيلات نحيفة يتيح حركة الألواح في الاتجاهين لفتح وغلق المساحات بشكل فريد.",
+        features: [
+          "حتى 6 ألواح سحب في الاتجاهين",
+          "تصميم نحيف أنيق",
+          "تحسين استغلال المساحة",
+          "أقصى درجات المرونة والوظيفة",
+        ],
+        image: sub23Img,
+        gallery: [sub23Img, slidingCatImg],
+      },
+      {
+        id: "2.4",
+        name: "أنظمة التلسكوبية",
+        code: "FG-SS-2.4",
+        description: "إكسسوارات أبواب سحب مزدوجة متزامنة حيث تسحب ضلفة واحدة اللوح المقابل تلقائيًا.",
+        features: [
+          "ألواح سحب متراكمة متعددة",
+          "ربط حركة بسير متزامن",
+          "بروفيل مدمج نحيف المساحة",
+        ],
+        image: sub24Img,
+        gallery: [sub24Img, slidingCatImg],
+      },
+      {
+        id: "2.5",
+        name: "الأبواب الساحبة والقواطع",
+        code: "FG-SS-2.5",
+        description: "نظام بروفيلات نحيف للقواطع يتيح حركة الألواح في الاتجاهين بينما تقسم القواطع الزجاجية المكان وتسمح بنفاد الضوء.",
+        features: [
+          "قواطع مع نظام سحب مدمج",
+          "تصميم معماري أنيق",
+          "تخصيص المساحات",
+          "أقصى قدر من المرونة والوظيفة",
+        ],
+        image: sub25Img,
+        gallery: [sub25Img, slidingCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-3",
+    slug: "shower-partitions",
+    title: "قواطع الدش",
+    categoryNumber: "صفحة 3.0",
+    tagline: "حجرات دش زجاجية معمارية وإكسسوارات مخصصة",
+    description:
+      "حجرات دش زجاجية بسماكات عازلة للماء وبروفيلات مخفية وإكسسوارات مخصصة مقاومة للصدأ.",
+    seoMatter:
+      "حجرات الدش الفاخرة، قواطع الدش الزجاجية، سلسلة DIV5000، دمج المغاسل الزجاجية والمفصلات النحاسية الثقيلة في دبي الإمارات.",
+    coverImage: showerCatImg,
+    subCategories: [
+      {
+        id: "3.1",
+        name: "حجرات زجاج المغاسل",
+        code: "FG-SP-3.1",
+        description: "قواطع زجاجية متصلة تدمج وحدات المغاسل مع بروفيلات عازلة للماء.",
+        features: ["زجاج كريستالي فائق النقاء", "طبقة عازلة للتكلس والترسبات", "مفصلات مسطحة داخلية"],
+        image: sub31Img,
+        gallery: [sub31Img, showerCatImg],
+      },
+      {
+        id: "3.2",
+        name: "سلسلة DIV5000 المعمارية",
+        code: "FG-SP-3.2",
+        description: "نظام قواطع معمارية سوداء بإطار نحيف ومسكة مغناطيسية مخفية.",
+        features: ["إطار ألومنيوم نحيف أنيق", "تقسيمات شبكية معمارية مخصصة", "عوازل مطاطية صوتية وتكتيم"],
+        image: sub32Img,
+        gallery: [sub32Img, showerCatImg],
+      },
+      {
+        id: "3.3",
+        name: "نوع المحور (بيفوت)",
+        code: "FG-SP-3.3",
+        description: "أبواب دش زجاجية بدون إطار تدور على محور رأسي من الفولاذ المقاوم للصدأ.",
+        features: ["آلية محور ذاتية الإغلاق", "تثبيت عند 90 درجة", "بدون الحاجة لبروفيل جداري"],
+        image: sub33Img,
+        gallery: [sub33Img, showerCatImg],
+      },
+      {
+        id: "3.4",
+        name: "نوع المفصلات",
+        code: "FG-SP-3.4",
+        description: "مفصلات نحاسية ثقيلة من الزجاج إلى الزجاج ومن الزجاج إلى الجدار بتشطيبات PVD.",
+        features: ["نطاق دوران 180 درجة", "نقطة إرجاع تلقائية قابلة للتعديل", "نحاس فورج مقاوم للصدأ"],
+        image: sub34Img,
+        gallery: [sub34Img, showerCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-4",
+    slug: "glass-doors",
+    title: "الأبواب الزجاجية",
+    categoryNumber: "صفحة 4.0",
+    tagline: "شفافية بدون إطارات وإعادة توجيه الضوء",
+    description: "أبواب زجاجية داخلية أنيقة تشمل الحركة التأرجحية، المحورية، وأنظمة الإمالة والسحب.",
+    seoMatter: "أبواب زجاجية داخلية بدون إطار، أبواب تأرجحية زجاجية، أبواب محورية فاخرة في دبي.",
+    coverImage: glassCatImg,
+    subCategories: [
+      {
+        id: "4.1",
+        name: "الأبواب التأرجحية",
+        code: "FG-GD-4.1",
+        description: "أبواب زجاجية تأرجحية بدون إطار مع ملحقات هيدروليكية غاطسة.",
+        features: ["إغلاق هيدروليكي سلس", "بدون حفر في الأرضية", "زجاج سيكوريت مقسى عالي الأمان"],
+        image: sub41Img,
+        gallery: [sub41Img, glassCatImg],
+      },
+      {
+        id: "4.2",
+        name: "أبواب المحور الزجاجية",
+        code: "FG-GD-4.2",
+        description: "ألواح زجاجية محورية من الأرض إلى السقف مع مقابض سحب مدمجة.",
+        features: ["ارتفاع حتى 3200 مم", "مكبح أرضي هيدروليكي مخفي", "ملحقات تثبيت معمارية نحيفة"],
+        image: sub42Img,
+        gallery: [sub42Img, glassCatImg],
+      },
+      {
+        id: "4.3",
+        name: "نظام الإمالة والسحب",
+        code: "FG-GD-4.3",
+        description: "إكسسوارات إمالة وسحب متعددة الوظائف للعزل الصوتي والتهوية.",
+        features: ["حركة مزدوجة للإمالة والسحب", "قفل متعدد النقاط حول المحيط", "بروفيلات عازلة للحرارة"],
+        image: sub43Img,
+        gallery: [sub43Img, glassCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-5",
+    slug: "modular-systems",
+    title: "الأنظمة النمطية",
+    categoryNumber: "صفحة 5.0",
+    tagline: "تكسية الجدران المعمارية والدمج النمطي",
+    description: "أنظمة إطارات هيكلية نمطية لتكسية الجدران، الأبواب المخفية، وتقسيم المساحات.",
+    seoMatter: "أنظمة تكسية الجدران النمطية المعمارية، موديولات بي كابا وإتسيكوتيف الإيطالية.",
+    coverImage: modularCatImg,
+    subCategories: [
+      {
+        id: "5.1",
+        name: "بي كابا (PIKAPPA)",
+        code: "FG-MS-5.1",
+        description: "مصفوفة تكسية جدران إيطالية نمطية مع أبواب مخفية ورفوف مدمجة.",
+        features: ["مسارات إضاءة LED مدمجة", "ألواح رخام وخشب سريعة التثبيت", "محاذاة تامة مع الباب المخفي"],
+        image: sub51Img,
+        gallery: [sub51Img, modularCatImg],
+      },
+      {
+        id: "5.2",
+        name: "إتسيكوتيف (ETSECUTIVE)",
+        code: "FG-MS-5.2",
+        description: "إطار نمطي لقواطع المكاتب التنفيذية الزجاجية مع ستائر مدمجة داخل الزجاج.",
+        features: ["قلب زجاجي مزدوج عازل للصوت", "قنوات تمديد كابلات مخفية", "إطارات أبواب نمطية"],
+        image: sub52Img,
+        gallery: [sub52Img, modularCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-6",
+    slug: "armadio",
+    title: "خزائن الملابس (Armadio)",
+    categoryNumber: "صفحة 6.0",
+    tagline: "مداخل الخزائن المخفية وإكسسوارات الجيب الجداري",
+    description: "آليات أبواب الخزائن المسطحة، الأبواب الجدارية المدمجة، وإكسسوارات الخزائن المخصصة.",
+    seoMatter: "أبواب الخزائن المخفية، أنظمة أراديو، إكسسوارات الخزائن الفاخرة وآليات غرف الملابس.",
+    coverImage: armadioCatImg,
+    subCategories: [
+      {
+        id: "6.1",
+        name: "أونلي (ONLY)",
+        code: "FG-AR-6.1",
+        description: "آلية أبواب خزائن سحب مسطحة تنزلق بالتوازي مع الألواح المجاورة.",
+        features: ["سحب مسطح على مستوى واحد", "مخمدات فتح وإغلاق سلسة", "دعم ألواح ثقيلة الوزن"],
+        image: armadioCatImg,
+        gallery: [armadioCatImg],
+      },
+      {
+        id: "6.2",
+        name: "إيزي أونلي (EASY ONLY)",
+        code: "FG-AR-6.2",
+        description: "نظام سحب مسطح مبسط لرفوف وخزائن الملابس المتوسطة والصغيرة.",
+        features: ["مسار ألومنيوم مدمج", "تركيب سريع بنظام الكليبس"],
+        image: armadioCatImg,
+        gallery: [armadioCatImg],
+      },
+      {
+        id: "6.3",
+        name: "إكسسوارات الخزائن",
+        code: "FG-AR-6.3",
+        description: "أرفف جلدية مسحوبة وشماعات ملابس بمصابيح LED مدمجة وأدراج كرافتات أوتوماتيكية.",
+        features: ["نحاس صلب وجلد مخيط يدويًا", "مسارات سفلية هادئة الإغلاق"],
+        image: armadioCatImg,
+        gallery: [armadioCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-7",
+    slug: "door-hardware",
+    title: "إكسسوارات الأبواب",
+    categoryNumber: "صفحة 7.0",
+    tagline: "إكسسوارات إيطالية وأوروبية معمارية منتقاة",
+    description: "مقابض الأبواب، الصفائح الطويلة، المجموعات التراثية، المقابض الساحبة، المقابض الغاطسة، المفصلات المخفية، والأقفال المغناطيسية.",
+    seoMatter: "مقابض أبواب دبي، مقابض كوميت وإم أند تي، إكسسوارات فاخرة ومفصلات مخفية وأقفال مغناطيسية بالإمارات.",
+    coverImage: doorHardwareCatImg,
+    subCategories: [
+      {
+        id: "7.1",
+        name: "المقابض (COMIT + M&T)",
+        code: "FG-DH-7.1",
+        description: "مقابض أبواب معاصرة على روزيتات ومصفحات نحيفة للغاية.",
+        features: ["نحاس وبرونز فورج صلب", "طلاء PVD مضاد للبكتيريا", "روزيتة نحيفة جداً بسماكة 3 مم"],
+        image: sub71Img,
+        gallery: [sub71Img, doorHardwareCatImg],
+      },
+      {
+        id: "7.2",
+        name: "المجموعة التراثية (Venezia)",
+        code: "FG-DH-7.2",
+        description: "مقابض نحاسية كلاسيكية مصنوعة يدويًا للمنازل والفلل الفاخرة.",
+        features: ["إنهاء أنتيق مصقول يدويًا", "تفاصيل باروكية كلاسيكية دقيقة"],
+        image: sub72Img,
+        gallery: [sub72Img, doorHardwareCatImg],
+      },
+      {
+        id: "7.3",
+        name: "مقابض السحب الكبيرة (COMIT + DIDHEYA + M&T)",
+        code: "FG-DH-7.3",
+        description: "مقابض سحب معمارية للأبواب الرئيسية حتى طول 2.4 متر.",
+        features: ["فولاذ مقاوم للصدأ 316 درجة معمارية", "مغلفة بالجلد الطبيعي أو معدن محزوز"],
+        image: sub73Img,
+        gallery: [sub73Img, doorHardwareCatImg],
+      },
+      {
+        id: "7.4",
+        name: "إكسسوارات الأبواب الساحبة (CB + DID + M&T)",
+        code: "FG-DH-7.4",
+        description: "مقابض غاطسة وأقفال مدمجة للأبواب الجدارية.",
+        features: ["تثبيت غاطس مسطح تماماً", "قفل خصوصية مدمج بمفتاح دوار"],
+        image: sub74Img,
+        gallery: [sub74Img, doorHardwareCatImg],
+      },
+      {
+        id: "7.5",
+        name: "المقابض الغاطسة المسطحة (M&T, AGB, COMIT)",
+        code: "FG-DH-7.5",
+        description: "مقابض مسطحة تمامًا مع مستوى الباب عند عدم الاستخدام.",
+        features: ["ذراع مطوي بدون أي بروز", "إرجاع نوابض مغناطيسي"],
+        image: sub75Img,
+        gallery: [sub75Img, doorHardwareCatImg],
+      },
+      {
+        id: "7.6",
+        name: "المفصلات المخفية",
+        code: "FG-DH-7.6",
+        description: "مفصلات مخفية قابلة للتعديل ثلاثية الأبعاد تحمل وزن يصل إلى 200 كجم.",
+        features: ["تعديل ثلاثي الأبعاد مستقل", "زاوية فتح 180 درجة", "مقاومة للحريق حتى 120 دقيقة"],
+        image: sub76Img,
+        gallery: [sub76Img, doorHardwareCatImg],
+      },
+      {
+        id: "7.7",
+        name: "الأقفال والسلندرات",
+        code: "FG-DH-7.7",
+        description: "أقفال مغناطيسية صامتة وسلندرات يورو بروفيل عالية الأمان.",
+        features: ["لسان مغناطيسي يرتد بهدوء تام", "متوافق مع أنظمة الماستر كاي"],
+        image: sub77Img,
+        gallery: [sub77Img, doorHardwareCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-8",
+    slug: "glass-hardware",
+    title: "إكسسوارات الزجاج",
+    categoryNumber: "صفحة 8.0",
+    tagline: "ملحقات الزجاج بدون إطارات والمشابك المعمارية",
+    description: "مفصلات الزجاج، مقابض السحب الزجاجية، أقفال الباتش، والمشابك الزجاجية النحيفة.",
+    seoMatter: "إكسسوارات زجاج دبي، مفصلات زجاج، أقفال وأجزاء تثبيت للأبواب الزجاجية الداخلية.",
+    coverImage: glassHardwareCatImg,
+    subCategories: [
+      {
+        id: "8.1",
+        name: "مفصلات الزجاج",
+        code: "FG-GH-8.1",
+        description: "مفصلات زجاج نحاسية وفولاذية ثقيلة ذاتية الإرجاع.",
+        features: ["لسماكات زجاج من 8 إلى 12 مم", "إغلاق ذاتي بدءاً من 25 درجة"],
+        image: glassHardwareCatImg,
+        gallery: [glassHardwareCatImg],
+      },
+      {
+        id: "8.2",
+        name: "مقابض الزجاج",
+        code: "FG-GH-8.2",
+        description: "مقابض سحب زجاجية مزدوجة ومقابض ناعمة معمارية.",
+        features: ["تثبيت معزول بجوانات معمارية", "تشطيبات PVD فاخرة"],
+        image: glassHardwareCatImg,
+        gallery: [glassHardwareCatImg],
+      },
+      {
+        id: "8.3",
+        name: "أقفال الزجاج",
+        code: "FG-GH-8.3",
+        description: "أقفال زجاجية وأجسام أقفال للأبواب الزجاجية بدون إطار.",
+        features: ["خيارات قفل مغناطيسي", "وظائف قفل بمفتاح أو قبضة دائرية"],
+        image: glassHardwareCatImg,
+        gallery: [glassHardwareCatImg],
+      },
+    ],
+  },
+  {
+    id: "cat-9",
+    slug: "special-applications",
+    title: "تطبيقات خاصة",
+    categoryNumber: "صفحة 9.0",
+    tagline: "سبايس وول (Spacewall CB + Zeromur 9) والعزل الصوتي",
+    description: "أنظمة جدران عازلة للصوت مخصصة، أبواب سرية مخفية، وتطبيقات معمارية خاصة.",
+    seoMatter: "سبايس وول وتطبيقات الأبواب السرية والتكسيات الجدارية المخفية.",
+    coverImage: specialCatImg,
+    subCategories: [
+      {
+        id: "9.1",
+        name: "سبايس وول (CB + Zeromur 9)",
+        code: "FG-SA-9.1",
+        description: "مصفوفة قواطع جدارية سرية مع وصول مخفي وعزل صوتي متقدم.",
+        features: ["بدون أي بروز أو حواف", "قلب عازل للصوت زيرومور 9", "وصول كهربائي باللمس"],
+        image: specialCatImg,
+        gallery: [specialCatImg],
+      },
+    ],
+  },
+];
+
+export const ARABIC_FINISHES: FinishItem[] = [
+  {
+    id: "fin-1",
+    name: "أسود أوبسيديان حريري",
+    code: "F-01",
+    type: "طلاء PVD",
+    description: "إنهاء أسود مطفي عميق مقاوم للخدش وبصمات الأصابع.",
+    swatchImage: finishesCatImg,
+  },
+  {
+    id: "fin-2",
+    name: "نحاس شامبانيا مصقول",
+    code: "F-02",
+    type: "طلاء كهربائي",
+    description: "لون ذهبي شامبانيا دافئ مع خطوط صقل خطية اتجاهية.",
+    swatchImage: finishesCatImg,
+  },
+  {
+    id: "fin-3",
+    name: "برونز معماري مؤكسد",
+    code: "F-03",
+    type: "ألومنيوم مؤكسد",
+    description: "درجة برونزية داكنة غنية مع لمعة معدنية خفيفة للأبواب الخارجية والداخلية.",
+    swatchImage: finishesCatImg,
+  },
+  {
+    id: "fin-4",
+    name: "كروم مرآة مصقول",
+    code: "F-04",
+    type: "طلاء كروم ثلاثي",
+    description: "إنهاء كروم عاكس كالمناظر مصمم للقواطع الزجاجية المعاصرة.",
+    swatchImage: finishesCatImg,
+  },
+];
+
+export const ARABIC_PROJECTS: ProjectItem[] = [
+  {
+    id: "proj-1",
+    title: "فيلا فيلومورو — تلال الإمارات",
+    location: "تلال الإمارات، دبي",
+    year: "2025",
+    category: "الأبواب المخفية وأنظمة السحب",
+    description: "تركيب إكسسوارات معمارية كاملة تتضمن 28 باباً مخفياً ومحورياً مكسوة بالترافيرتين الإيطالي.",
+    coverImage: concealedCatImg,
+    gallery: [concealedCatImg, sub11Img, sub12Img],
+  },
+  {
+    id: "proj-2",
+    title: "بنتهاوس داون تاون 904",
+    location: "وسط مدينة دبي",
+    year: "2025",
+    category: "قواطع زجاجية وسحابات متزامنة",
+    description: "أبواب سحب زجاجية بالكامل مع إكسسوارات أسود مطفي PVD وأقفال مغناطيسية مسطحة.",
+    coverImage: slidingCatImg,
+    gallery: [slidingCatImg, glassCatImg],
+  },
+  {
+    id: "proj-3",
+    title: "المقر التنفيذي — مركز دبي المالي",
+    location: "مركز دبي المالي العالمي، دبي",
+    year: "2024",
+    category: "أنظمة مكتبية إتسيكوتيف",
+    description: "وحدات قواطع زجاجية مزدوجة عازلة للصوت توفر عزل 45 ديسيبل لمكاتب الاجتماعات.",
+    coverImage: modularCatImg,
+    gallery: [modularCatImg],
+  },
+];
+
+export const ARABIC_BLOGS: BlogPost[] = [
+  {
+    id: "b-1",
+    slug: "concealed-door-architecture-dubai",
+    title: "عمارة الأبواب المخفية: دمج العتبات في تجاويف الجدران",
+    category: "العمارة والتصميم",
+    readTime: "قراءة 5 دقائق",
+    date: "15 يوليو 2026",
+    author: "ماركو بيليني",
+    summary: "استكشف كيف تنشئ أنظمة الإطارات غير المرئية استمرارية مكانية في الفلل الفاخرة.",
+    content: `الأبواب المخفية تمثل أسمى تعبير عن البساطة المعمارية...`,
+    coverImage: concealedCatImg,
+  },
+  {
+    id: "b-2",
+    slug: "art-of-italian-ironmongery",
+    title: "فن الإكسسوارات الإيطالية: صياغة الكمال الملموس",
+    category: "الحرفية الإيطالية",
+    readTime: "قراءة 4 دقائق",
+    date: "28 يونيو 2026",
+    author: "إيلينا روسي",
+    summary: "جولة عميقة في كيفية تصميم مقابض أبواب تجمع بين الوزن المريح والمتانة.",
+    content: `مقابض الأبواب هي نقطة الاتصال الأولى...`,
+    coverImage: doorHardwareCatImg,
+  },
+  {
+    id: "b-3",
+    slug: "acoustic-glass-partitioning",
+    title: "القواطع الزجاجية العازلة للصوت في المساحات التجارية",
+    category: "الهندسة الصوتية",
+    readTime: "قراءة 6 دقائق",
+    date: "10 مايو 2026",
+    author: "كيتان شارما",
+    summary: "تحقيق الخصوصية دون التضحية بالضوء الطبيعي من خلال القواطع الزجاجية المزدوجة.",
+    content: `تتطلب مقرات الشركات الحديثة تقسيماً مرناً...`,
+    coverImage: glassCatImg,
+  },
+];
+
 const STORAGE_KEYS = {
   PRODUCTS: "fg_products_v3",
   PROJECTS: "fg_projects_v3",
@@ -680,7 +1237,15 @@ const STORAGE_KEYS = {
   SUBSCRIBERS: "fg_subscribers_v3",
 };
 
-export function getStoredProducts(): ProductCategory[] {
+export function isArabicMode(): boolean {
+  if (typeof window === "undefined") return false;
+  const saved = localStorage.getItem("fg_lang_v2");
+  return saved === "ar" || window.location.pathname.includes("/ar");
+}
+
+export function getStoredProducts(lang?: string): ProductCategory[] {
+  const isAr = lang ? lang === "ar" : isArabicMode();
+  if (isAr) return ARABIC_PRODUCTS;
   if (typeof window === "undefined") return INITIAL_PRODUCTS;
   const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
   return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
@@ -692,7 +1257,9 @@ export function saveProducts(data: ProductCategory[]) {
   }
 }
 
-export function getStoredProjects(): ProjectItem[] {
+export function getStoredProjects(lang?: string): ProjectItem[] {
+  const isAr = lang ? lang === "ar" : isArabicMode();
+  if (isAr) return ARABIC_PROJECTS;
   if (typeof window === "undefined") return INITIAL_PROJECTS;
   const saved = localStorage.getItem(STORAGE_KEYS.PROJECTS);
   return saved ? JSON.parse(saved) : INITIAL_PROJECTS;
@@ -704,7 +1271,9 @@ export function saveProjects(data: ProjectItem[]) {
   }
 }
 
-export function getStoredFinishes(): FinishItem[] {
+export function getStoredFinishes(lang?: string): FinishItem[] {
+  const isAr = lang ? lang === "ar" : isArabicMode();
+  if (isAr) return ARABIC_FINISHES;
   if (typeof window === "undefined") return INITIAL_FINISHES;
   const saved = localStorage.getItem(STORAGE_KEYS.FINISHES);
   return saved ? JSON.parse(saved) : INITIAL_FINISHES;
@@ -716,7 +1285,9 @@ export function saveFinishes(data: FinishItem[]) {
   }
 }
 
-export function getStoredBlogs(): BlogPost[] {
+export function getStoredBlogs(lang?: string): BlogPost[] {
+  const isAr = lang ? lang === "ar" : isArabicMode();
+  if (isAr) return ARABIC_BLOGS;
   if (typeof window === "undefined") return INITIAL_BLOGS;
   const saved = localStorage.getItem(STORAGE_KEYS.BLOGS);
   return saved ? JSON.parse(saved) : INITIAL_BLOGS;

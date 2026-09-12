@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { getStoredBlogs } from "@/lib/data-store";
+import { useLanguage } from "@/lib/i18n";
 import { ArrowLeft, Clock, Calendar, User, Share2 } from "lucide-react";
 
 export const Route = createFileRoute("/journal/$slug")({
@@ -22,7 +23,8 @@ export const Route = createFileRoute("/journal/$slug")({
 
 function JournalDetail() {
   const { slug } = Route.useParams();
-  const blogs = getStoredBlogs();
+  const { lang } = useLanguage();
+  const blogs = getStoredBlogs(lang);
   const post = blogs.find((b) => b.slug === slug);
 
   if (!post) {

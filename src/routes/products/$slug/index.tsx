@@ -152,9 +152,9 @@ function SubSystemInteractiveCard({
 }
 
 function ProductDetail() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { slug } = Route.useParams();
-  const products = getStoredProducts();
+  const products = getStoredProducts(lang);
   const product = products.find((p) => p.slug === slug);
 
   if (!product) {
