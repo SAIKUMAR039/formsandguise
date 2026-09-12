@@ -150,19 +150,19 @@ export function ContactHub() {
             {/* Form */}
             <div className="p-6 md:p-10">
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                <Field label="Full name" name="name" required />
+                <Field label={t("fullName")} name="name" required />
                 <Field label="Email" name="email" type="email" required />
-                <Field label="Company / studio" name="company" />
-                <Field label="Phone" name="phone" type="tel" />
+                <Field label={t("companyStudio")} name="company" />
+                <Field label={t("phoneField")} name="phone" type="tel" />
               </div>
               <div className="mt-5">
-                <label className="text-eyebrow text-bone/60">Project brief</label>
+                <label className="text-eyebrow text-bone/60">{t("projectBrief")}</label>
                 <textarea
                   required
                   rows={4}
                   maxLength={1200}
                   className="mt-2 w-full resize-none border-b border-bone/20 bg-transparent py-3 text-sm text-bone placeholder:text-bone/30 focus:border-bone focus:outline-none"
-                  placeholder="Tell us about openings, timeline and any references…"
+                  placeholder={t("projectBriefPlaceholder")}
                 />
               </div>
 
@@ -185,9 +185,9 @@ export function ContactHub() {
                 />
                 <Upload className="mx-auto h-5 w-5 text-bone/60" />
                 <p className="mt-3 text-sm text-bone/70 font-light">
-                  Drop drawings, PDFs or images — up to 6 files
+                  {t("dropzoneText")}
                 </p>
-                <p className="mt-1 text-eyebrow text-bone/40">or click to browse</p>
+                <p className="mt-1 text-eyebrow text-bone/40">{t("orClickBrowse")}</p>
               </div>
 
               {files.length > 0 && (
@@ -215,11 +215,11 @@ export function ContactHub() {
                 <AnimatePresence mode="wait" initial={false}>
                   {sent ? (
                     <motion.span key="ok" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="inline-flex items-center gap-2">
-                      <Check className="h-4 w-4" /> Received
+                      <Check className="h-4 w-4" /> {t("receivedOk")}
                     </motion.span>
                   ) : (
                     <motion.span key="send" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                      Submit inquiry
+                      {t("submitInquiry")}
                     </motion.span>
                   )}
                 </AnimatePresence>

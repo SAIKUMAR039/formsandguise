@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 export function Newsletter() {
+  const { t } = useLanguage();
   const [form, setForm] = useState({ name: "", email: "", company: "" });
   const [ok, setOk] = useState(false);
 
@@ -22,19 +24,19 @@ export function Newsletter() {
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-12 text-center">
           <span className="text-eyebrow text-bone/50" data-edit-id="nl-eyebrow">
-            § VI — Correspondence
+            {t("correspondenceHeader")}
           </span>
           <h3
             className="text-display mt-5 text-4xl md:text-6xl"
             data-edit-id="nl-title"
           >
-            Join our <span className="italic">newsletter.</span>
+            {t("joinOurNewsletter")}
           </h3>
           <p
             className="mx-auto mt-4 max-w-lg text-sm text-bone/50"
             data-edit-id="nl-sub"
           >
-            Seasonal dispatches on materials, detailing and new work. No noise.
+            {t("newsletterSub")}
           </p>
         </div>
 
@@ -42,9 +44,9 @@ export function Newsletter() {
           onSubmit={submit}
           className="mx-auto grid max-w-5xl grid-cols-1 items-end gap-6 md:grid-cols-[1fr_1fr_1fr_auto]"
         >
-          <Field label="*Name" value={form.name} onChange={update("name")} type="text" required />
-          <Field label="*Email" value={form.email} onChange={update("email")} type="email" required />
-          <Field label="*Company" value={form.company} onChange={update("company")} type="text" />
+          <Field label={t("nameLabel")} value={form.name} onChange={update("name")} type="text" required />
+          <Field label={t("emailLabel")} value={form.email} onChange={update("email")} type="email" required />
+          <Field label={t("companyLabel")} value={form.company} onChange={update("company")} type="text" />
 
           <button
             type="submit"
@@ -59,7 +61,7 @@ export function Newsletter() {
                   exit={{ opacity: 0, y: -6 }}
                   className="inline-flex items-center gap-2"
                 >
-                  Subscribed <Check className="h-4 w-4" />
+                  {t("subscribedBtn")} <Check className="h-4 w-4" />
                 </motion.span>
               ) : (
                 <motion.span
@@ -69,7 +71,7 @@ export function Newsletter() {
                   exit={{ opacity: 0, y: -6 }}
                   className="inline-flex items-center gap-2"
                 >
-                  Join <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  {t("joinBtn")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </motion.span>
               )}
             </AnimatePresence>

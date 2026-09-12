@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 import hero1 from "@/assets/hero-1.png";
 import product1 from "@/assets/product-concealed.jpg";
 import product2 from "@/assets/product-hardware.jpg";
@@ -7,11 +8,13 @@ import product2 from "@/assets/product-hardware.jpg";
 const easing = [0.22, 1, 0.36, 1] as const;
 
 export function BentoIntro() {
+  const { t } = useLanguage();
+
   return (
     <section id="collections" className="relative bg-obsidian px-4 py-20 md:px-8 md:py-28 lg:px-12">
       <div className="mx-auto max-w-[1600px]">
         <div className="mb-8 flex items-end justify-between">
-          <span className="hidden text-eyebrow text-bone/40 md:inline">Featured · 2026</span>
+          <span className="hidden text-eyebrow text-bone/40 md:inline">{t("featured2026")}</span>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
@@ -33,7 +36,7 @@ export function BentoIntro() {
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />
               <div className="absolute inset-x-0 top-0 flex justify-between p-6 md:p-8">
                 <span className="glass rounded-full px-3 py-1 text-eyebrow" data-edit-id="bento-a-tag">
-                  Signature
+                  {t("signatureTag")}
                 </span>
                 <ArrowUpRight className="h-5 w-5 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
@@ -42,7 +45,7 @@ export function BentoIntro() {
                   className="text-display text-4xl md:text-6xl lg:text-7xl"
                   data-edit-id="bento-a-title"
                 >
-                  The concealed <span className="italic">pivot.</span>
+                  {t("concealedPivotTitle")}
                 </h3>
               </div>
             </div>
@@ -66,7 +69,7 @@ export function BentoIntro() {
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent" />
               <div className="absolute inset-x-0 top-0 flex justify-between p-5">
                 <span className="glass rounded-full px-3 py-1 text-eyebrow" data-edit-id="bento-b-tag">
-                  Sliding
+                  {t("slidingTag")}
                 </span>
                 <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
@@ -75,7 +78,7 @@ export function BentoIntro() {
                   className="text-display text-2xl md:text-3xl"
                   data-edit-id="bento-b-title"
                 >
-                  Rooms in <span className="italic">motion.</span>
+                  {t("roomsInMotionTitle")}
                 </h4>
               </div>
             </div>
@@ -99,7 +102,7 @@ export function BentoIntro() {
               <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent" />
               <div className="absolute inset-x-0 top-0 flex justify-between p-5">
                 <span className="glass rounded-full px-3 py-1 text-eyebrow" data-edit-id="bento-c-tag">
-                  Hardware
+                  {t("hardwareTag")}
                 </span>
                 <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
@@ -108,7 +111,7 @@ export function BentoIntro() {
                   className="text-display text-2xl md:text-3xl"
                   data-edit-id="bento-c-title"
                 >
-                  Blackened <span className="italic">brass.</span>
+                  {t("blackenedBrassTitle")}
                 </h4>
               </div>
             </div>
@@ -120,7 +123,7 @@ export function BentoIntro() {
           className="text-display mx-auto mt-12 max-w-4xl text-center text-lg italic text-bone/80 md:text-2xl font-light"
           data-edit-id="bento-caption"
         >
-          <strong className="not-italic font-medium text-bone">Our Philosophy:</strong> Uncompromising Craftsmanship; Tactile Experience ; Architectural Innovation &amp; <span className="italic">“La Bellezza Funzionale”</span>
+          {t("ourPhilosophy")}
         </p>
       </div>
     </section>

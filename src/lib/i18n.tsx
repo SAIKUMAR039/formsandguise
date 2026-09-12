@@ -120,6 +120,47 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     collections: "Collections",
     hardware: "Hardware",
     studio: "Studio",
+
+    // Bento Intro
+    featured2026: "Featured · 2026",
+    signatureTag: "Signature",
+    concealedPivotTitle: "The concealed pivot.",
+    slidingTag: "Sliding",
+    roomsInMotionTitle: "Rooms in motion.",
+    hardwareTag: "Hardware",
+    blackenedBrassTitle: "Blackened brass.",
+
+    // Blog Carousel
+    journalSectionHeader: "§ IV — Journal",
+    notesFromWorkshop: "Notes from the workshop.",
+    minRead: "min read",
+
+    // Newsletter
+    correspondenceHeader: "§ VI — Correspondence",
+    joinOurNewsletter: "Join our newsletter.",
+    newsletterSub: "Seasonal dispatches on materials, detailing and new work. No noise.",
+    nameLabel: "*Name",
+    emailLabel: "*Email",
+    companyLabel: "*Company",
+    joinBtn: "Join",
+    subscribedBtn: "Subscribed",
+
+    // Contact Hub
+    directContact: "Direct Contact",
+    showroomOffice: "SHOWROOM & OFFICE",
+    phoneConsultation: "PHONE CONSULTATION",
+    emailEnquiries: "EMAIL ENQUIRIES",
+    fullName: "Full name",
+    companyStudio: "Company / studio",
+    phoneField: "Phone",
+    projectBrief: "Project brief",
+    projectBriefPlaceholder: "Tell us about openings, timeline and any references…",
+    dropzoneText: "Drop drawings, PDFs or images — up to 6 files",
+    orClickBrowse: "or click to browse",
+    receivedOk: "Received",
+
+    // Sticky Bar
+    talkButton: "Let's talk",
   },
 
   ar: {
@@ -227,6 +268,47 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     collections: "المجموعات",
     hardware: "الإكسسوارات",
     studio: "الاستوديو",
+
+    // Bento Intro
+    featured2026: "المميز · 2026",
+    signatureTag: "بصمة مميزة",
+    concealedPivotTitle: "الأبواب المحورية المخفية.",
+    slidingTag: "أنظمة السحب",
+    roomsInMotionTitle: "غرف في حركة هادئة.",
+    hardwareTag: "الإكسسوارات",
+    blackenedBrassTitle: "النحاس المسود الفاخر.",
+
+    // Blog Carousel
+    journalSectionHeader: "§ IV — المجلة",
+    notesFromWorkshop: "ملاحظات من الورشة المعمارية.",
+    minRead: "دقائق قراءة",
+
+    // Newsletter
+    correspondenceHeader: "§ VI — المراسلات",
+    joinOurNewsletter: "اشترك في نشرتنا المعمارية.",
+    newsletterSub: "تقارير موسمية عن المواد، التفاصيل والمشاريع الجديدة. بدون إزعاج.",
+    nameLabel: "*الاسم",
+    emailLabel: "*البريد الإلكتروني",
+    companyLabel: "*الشركة",
+    joinBtn: "انضمام",
+    subscribedBtn: "تم الاشتراك",
+
+    // Contact Hub
+    directContact: "التواصل المباشر",
+    showroomOffice: "المعرض والمكتب الرئيسي",
+    phoneConsultation: "استشارة هاتفية",
+    emailEnquiries: "استفسارات البريد الإلكتروني",
+    fullName: "الاسم الكامل",
+    companyStudio: "الشركة / الاستوديو",
+    phoneField: "رقم الهاتف",
+    projectBrief: "تفاصيل المشروع",
+    projectBriefPlaceholder: "أخبرنا عن الفتحات، الجدول الزمني أو أي متطلبات...",
+    dropzoneText: "أفلت المخططات أو ملفات PDF أو الصور — حتى 6 ملفات",
+    orClickBrowse: "أو انقر للتصفح",
+    receivedOk: "تم الاستلام",
+
+    // Sticky Bar
+    talkButton: "تحدث معنا",
   },
 };
 

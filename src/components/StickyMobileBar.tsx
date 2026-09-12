@@ -1,7 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { MessageSquare, Phone } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 export function StickyMobileBar() {
+  const { t } = useLanguage();
+
   return (
     <div className="fixed inset-x-3 bottom-3 z-40 md:hidden">
       <div className="glass-strong flex items-center gap-2 rounded-full p-1.5 shadow-2xl">
@@ -13,7 +16,7 @@ export function StickyMobileBar() {
           className="flex flex-1 items-center justify-center gap-2 rounded-full bg-bone py-3 text-eyebrow text-obsidian"
         >
           <MessageSquare className="h-4 w-4" />
-          Let's talk
+          {t("letsTalk")}
         </Link>
       </div>
     </div>
