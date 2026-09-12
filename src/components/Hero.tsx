@@ -45,8 +45,8 @@ export function Hero() {
 
   return (
     <section id="top" className="relative h-[100svh] w-full overflow-hidden bg-obsidian">
-      {/* Full-bleed layered slides with minimal top rounded corners */}
-      <div className="absolute inset-0  overflow-hidden">
+      {/* Full-bleed layered slides */}
+      <div className="absolute inset-0 overflow-hidden">
         <AnimatePresence mode="sync">
           <motion.div
             key={i}

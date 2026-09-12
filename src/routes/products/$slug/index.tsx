@@ -68,7 +68,7 @@ function SubSystemInteractiveCard({
       {/* Interactive Image Container */}
       <Link
         to={subPageUrl as any}
-        className={`relative aspect-[4/3] rounded-t-[140px] sm:rounded-t-[180px] rounded-b-[32px] overflow-hidden glass border border-bone/15 group cursor-pointer block ${
+        className={`relative aspect-[4/3] rounded-[36px] md:rounded-[44px] overflow-hidden glass border border-bone/15 group cursor-pointer block ${
           isEven ? "" : "lg:col-start-2"
         }`}
       >

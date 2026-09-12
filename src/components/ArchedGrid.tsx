@@ -47,7 +47,7 @@ function ArchCard({ item }: { item: (typeof ARCHED_ITEMS)[number] }) {
         style={{ scale }}
         className="relative"
       >
-        <div className="relative aspect-[3/4] w-full bg-graphite rounded-t-[180px] sm:rounded-t-[240px] rounded-b-[36px] overflow-hidden border border-bone/15 transition-all duration-700 group-hover:border-bone/50 group-hover:shadow-[0_20px_50px_rgba(255,255,255,0.08)]">
+        <div className="relative aspect-[3/4] w-full bg-graphite rounded-[36px] md:rounded-[44px] overflow-hidden border border-bone/15 transition-all duration-700 group-hover:border-bone/50 group-hover:shadow-[0_20px_50px_rgba(255,255,255,0.08)]">
           <motion.img
             style={{ y }}
             src={item.src}
