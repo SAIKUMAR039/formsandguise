@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/forms-guise-white.svg";
+import logoAsset from "@/assets/logo.png";
 import { useLanguage } from "@/lib/i18n";
 
 const logoSrc =
@@ -47,7 +47,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 border-t border-bone/10 pt-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <Link to="/">
-              <img src={logoSrc} alt="Forms & Guise" className="h-6 w-auto object-contain" />
+              <img src={logoSrc} alt="Forms & Guise" className="h-8 w-auto object-contain" />
             </Link>
             <p className="mt-6 max-w-xs text-sm text-bone/70 leading-relaxed font-light">
               {t("italianSystems")}

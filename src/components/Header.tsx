@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight, Globe, ChevronDown } from "lucide-react";
-import logoAsset from "@/assets/forms-guise-white.svg";
+import logoAsset from "@/assets/logo.png";
 import { LANGUAGES, useLanguage, LanguageCode } from "@/lib/i18n";
 
 const logoSrc =
@@ -68,7 +68,7 @@ export function Header() {
             <img
               src={logoSrc}
               alt="Forms & Guise"
-              className="h-6 w-auto md:h-7 lg:h-8 object-contain transition-all"
+              className="h-7 w-auto md:h-8 lg:h-9 object-contain transition-all"
             />
           </Link>
 
@@ -158,7 +158,7 @@ export function Header() {
                 <img
                   src={logoSrc}
                   alt="Forms & Guise"
-                  className="h-6 w-auto object-contain"
+                  className="h-7 w-auto object-contain"
                 />
               </Link>
               <button

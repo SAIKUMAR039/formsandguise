@@ -38,6 +38,17 @@ import sub74Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.
 import sub75Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.5.png";
 import sub76Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.6.png";
 import sub77Img from "@/assets/images/img/Subproduct details/7.0DOOR HARDWARE/7.7.png";
+import {
+  HardwareModel,
+  HardwareFinishOption,
+  HardwareVersionOption,
+  HardwareSpecItem,
+  getHardwareDivisionModels,
+  isHardwareCategory,
+} from "./hardware-data";
+
+export type { HardwareModel, HardwareFinishOption, HardwareVersionOption, HardwareSpecItem };
+export { isHardwareCategory, getHardwareDivisionModels };
 
 export interface ProductSubCategory {
   id: string;
@@ -47,6 +58,7 @@ export interface ProductSubCategory {
   features: string[];
   image: string;
   gallery: string[];
+  models?: HardwareModel[];
 }
 
 export interface ProductCategory {
@@ -398,6 +410,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Solid forged brass & bronze", "PVD anti-bacterial coating", "Minimal 3mm thin rosette"],
         image: sub71Img,
         gallery: [sub71Img, doorHardwareCatImg],
+        models: getHardwareDivisionModels("7.1"),
       },
       {
         id: "7.2",
@@ -407,6 +420,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Hand-burnished antique finish", "Intricate baroque detailing"],
         image: sub72Img,
         gallery: [sub72Img, doorHardwareCatImg],
+        models: getHardwareDivisionModels("7.2"),
       },
       {
         id: "7.3",
@@ -416,6 +430,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Architectural grade 316 stainless steel", "Leather wrapped or knurled metal"],
         image: sub73Img,
         gallery: [sub73Img, doorHardwareCatImg],
+        models: getHardwareDivisionModels("7.3"),
       },
       {
         id: "7.4",
@@ -425,6 +440,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Flush surface mounting", "Integrated thumbturn privacy lock"],
         image: sub74Img,
         gallery: [sub74Img, doorHardwareCatImg],
+        models: getHardwareDivisionModels("7.4"),
       },
       {
         id: "7.5",
@@ -434,6 +450,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Zero-projection fold-out lever", "Magnetic spring push-return"],
         image: sub75Img,
         gallery: [sub75Img, doorHardwareCatImg],
+        models: getHardwareDivisionModels("7.5"),
       },
       {
         id: "7.6",
@@ -443,6 +460,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["3D independent axis adjustment", "180° opening angle", "Fire rated up to 120 mins"],
         image: sub76Img,
         gallery: [sub76Img, doorHardwareCatImg],
+        models: getHardwareDivisionModels("7.6"),
       },
       {
         id: "7.7",
@@ -452,6 +470,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Magnetic latch retracts silently", "Master key system compatibility"],
         image: sub77Img,
         gallery: [sub77Img, doorHardwareCatImg],
+        models: getHardwareDivisionModels("7.7"),
       },
     ],
   },
@@ -473,6 +492,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["For 8-12mm glass thickness", "Self-closing from 25°"],
         image: glassHardwareCatImg,
         gallery: [glassHardwareCatImg],
+        models: getHardwareDivisionModels("8.1"),
       },
       {
         id: "8.2",
@@ -482,6 +502,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Gasket insulated mounting", "Custom PVD finishes"],
         image: glassHardwareCatImg,
         gallery: [glassHardwareCatImg],
+        models: getHardwareDivisionModels("8.2"),
       },
       {
         id: "8.3",
@@ -491,6 +512,7 @@ export const INITIAL_PRODUCTS: ProductCategory[] = [
         features: ["Magnetic latch options", "Key-to-key or thumbturn function"],
         image: glassHardwareCatImg,
         gallery: [glassHardwareCatImg],
+        models: getHardwareDivisionModels("8.3"),
       },
     ],
   },
@@ -1245,10 +1267,29 @@ export function isArabicMode(): boolean {
 
 export function getStoredProducts(lang?: string): ProductCategory[] {
   const isAr = lang ? lang === "ar" : isArabicMode();
-  if (isAr) return ARABIC_PRODUCTS;
-  if (typeof window === "undefined") return INITIAL_PRODUCTS;
-  const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
-  return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
+  let products: ProductCategory[];
+  if (isAr) {
+    products = ARABIC_PRODUCTS;
+  } else if (typeof window === "undefined") {
+    products = INITIAL_PRODUCTS;
+  } else {
+    const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+    products = saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
+  }
+
+  // Ensure hardware models are always populated for hardware categories
+  return products.map((cat) => {
+    if (cat.slug === "door-hardware" || cat.slug === "glass-hardware") {
+      return {
+        ...cat,
+        subCategories: cat.subCategories.map((sub) => ({
+          ...sub,
+          models: sub.models && sub.models.length > 0 ? sub.models : getHardwareDivisionModels(sub.id),
+        })),
+      };
+    }
+    return cat;
+  });
 }
 
 export function saveProducts(data: ProductCategory[]) {

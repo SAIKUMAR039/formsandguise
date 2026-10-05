@@ -57,6 +57,9 @@ function SubSystemInteractiveCard({
     setMousePos({ x, y });
   };
 
+  const isHardware = slug === "door-hardware" || slug === "glass-hardware";
+  const modelCount = sub.models?.length || (isHardware ? 10 : 0);
+
   return (
     <motion.div
       ref={containerRef}
@@ -93,7 +96,7 @@ function SubSystemInteractiveCard({
 
           {/* Floating Hover CTA */}
           <div className="absolute bottom-5 right-5 glass px-4 py-2 rounded-full text-eyebrow text-xs text-bone border border-bone/20 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-            <span>{t("exploreSubSystem")}</span>
+            <span>{isHardware ? "Explore All Models" : t("exploreSubSystem")}</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </div>
         </div>
@@ -101,8 +104,14 @@ function SubSystemInteractiveCard({
 
       {/* Content side */}
       <div className={isEven ? "" : "lg:col-start-1"}>
-        <div className="inline-block px-3 py-1 rounded-full glass border border-bone/15 text-eyebrow text-xs text-bone/60 mb-3">
-          {sub.code || `SUB-SYSTEM ${sub.id}`}
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass border border-bone/15 text-eyebrow text-xs text-bone/60 mb-3">
+          <span>{sub.code || `SUB-SYSTEM ${sub.id}`}</span>
+          {isHardware && modelCount > 0 && (
+            <>
+              <span>&middot;</span>
+              <span className="text-bone/80 font-mono">{modelCount} Models Available</span>
+            </>
+          )}
         </div>
         <h2 className="text-display text-4xl md:text-5xl font-light text-bone">
           {sub.name}
@@ -135,7 +144,7 @@ function SubSystemInteractiveCard({
             to={subPageUrl as any}
             className="group relative inline-flex items-center gap-2 rounded-full border border-bone/30 bg-bone/10 px-7 py-3.5 text-eyebrow text-bone transition-all duration-300 hover:bg-bone hover:text-obsidian hover:shadow-[0_10px_30px_rgba(255,255,255,0.15)]"
           >
-            <span>{t("discoverMore")}</span>
+            <span>{isHardware ? "Explore All Models" : t("discoverMore")}</span>
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
 
