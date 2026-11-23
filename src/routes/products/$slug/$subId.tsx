@@ -17,6 +17,7 @@ import {
 import { useLanguage } from "@/lib/i18n";
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   ArrowUpRight,
   ShieldCheck,
@@ -89,7 +90,7 @@ function ImageWithFallback({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className={`relative overflow-hidden bg-bone/5 flex items-center justify-center ${className || ""}`}>
+    <div className={`relative overflow-hidden flex items-center justify-center ${className || ""}`}>
       {!loaded && !error && (
         <div className="absolute inset-0 animate-pulse bg-bone/10" />
       )}
@@ -101,7 +102,7 @@ function ImageWithFallback({
           onLoad={() => setLoaded(true)}
           onError={() => setError(true)}
           className={`w-full h-full object-contain transition-all duration-700 ${
-            loaded ? "opacity-100 scale-100" : "opacity-0 scale-95"
+            loaded ? "opacity-100" : "opacity-0"
           }`}
         />
       ) : (
@@ -261,8 +262,13 @@ function HardwareDivisionCatalog({
         )}
       </div>
 
-      {/* Models Grid (4 columns desktop, 2 columns mobile) */}
+      {/* Models Grid (04 Collection Grid - Modern Cards) */}
       <div>
+        <div className="flex items-center justify-between text-eyebrow text-xs text-bone/60 mb-6">
+          <span>04 Collection Grid (Modern Cards)</span>
+          <span className="font-mono text-bone/40">{filteredModels.length} VERIFIED ITEMS</span>
+        </div>
+
         {filteredModels.length === 0 ? (
           <div className="text-center py-24 glass rounded-3xl border border-bone/10">
             <p className="text-bone/60 text-lg">No models found matching your search.</p>
@@ -277,66 +283,63 @@ function HardwareDivisionCatalog({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {filteredModels.map((m) => (
               <motion.div
                 key={m.id}
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.3 }}
                 onClick={() => onSelectModel(m.id)}
-                className="group cursor-pointer rounded-[28px] md:rounded-[36px] bg-gradient-to-b from-bone/10 to-bone/[0.02] border border-bone/15 p-5 md:p-6 flex flex-col justify-between transition-all duration-500 hover:border-bone/60 hover:shadow-[0_20px_45px_rgba(255,255,255,0.08)]"
+                className="group cursor-pointer rounded-[26px] md:rounded-[32px] bg-[#141416] border border-bone/15 p-4 md:p-5 flex flex-col justify-between transition-all duration-500 hover:border-bone/60 hover:shadow-[0_20px_45px_rgba(255,255,255,0.08)]"
               >
-                {/* Top Badge & Brand */}
-                <div className="flex items-center justify-between text-[11px] font-mono text-bone/50 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-bone/10 border border-bone/10 text-bone/70">
-                    {m.brand}
-                  </span>
-                  <span>{m.origin}</span>
-                </div>
-
-                {/* Product Image */}
-                <div className="relative aspect-[4/3] w-full my-4 flex items-center justify-center overflow-hidden rounded-2xl bg-obsidian/40 border border-bone/5 p-4">
-                  <ImageWithFallback
-                    src={m.image}
-                    alt={m.name}
-                    fallbackText={m.name}
-                    className="w-full h-full"
-                  />
-                </div>
-
-                {/* Info & Title */}
-                <div className="mt-3 pt-3 border-t border-bone/10 text-center">
-                  <h3 className="text-display text-xl md:text-2xl font-light text-bone tracking-wide group-hover:text-bone transition-colors uppercase">
-                    {m.name}
-                  </h3>
-                  {m.subtitle && (
-                    <p className="mt-1 text-xs text-bone/50 line-clamp-1 font-light">
-                      {m.subtitle}
-                    </p>
-                  )}
-
-                  {/* Available finish color dots */}
-                  <div className="mt-3 flex items-center justify-center gap-1.5">
-                    {m.finishes.slice(0, 5).map((f) => (
-                      <span
-                        key={f.name}
-                        title={f.name}
-                        className="h-2.5 w-2.5 rounded-full border border-bone/30"
-                        style={{ backgroundColor: f.color }}
-                      />
-                    ))}
-                    {m.finishes.length > 5 && (
-                      <span className="text-[10px] text-bone/40 ml-1">
-                        +{m.finishes.length - 5}
-                      </span>
-                    )}
+                <div>
+                  {/* Product Image in Warm Luxury Cream Canvas (Full Size as ticked) */}
+                  <div className="relative aspect-[4/3] w-full mb-4 flex items-center justify-center overflow-hidden rounded-2xl bg-[#F5F2EB] p-2">
+                    <ImageWithFallback
+                      src={m.image}
+                      alt={m.name}
+                      fallbackText={m.name}
+                      className="w-full h-full object-contain scale-110 group-hover:scale-115 transition-transform duration-500"
+                    />
                   </div>
 
-                  {/* Hover action button */}
-                  <div className="mt-4 pt-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs text-bone/70 group-hover:text-bone font-mono transition-colors">
-                      View Model <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
+                  {/* Info & Title (Clean left-aligned hierarchy) */}
+                  <div className="text-left">
+                    <h3 className="text-display text-lg md:text-xl font-light text-bone tracking-wide group-hover:text-bone transition-colors uppercase">
+                      {m.name}
+                    </h3>
+                    {m.subtitle && (
+                      <p className="mt-1 text-xs text-bone/60 line-clamp-1 font-light">
+                        {m.subtitle}
+                      </p>
+                    )}
+
+                    {/* Available finish color dots */}
+                    <div className="mt-3 flex items-center gap-1.5">
+                      {m.finishes.slice(0, 5).map((f) => (
+                        <span
+                          key={f.name}
+                          title={f.name}
+                          className="h-3 w-3 rounded-full border border-black/15 shadow-sm"
+                          style={{ backgroundColor: f.color }}
+                        />
+                      ))}
+                      {m.finishes.length > 5 && (
+                        <span className="text-[10px] text-bone/40 ml-1 font-mono">
+                          +{m.finishes.length - 5}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom Action Row */}
+                <div className="mt-5 pt-3 border-t border-bone/10 flex items-center justify-between">
+                  <span className="px-3.5 py-1.5 rounded-full border border-bone/25 text-xs text-bone font-mono tracking-wider group-hover:border-bone/60 group-hover:bg-bone group-hover:text-obsidian transition-all flex items-center gap-1.5">
+                    VIEW &rarr;
+                  </span>
+                  <div className="h-7 w-7 rounded-full border border-bone/25 flex items-center justify-center text-bone/80 group-hover:border-bone group-hover:bg-bone group-hover:text-obsidian transition-all">
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </div>
                 </div>
               </motion.div>
