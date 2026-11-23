@@ -11,9 +11,24 @@ export function Newsletter() {
   const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.email.includes("@") || !form.name) return;
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "consultation",
+          name: form.name,
+          email: form.email,
+          company: form.company,
+          message: "[NEWSLETTER SUBSCRIPTION] Requested inclusion in architectural dispatch correspondence.",
+        }),
+      });
+    } catch (err) {
+      console.warn("[Newsletter] API dispatch error:", err);
+    }
     setOk(true);
     setForm({ name: "", email: "", company: "" });
     setTimeout(() => setOk(false), 3000);

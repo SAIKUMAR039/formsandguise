@@ -69,8 +69,34 @@ export function ContactHub() {
     setFiles((f) => [...f, ...Array.from(e.dataTransfer.files)].slice(0, 6));
   };
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get("name")?.toString() || "";
+    const email = formData.get("email")?.toString() || "";
+    const company = formData.get("company")?.toString() || "";
+    const phone = formData.get("phone")?.toString() || "";
+    const message = (e.currentTarget.querySelector("textarea") as HTMLTextAreaElement)?.value || "";
+    const attachmentName = files.length > 0 ? files.map((f) => f.name).join(", ") : undefined;
+
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: tab,
+          name,
+          email,
+          phone,
+          company,
+          message,
+          attachmentName,
+        }),
+      });
+    } catch (err) {
+      console.warn("[ContactHub] Server API error:", err);
+    }
+
     setSent(true);
     setTimeout(() => setSent(false), 3500);
   };

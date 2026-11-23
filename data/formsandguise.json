@@ -1,0 +1,122 @@
+{
+  "inquiries": [
+    {
+      "name": "Test Architect",
+      "email": "architect@formsandguise.com",
+      "phone": "+971555961810",
+      "company": "Studio Milan",
+      "type": "showroom",
+      "message": "Requesting private showroom viewing for 24 concealed pivot doors.",
+      "id": "inq-1791529227036-vgid",
+      "date": "2026-10-09",
+      "status": "new"
+    },
+    {
+      "id": "inq-101",
+      "type": "showroom",
+      "name": "Alexander Vance",
+      "email": "alexander@vancestudio.ae",
+      "phone": "+971 50 123 4567",
+      "company": "Vance Interior Architecture",
+      "message": "Requesting a private showroom appointment at Ibn Battuta Gate offices for 4 client villa projects.",
+      "date": "2026-07-24",
+      "status": "new"
+    },
+    {
+      "id": "inq-102",
+      "type": "samples",
+      "name": "Sarah Jenkins",
+      "email": "sarah@jdesign.com",
+      "phone": "+971 55 987 6543",
+      "company": "Jenkins Design Studio",
+      "message": "Please send physical finish samples for Satin Obsidian Black and Brushed Champagne Brass.",
+      "date": "2026-07-22",
+      "status": "reviewed"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "b-1",
+      "slug": "concealed-door-architecture-dubai",
+      "title": "Concealed Door Architecture: Blending Thresholds into Wall Cavities",
+      "category": "Architecture & Design",
+      "readTime": "5 min read",
+      "date": "July 15, 2026",
+      "author": "Marco Bellini",
+      "summary": "Explore how Filomuro invisible frame systems create uninterrupted spatial continuity in luxury modern villas.",
+      "content": "\n      Concealed doors (Filomuro systems) represent the ultimate expression of architectural minimalism. By eliminating traditional timber architraves, jamb casing, and visible hinges, the door becomes an organic extension of the surrounding wall surface.\n\n      ### Engineering Hidden Aluminium Frameworks\n      The cornerstone of any flush door is its structural extruded aluminium frame. Embedded flush directly into plasterboard or masonry walls, the sub-frame provides structural rigidity while accommodating 3D adjustable concealed hinges.\n\n      ### Materials and Cladding Flexibility\n      One of the greatest advantages of concealed doors is material versatility:\n      - **Paint-ready primer**: Blends seamlessly with wall paint.\n      - **Natural Wood Veneers**: Matches adjacent timber panelling.\n      - **Stone & Fabric Overlay**: Supports heavy cladding up to 12mm thickness with high-torque pivot hinges.\n    ",
+      "coverImage": "/assets/1.CONCEALED%20DOORS-D_Lx4Ogn.png"
+    },
+    {
+      "id": "b-2",
+      "slug": "art-of-italian-ironmongery",
+      "title": "The Art of Italian Ironmongery: Crafting Tactile Perfection",
+      "category": "Craftsmanship",
+      "readTime": "4 min read",
+      "date": "June 28, 2026",
+      "author": "Elena Rossi",
+      "summary": "A deep dive into how COMIT & M&T engineer door handles that balance ergonomic weight with physical durability.",
+      "content": "\n      Door handles are the first physical point of tactile interaction in any architectural interior. Beyond pure visual aesthetics, the tactile weight, spring resistance, and surface finish define the sensory quality of space.\n\n      ### Physical Vapor Deposition (PVD) Coatings\n      Modern luxury ironmongery relies on PVD vacuum deposition coating technology. This process bonds titanium and zirconium alloys at a molecular level, creating a finish 10x harder than conventional plating.\n    ",
+      "coverImage": "/assets/7.%20Door%20Hardware-DCaqTTOB.png"
+    },
+    {
+      "id": "b-3",
+      "slug": "acoustic-glass-partitioning",
+      "title": "Acoustic Glass Partitioning in Modern Commercial Workspaces",
+      "category": "Acoustic Engineering",
+      "readTime": "6 min read",
+      "date": "May 10, 2026",
+      "author": "Ketan Sharma",
+      "summary": "Achieving privacy without sacrificing natural light through double-glazed framework partitions.",
+      "content": "\n      Modern corporate headquarters require flexible spatial division that maintains daylight transmission while protecting conversation confidentiality. High-decibel acoustic glass partitioning systems solve this challenge through acoustic laminated interlayers and drop-down perimeter seals.\n    ",
+      "coverImage": "/assets/4.%20GLASS%20DOORS-DzuaDLYd.png"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "Villa Filomuro — Emirates Hills",
+      "location": "Emirates Hills, Dubai",
+      "year": "2025",
+      "category": "Concealed Doors & Pocket Systems",
+      "description": "Complete architectural hardware installation featuring 28 concealed pivot & wooden doors clad in Italian Travertine.",
+      "coverImage": "/assets/1.CONCEALED%20DOORS-D_Lx4Ogn.png",
+      "gallery": [
+        "/assets/1.CONCEALED%20DOORS-D_Lx4Ogn.png",
+        "/assets/1.1%20CONCEALED%20WOODEN%20DOORS-o1fe0yXx.png",
+        "/assets/1.2%20CONCEALED%20PIVOT%20DOORS-CwSdGh9T.png"
+      ]
+    },
+    {
+      "id": "proj-2",
+      "title": "Downtown Penthouse 904",
+      "location": "Downtown Dubai",
+      "year": "2025",
+      "category": "Glass Partitions & Synchro Sliders",
+      "description": "Full height glass sliding doors with customized satin obsidian PVD hardware and flush magnetic locks.",
+      "coverImage": "/assets/2.%20SLIDING%20SYSTEMS-BpSyDxPZ.png",
+      "gallery": [
+        "/assets/2.%20SLIDING%20SYSTEMS-BpSyDxPZ.png",
+        "/assets/4.%20GLASS%20DOORS-DzuaDLYd.png"
+      ]
+    },
+    {
+      "id": "proj-3",
+      "title": "DIFC Executive Headquarters",
+      "location": "DIFC, Dubai",
+      "year": "2024",
+      "category": "ETSECUTIVE Office Systems",
+      "description": "Double glass acoustic partition modules providing 45dB sound insulation across corporate meeting rooms.",
+      "coverImage": "/assets/5.%20Modular%20systems-BN-cl4gy.png",
+      "gallery": [
+        "/assets/5.%20Modular%20systems-BN-cl4gy.png"
+      ]
+    }
+  ],
+  "settings": {
+    "lastUpdated": "2026-10-09T07:02:22.470Z",
+    "adminSessionTokens": [
+      "fg_tok_1791529342470_1crid7w7gu"
+    ]
+  }
+}

@@ -23,7 +23,7 @@ export function BlogCarousel() {
           <div>
             <span className="text-eyebrow text-bone/50">{t("journalSectionHeader")}</span>
             <h2 className="text-display mt-6 text-5xl md:text-7xl">
-              {t("notesFromWorkshop")}
+              {t("designJournal")}
             </h2>
           </div>
           <div className="hidden gap-3 md:flex">

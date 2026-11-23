@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LenisProvider } from "@/components/LenisProvider";
 import { Header } from "@/components/Header";
@@ -35,6 +35,9 @@ import {
   Image as ImageIcon,
   FolderPlus,
   Check,
+  LogOut,
+  Key,
+  Database,
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
@@ -66,6 +69,107 @@ function AdminDashboard() {
   const [projects, setProjectsState] = useState<ProjectItem[]>(getStoredProjects());
   const [blogs, setBlogsState] = useState<BlogPost[]>(getStoredBlogs());
   const [inquiries, setInquiriesState] = useState<Inquiry[]>(getStoredInquiries());
+
+  // Authentication & Server DB State
+  const [authToken, setAuthToken] = useState<string | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [authChecking, setAuthChecking] = useState<boolean>(true);
+  const [passwordInput, setPasswordInput] = useState<string>("");
+  const [authError, setAuthError] = useState<string>("");
+  const [serverConnected, setServerConnected] = useState<boolean>(false);
+
+  const loadServerData = async (token: string) => {
+    try {
+      const inqRes = await fetch(`/api/inquiries?token=${encodeURIComponent(token)}`);
+      if (inqRes.ok) {
+        const d = await inqRes.json();
+        if (d.success && Array.isArray(d.inquiries)) {
+          setInquiriesState(d.inquiries);
+          saveInquiries(d.inquiries);
+        }
+      }
+
+      const blogRes = await fetch("/api/blogs");
+      if (blogRes.ok) {
+        const d = await blogRes.json();
+        if (d.success && Array.isArray(d.blogs)) {
+          setBlogsState(d.blogs);
+          saveBlogs(d.blogs);
+        }
+      }
+
+      const projRes = await fetch("/api/projects");
+      if (projRes.ok) {
+        const d = await projRes.json();
+        if (d.success && Array.isArray(d.projects)) {
+          setProjectsState(d.projects);
+          saveProjects(d.projects);
+        }
+      }
+      setServerConnected(true);
+    } catch (err) {
+      console.warn("[Admin] Server data sync failed:", err);
+    }
+  };
+
+  useEffect(() => {
+    const savedToken = typeof window !== "undefined" ? localStorage.getItem("fg_admin_token") : null;
+    if (savedToken) {
+      setAuthToken(savedToken);
+      fetch(`/api/admin/check?token=${encodeURIComponent(savedToken)}`)
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.authenticated) {
+            setIsAuthenticated(true);
+            setServerConnected(true);
+            loadServerData(savedToken);
+          } else {
+            localStorage.removeItem("fg_admin_token");
+            setIsAuthenticated(false);
+          }
+        })
+        .catch(() => {
+          setIsAuthenticated(false);
+        })
+        .finally(() => setAuthChecking(false));
+    } else {
+      setAuthChecking(false);
+    }
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: passwordInput }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success && data.token) {
+        localStorage.setItem("fg_admin_token", data.token);
+        setAuthToken(data.token);
+        setIsAuthenticated(true);
+        setServerConnected(true);
+        loadServerData(data.token);
+      } else {
+        setAuthError(data.error || "Invalid administrative passkey.");
+      }
+    } catch (err) {
+      setAuthError("Failed to connect to authentication server.");
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/admin/logout", { method: "POST" });
+    } catch (e) {}
+    localStorage.removeItem("fg_admin_token");
+    setAuthToken(null);
+    setIsAuthenticated(false);
+    setPasswordInput("");
+  };
 
   // Modal & Form States
   const [editProduct, setEditProduct] = useState<ProductCategory | null>(null);
@@ -258,17 +362,31 @@ function AdminDashboard() {
   // -------------------------------------------------------------
   // PROJECTS CRUD
   // -------------------------------------------------------------
-  const handleSaveProject = (e: React.FormEvent) => {
+  const handleSaveProject = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editProject) return;
 
     const updated = projects.map((p) => (p.id === editProject.id ? editProject : p));
     setProjectsState(updated);
     saveProjects(updated);
+
+    try {
+      await fetch("/api/projects", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify(editProject),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to sync project to server:", err);
+    }
+
     setEditProject(null);
   };
 
-  const handleAddProject = (e: React.FormEvent) => {
+  const handleAddProject = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newProject.title) return;
 
@@ -281,6 +399,20 @@ function AdminDashboard() {
     const updated = [created, ...projects];
     setProjectsState(updated);
     saveProjects(updated);
+
+    try {
+      await fetch("/api/projects", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify(created),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to sync project to server:", err);
+    }
+
     setShowAddProject(false);
     setNewProject({
       title: "",
@@ -292,26 +424,53 @@ function AdminDashboard() {
     });
   };
 
-  const handleDeleteProject = (id: string) => {
+  const handleDeleteProject = async (id: string) => {
     const updated = projects.filter((p) => p.id !== id);
     setProjectsState(updated);
     saveProjects(updated);
+
+    try {
+      await fetch("/api/projects", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify({ id }),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to delete project on server:", err);
+    }
   };
 
   // -------------------------------------------------------------
   // BLOGS CRUD
   // -------------------------------------------------------------
-  const handleSaveBlog = (e: React.FormEvent) => {
+  const handleSaveBlog = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editBlog) return;
 
     const updated = blogs.map((b) => (b.id === editBlog.id ? editBlog : b));
     setBlogsState(updated);
     saveBlogs(updated);
+
+    try {
+      await fetch("/api/blogs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify(editBlog),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to sync blog to server:", err);
+    }
+
     setEditBlog(null);
   };
 
-  const handleAddBlog = (e: React.FormEvent) => {
+  const handleAddBlog = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBlog.title || !newBlog.summary) return;
 
@@ -326,6 +485,20 @@ function AdminDashboard() {
     const updated = [created, ...blogs];
     setBlogsState(updated);
     saveBlogs(updated);
+
+    try {
+      await fetch("/api/blogs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify(created),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to sync blog to server:", err);
+    }
+
     setShowAddBlog(false);
     setNewBlog({
       title: "",
@@ -338,32 +511,159 @@ function AdminDashboard() {
     });
   };
 
-  const handleDeleteBlog = (id: string) => {
+  const handleDeleteBlog = async (id: string) => {
     const updated = blogs.filter((b) => b.id !== id);
     setBlogsState(updated);
     saveBlogs(updated);
+
+    try {
+      await fetch("/api/blogs", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify({ id }),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to delete blog on server:", err);
+    }
   };
 
   // -------------------------------------------------------------
   // INQUIRIES CRUD
   // -------------------------------------------------------------
-  const toggleInquiryStatus = (id: string) => {
+  const toggleInquiryStatus = async (id: string) => {
+    const target = inquiries.find((inq) => inq.id === id);
+    if (!target) return;
+    const nextStatus = target.status === "new" ? "reviewed" : target.status === "reviewed" ? "completed" : "new";
+
     const updated = inquiries.map((inq) => {
       if (inq.id === id) {
-        const nextStatus = inq.status === "new" ? "reviewed" : inq.status === "reviewed" ? "completed" : "new";
         return { ...inq, status: nextStatus as any };
       }
       return inq;
     });
     setInquiriesState(updated);
     saveInquiries(updated);
+
+    try {
+      await fetch("/api/inquiries", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify({ id, status: nextStatus }),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to update inquiry status on server:", err);
+    }
   };
 
-  const handleDeleteInquiry = (id: string) => {
+  const handleDeleteInquiry = async (id: string) => {
     const updated = inquiries.filter((inq) => inq.id !== id);
     setInquiriesState(updated);
     saveInquiries(updated);
+
+    try {
+      await fetch("/api/inquiries", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          ...(authToken ? { "x-admin-token": authToken } : {}),
+        },
+        body: JSON.stringify({ id }),
+      });
+    } catch (err) {
+      console.warn("[Admin] Failed to delete inquiry on server:", err);
+    }
   };
+
+  if (authChecking) {
+    return (
+      <LenisProvider>
+        <div className="min-h-screen bg-obsidian text-bone flex items-center justify-center p-6">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <div className="w-10 h-10 border-2 border-bone/20 border-t-bone rounded-full animate-spin" />
+            <div className="text-eyebrow text-bone/60 tracking-widest text-xs">
+              VERIFYING ADMINISTRATIVE ACCESS...
+            </div>
+          </div>
+        </div>
+      </LenisProvider>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <LenisProvider>
+        <div className="relative min-h-screen bg-obsidian text-bone flex flex-col justify-between">
+          <Header />
+          <div className="flex-1 flex items-center justify-center px-4 py-32">
+            <div className="w-full max-w-md glass p-8 md:p-10 rounded-3xl border border-bone/20 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-bone/5 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-bone/50 uppercase">
+                <Shield className="w-4 h-4 text-bone/70" />
+                CMS RESTRICTED CONSOLE
+              </div>
+
+              <h1 className="text-3xl font-light text-bone mt-4">
+                Forms & Guise <span className="italic text-bone/60">Admin</span>
+              </h1>
+              <p className="text-sm font-light text-bone/60 mt-2">
+                Enter your administrative key to manage inquiries, catalog data, and publications.
+              </p>
+
+              <form onSubmit={handleLogin} className="mt-8 space-y-5">
+                <div>
+                  <label className="block text-xs uppercase tracking-widest text-bone/50 mb-2 font-mono">
+                    Administrative Passkey
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="password"
+                      value={passwordInput}
+                      onChange={(e) => setPasswordInput(e.target.value)}
+                      placeholder="••••••••••••"
+                      autoFocus
+                      required
+                      className="w-full bg-bone/5 border border-bone/20 rounded-xl px-4 py-3.5 text-bone placeholder:text-bone/30 text-sm focus:outline-none focus:border-bone/60 transition-colors pl-11 font-mono"
+                    />
+                    <Key className="w-4 h-4 text-bone/40 absolute left-4 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+
+                {authError && (
+                  <div className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 px-3 py-2 rounded-lg">
+                    {authError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full py-3.5 px-6 rounded-xl bg-bone text-obsidian font-medium text-sm tracking-wider uppercase hover:bg-bone/90 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                >
+                  Unlock CMS Console →
+                </button>
+              </form>
+
+              <div className="mt-8 pt-6 border-t border-bone/10 flex items-center justify-between text-xs text-bone/40 font-mono">
+                <span className="flex items-center gap-1.5">
+                  <Database className="w-3.5 h-3.5" /> KVM-1 DB Engine
+                </span>
+                <Link to="/" className="hover:text-bone transition-colors">
+                  Public Site ↗
+                </Link>
+              </div>
+            </div>
+          </div>
+          <Footer />
+        </div>
+      </LenisProvider>
+    );
+  }
 
   return (
     <LenisProvider>
@@ -373,19 +673,37 @@ function AdminDashboard() {
         <main className="pt-32 pb-24 px-4 md:px-8 lg:px-12 max-w-[1600px] mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-bone/10 pb-8">
             <div>
-              <div className="text-eyebrow text-bone/50 flex items-center gap-1.5">
+              <div className="text-eyebrow text-bone/50 flex items-center gap-2">
                 <Shield className="h-4 w-4" /> FORMS & GUISE CMS PORTAL
+                {serverConnected ? (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> KVM-1 DB SYNCED
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    LOCAL ENGINE
+                  </span>
+                )}
               </div>
               <h1 className="text-display text-4xl md:text-6xl mt-2 font-light">
                 Management <span className="italic text-bone/60">Dashboard</span>
               </h1>
             </div>
-            <Link
-              to="/"
-              className="rounded-full border border-bone/20 px-5 py-2.5 text-eyebrow text-bone hover:bg-bone/10 transition-colors"
-            >
-              View Public Website →
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/"
+                className="rounded-full border border-bone/20 px-5 py-2.5 text-eyebrow text-bone hover:bg-bone/10 transition-colors"
+              >
+                Public Website →
+              </Link>
+              <button
+                onClick={handleLogout}
+                title="Log out of CMS Console"
+                className="rounded-full border border-bone/20 p-2.5 text-bone/70 hover:text-red-400 hover:border-red-400/40 hover:bg-red-500/10 transition-colors flex items-center justify-center"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
           {/* Stats Summary */}

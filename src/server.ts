@@ -1,5 +1,13 @@
 import "./lib/error-capture";
 
+if (typeof process !== "undefined" && typeof (process as any).loadEnvFile === "function") {
+  try {
+    (process as any).loadEnvFile();
+  } catch {
+    // .env file not found or already loaded by host environment
+  }
+}
+
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
@@ -44,9 +52,19 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+import { handleApiRequest } from "./lib/server/api-handler";
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      if (url.pathname.startsWith("/api/")) {
+        const apiResponse = await handleApiRequest(request, url);
+        if (apiResponse) {
+          return apiResponse;
+        }
+      }
+
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

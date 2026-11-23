@@ -13,8 +13,11 @@ export function BentoIntro() {
   return (
     <section id="collections" className="relative bg-obsidian px-4 py-20 md:px-8 md:py-28 lg:px-12">
       <div className="mx-auto max-w-[1600px]">
-        <div className="mb-8 flex items-end justify-between">
-          <span className="hidden text-eyebrow text-bone/40 md:inline">{t("featured2026")}</span>
+        <div className="mb-10 md:mb-14">
+          <span className="text-eyebrow text-bone/50 tracking-[0.25em]">ARCHITECTURAL HIGHLIGHTS</span>
+          <h2 className="text-display text-4xl sm:text-5xl md:text-6xl font-serif font-light text-bone tracking-tight mt-3">
+            {t("ourFeaturedProjects")}
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">

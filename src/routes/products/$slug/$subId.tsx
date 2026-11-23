@@ -451,16 +451,28 @@ function HardwareModelDetail({
     return allModels.filter((m) => m.id !== model.id).slice(0, 5);
   }, [allModels, model.id]);
 
-  const handleModalSubmit = (e: React.FormEvent) => {
+  const handleModalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    addInquiry({
-      type: modalType === "cad" ? "samples" : "project",
+    const payload = {
+      type: (modalType === "cad" ? "samples" : "project") as "samples" | "project",
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
       message: `[${modalType.toUpperCase()} INQUIRY FOR ${model.name} (${sub.name})] Finish: ${selectedFinish.name}. ${formData.message}`,
-    });
+    };
+
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.warn("[Modal] Failed to dispatch to /api/inquiries:", err);
+    }
+
+    addInquiry(payload);
     setFormSubmitted(true);
     setTimeout(() => {
       setFormSubmitted(false);
@@ -955,16 +967,28 @@ function ArchitecturalSubsystemDetail({
 
   const techSpecs = getSubTechnicalSpecs(cat.slug, sub.id);
 
-  const handleModalSubmit = (e: React.FormEvent) => {
+  const handleModalSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    addInquiry({
-      type: modalType === "cad" ? "samples" : "project",
+    const payload = {
+      type: (modalType === "cad" ? "samples" : "project") as "samples" | "project",
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
       company: formData.company,
       message: `[${modalType.toUpperCase()} REQUEST FOR ${sub.code} - ${sub.name}] ${formData.message}`,
-    });
+    };
+
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.warn("[Modal] Failed to dispatch to /api/inquiries:", err);
+    }
+
+    addInquiry(payload);
     setFormSubmitted(true);
     setTimeout(() => {
       setFormSubmitted(false);

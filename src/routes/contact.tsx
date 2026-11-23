@@ -38,9 +38,31 @@ function ContactPage() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email) return;
+
+    setSubmitting(true);
+
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: tab,
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          company: form.company,
+          message: form.message,
+          attachmentName: fileName || undefined,
+        }),
+      });
+    } catch (err) {
+      console.warn("[Contact] Server API error, backing up locally:", err);
+    }
 
     addInquiry({
       type: tab,
@@ -52,6 +74,7 @@ function ContactPage() {
       attachmentName: fileName || undefined,
     });
 
+    setSubmitting(false);
     setSubmitted(true);
   };
 
@@ -250,10 +273,13 @@ function ContactPage() {
 
                     <button
                       type="submit"
-                      className="group w-full rounded-full bg-bone py-4 text-eyebrow text-obsidian font-medium flex items-center justify-center gap-2 hover:bg-bone/90 transition-all"
+                      disabled={submitting}
+                      className="group w-full rounded-full bg-bone py-4 text-eyebrow text-obsidian font-medium flex items-center justify-center gap-2 hover:bg-bone/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      Submit Inquiry
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      {submitting ? "Transmitting Specification..." : "Submit Inquiry"}
+                      {!submitting && (
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      )}
                     </button>
                   </form>
                 )}

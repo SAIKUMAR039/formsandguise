@@ -12,16 +12,25 @@ import hero7 from "@/assets/images/img/HERO SLIDER/7.png";
 import hero8 from "@/assets/images/img/HERO SLIDER/8.png";
 import hero9 from "@/assets/images/img/HERO SLIDER/9.png";
 
+import mobileHero1 from "@/assets/images/img/mobile hero sliders/1.png";
+import mobileHero2 from "@/assets/images/img/mobile hero sliders/2.png";
+import mobileHero3 from "@/assets/images/img/mobile hero sliders/3.png";
+import mobileHero4 from "@/assets/images/img/mobile hero sliders/4.png";
+import mobileHero5 from "@/assets/images/img/mobile hero sliders/5.png";
+import mobileHero6 from "@/assets/images/img/mobile hero sliders/6.png";
+import mobileHero7 from "@/assets/images/img/mobile hero sliders/7.png";
+import mobileHero8 from "@/assets/images/img/mobile hero sliders/8.png";
+
 const SLIDES = [
-  { src: hero1, caption: "Concealed Wooden Doors are modern Identity." },
-  { src: hero2, caption: "Rooms in quiet Motion" },
-  { src: hero3, caption: "Tactile Function Made In Italy" },
-  { src: hero4, caption: "Perfect Spatial division & rhythm of light with our minimal Sliding systems" },
-  { src: hero5, caption: "Italian Craftsmanship for U.A.E" },
-  { src: hero6, caption: "Light held in Stillness" },
-  { src: hero7, caption: "Bespoke Solutions" },
-  { src: hero8, caption: "Ultra Slim Shower Partitions" },
-  { src: hero9, caption: "Your Wardrobe redefined" },
+  { src: hero1, mobileSrc: mobileHero1, caption: "Concealed Wooden Doors are modern Identity." },
+  { src: hero2, mobileSrc: mobileHero2, caption: "Rooms in quiet Motion" },
+  { src: hero3, mobileSrc: mobileHero3, caption: "Tactile Function Made In Italy" },
+  { src: hero4, mobileSrc: mobileHero4, caption: "Perfect Spatial division & rhythm of light with our minimal Sliding systems" },
+  { src: hero5, mobileSrc: mobileHero5, caption: "Italian Craftsmanship for U.A.E" },
+  { src: hero6, mobileSrc: mobileHero6, caption: "Light held in Stillness" },
+  { src: hero7, mobileSrc: mobileHero7, caption: "Bespoke Solutions" },
+  { src: hero8, mobileSrc: mobileHero8, caption: "Ultra Slim Shower Partitions" },
+  { src: hero9, mobileSrc: mobileHero8, caption: "Your Wardrobe redefined" },
 ];
 
 const DURATION = 6000;
@@ -56,13 +65,18 @@ export function Hero() {
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
           >
-            {/* Mobile adapted orientation (object-top prevents bottom image trimming) */}
-            <motion.img
-              src={slide.src}
-              alt=""
-              style={{ y }}
-              className="h-[115%] w-full object-cover object-top md:object-center"
-            />
+            {/* Responsive orientation: mobile-specific crop on mobile, full desktop crop on md+ */}
+            <picture className="block h-[115%] w-full">
+              {slide.mobileSrc && (
+                <source media="(max-width: 768px)" srcSet={slide.mobileSrc} />
+              )}
+              <motion.img
+                src={slide.src}
+                alt=""
+                style={{ y }}
+                className="h-full w-full object-cover object-top md:object-center"
+              />
+            </picture>
             <div className="absolute inset-0 bg-gradient-to-b from-obsidian/40 via-obsidian/20 to-obsidian" />
             <div className="absolute inset-0 bg-gradient-to-r from-obsidian/75 via-transparent to-transparent" />
           </motion.div>

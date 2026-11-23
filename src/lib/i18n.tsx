@@ -47,7 +47,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cat1_sub: "Hinged · Pivot · Acoustic",
 
     cat2_title: "Sliding Systems",
-    cat2_sub: "Pocket · Synchro · Partitions",
+    cat2_sub: "Pocket · Synchro · Rotoslide",
 
     cat3_title: "Shower Partitions",
     cat3_sub: "Hinged · Sliding · Pivot",
@@ -56,10 +56,10 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cat4_sub: "Hinged · Pivot · Partitions",
 
     cat5_title: "Modular Systems",
-    cat5_sub: "Wall · Free Stand",
+    cat5_sub: "Boiserie · Free Stand · Structures",
 
-    cat6_title: "Armadio Wardrobes",
-    cat6_sub: "Modern · Bespoke",
+    cat6_title: "Armadio",
+    cat6_sub: "Walkins · Wardrobes · Pensiles",
 
     cat7_title: "Door Hardware",
     cat7_sub: "Lever · Pull · Hinges · Locks",
@@ -68,7 +68,20 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cat8_sub: "Lever · Pull · Hinges · Locks",
 
     cat9_title: "Special Applications",
-    cat9_sub: "Pockets · Spaces",
+    cat9_sub: "Pocketspaces",
+
+    // Section Titles
+    designJournal: "Design Journal",
+    trueDesignTitle1: "True Design Is Not Born by Chance",
+    trueDesignTitle2: "It's A Perfect Creative form of Aesthetics & Functionality",
+    trueDesignNarrative1: "Every extraordinary space is an exercise in precision.",
+    trueDesignNarrative2: "Great spaces are rarely the work of a single hand. As dedicated solution provider, we tap into an extensive network of manufacturers with bespoke craftsmen to assemble the idea for your project—guiding your inspiration seamlessly, orchestrating the precise alignment of material, form, and craft required to steward an architectural vision from conception to completion.",
+    trueDesignNarrative3: "Step into our world, where your vision takes enduring form.",
+    experienceWithUs: "EXPERIENCE WITH US",
+    howWeWork: "HOW WE WORK",
+    knowOurDna: "KNOW OUR DNA",
+    ourFeaturedProjects: "Our Featured Projects",
+    faqTitle: "Frequently Asked Questions",
 
     // Manifesto
     manifestoHeadline: "We do not make doors.",
@@ -195,7 +208,7 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cat1_sub: "مفصلات · محور · عازل للصوت",
 
     cat2_title: "أنظمة السحب",
-    cat2_sub: "جداري · متزامن · قواطع",
+    cat2_sub: "جداري · متزامن · روتوسلايد",
 
     cat3_title: "قواطع الدش",
     cat3_sub: "مفصلات · سحب · محور",
@@ -204,10 +217,10 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cat4_sub: "مفصلات · محور · قواطع",
 
     cat5_title: "الأنظمة النمطية",
-    cat5_sub: "جداري · قائم بذاته",
+    cat5_sub: "بوايزري · قائم بذاته · هياكل",
 
-    cat6_title: "خزائن الملابس",
-    cat6_sub: "حديث · حسب الطلب",
+    cat6_title: "أرماديو (Armadio)",
+    cat6_sub: "غرف ملابس · خزائن · وحدات معلقة",
 
     cat7_title: "إكسسوارات الأبواب",
     cat7_sub: "مقابض · سحب · مفصلات · أقفال",
@@ -216,7 +229,20 @@ export const TRANSLATIONS: Record<LanguageCode, Record<string, string>> = {
     cat8_sub: "مقابض · مفصلات · أقفال",
 
     cat9_title: "تطبيقات خاصة",
-    cat9_sub: "جيوب جدارية · مساحات خاصة",
+    cat9_sub: "بوكيت سبيسز (Pocketspaces)",
+
+    // Section Titles
+    designJournal: "مجلة التصميم",
+    trueDesignTitle1: "التصميم الحقيقي لا يولد صدفة",
+    trueDesignTitle2: "إنه التناغم الإبداعي الأمثل بين الجمالية والوظيفة",
+    trueDesignNarrative1: "كل مساحة استثنائية هي تمرين في الدقة والكمال.",
+    trueDesignNarrative2: "المساحات الرائعة نادراً ما تكون نتاج يد واحدة. كمزود حلول متخصص، نتصل بشبكة واسعة من المصانع والحرفيين لتجسيد فكرة مشروعك.",
+    trueDesignNarrative3: "ادخل إلى عالمنا، حيث تتخذ رؤيتك شكلاً معماريًا خالدًا.",
+    experienceWithUs: "تجربتك معنا",
+    howWeWork: "كيف نعمل",
+    knowOurDna: "تعرف على هويتنا (DNA)",
+    ourFeaturedProjects: "مشاريعنا المميزة",
+    faqTitle: "الأسئلة الشائعة",
 
     // Manifesto
     manifestoHeadline: "نحن لا نصنع مجرد أبواب.",

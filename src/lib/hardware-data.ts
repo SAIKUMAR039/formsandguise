@@ -6206,6 +6206,68 @@ export const HERITAGE_MODELS: HardwareModel[] = [
 ];
 export const PULL_HANDLES_MODELS: HardwareModel[] = [
   {
+    "id": "torino",
+    "name": "Torino Architectural Pull Handle",
+    "subtitle": "Torino Architectural Entrance Pull",
+    "brand": "COMIT",
+    "origin": "Italy",
+    "madeIn": "Italy",
+    "warranty": "10 Years",
+    "category": "Bespoke",
+    "material": "Solid Forged Brass / Stainless Steel 316L",
+    "image": "/images/hardware/SLYSQ.png",
+    "description": "Full-length architectural entrance pull handle in solid forged brass. Perfect for grand entrance pivot doors and oversized contemporary flush doors.",
+    "finishes": [
+      {
+        "name": "BRUSHED CHAMPAGNE BRASS",
+        "color": "#D4AF37",
+        "image": "/images/hardware/Polish-Brass-EXA.png"
+      },
+      {
+        "name": "MATTE BLACK",
+        "color": "#1C1C1E",
+        "image": "/images/hardware/Matt-Black-EXA.png"
+      },
+      {
+        "name": "SATIN OBSIDIAN",
+        "color": "#2A2A2A",
+        "image": "/images/hardware/Matt-Black-EXA.png"
+      },
+      {
+        "name": "ANTIQUE BRONZE",
+        "color": "#7A5E35",
+        "image": "/images/hardware/Antique-Brass-EXA.png"
+      }
+    ],
+    "versions": [
+      {
+        "name": "ROUND ROSE",
+        "image": "/images/hardware/Round-rose-EXA.png",
+        "caption": "Minimalist 3mm Rose"
+      },
+      {
+        "name": "ON PLATE",
+        "image": "/images/hardware/On-plate-EXA.png",
+        "caption": "Architectural Long Plate"
+      }
+    ],
+    "specs": [
+      { "label": "Brand", "value": "COMIT" },
+      { "label": "Origin", "value": "Italy" },
+      { "label": "Made In", "value": "Italy" },
+      { "label": "Warranty", "value": "10 Years" },
+      { "label": "Category", "value": "Bespoke" },
+      { "label": "Material Composition", "value": "Solid Forged Italian Brass / Stainless Steel 316L" },
+      { "label": "Lengths Available", "value": "600mm, 900mm, 1200mm, 1800mm and Bespoke" },
+      { "label": "Mounting", "value": "Back-to-back for glass or single bolt-through for timber" }
+    ],
+    "usefulInfo": [
+      "The above door handle can be used for new doors or as a replacement for existing door handles.",
+      "Box contains fixing screws, spindle, fasteners along with pair of door handles. Includes detailed maintenance instructions.",
+      "Warranty of finish is dependable on the environmental exposure and atmospheric humidity."
+    ]
+  },
+  {
     "id": "sly-square-pull",
     "name": "SLY SQUARE",
     "subtitle": "Rectilinear Architectural Pull Handle",
@@ -10172,7 +10234,7 @@ export const FLUSHED_HANDLES_MODELS: HardwareModel[] = [
 ];
 export const CONCEALED_HINGES_MODELS: HardwareModel[] = [
   {
-    "id": "standard-hinge",
+    "id": "ans-3d",
     "name": "CONCEALED 3D HINGES",
     "subtitle": "Heavy-Duty 3D Adjustable Hinge",
     "brand": "COMIT",
@@ -13864,12 +13926,14 @@ export function getHardwareDivisionModels(divisionIdOrSlug: string): HardwareMod
 
 export function getHardwareModel(divisionIdOrSlug: string, modelId: string): HardwareModel | undefined {
   const list = getHardwareDivisionModels(divisionIdOrSlug);
-  return list.find((m) => m.id.toLowerCase() === modelId.toLowerCase());
+  const target = modelId.toLowerCase();
+  return list.find((m) => m.id.toLowerCase() === target || (m.id === "ans-3d" && target === "standard-hinge"));
 }
 
 export function findHardwareModelAnywhere(modelId: string): { model: HardwareModel; divisionId: string } | undefined {
+  const target = modelId.toLowerCase();
   for (const [divId, list] of Object.entries(ALL_HARDWARE_DIVISIONS)) {
-    const found = list.find((m) => m.id.toLowerCase() === modelId.toLowerCase());
+    const found = list.find((m) => m.id.toLowerCase() === target || (m.id === "ans-3d" && target === "standard-hinge"));
     if (found) return { model: found, divisionId: divId };
   }
   return undefined;
